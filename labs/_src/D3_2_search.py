@@ -1,19 +1,20 @@
 # %% [markdown]
-# # Lab 3.2 · Keyword, vector and hybrid search
+# # Lab 3.2 · Measuring a provided retriever
 #
-# Day 3 · Session 2 (Lexical, dense and hybrid search) · 25 min.
+# Day 3 · Session 2 (A provided retriever, measured before use) · 25 min.
 #
-# Thirty rider questions, twenty in English and ten in Arabic, each with the section that answers it. You measure search
-# before choosing one: BM25 keyword search, vector search, and the two fused, by language. No model call in this lab.
+# Wasil answers from Darb's policy pages, so it needs the right sections in front of the model. The retriever is
+# provided: keyword search (BM25), vector search, and the two fused. Before trusting it you measure it on thirty rider
+# questions, twenty in English and ten in Arabic, each with the section that answers it. No model call in this lab.
 #
-# **Reference state.** The 272 section chunks of Lab 3.1 (`darb.chunk_by_section`) and
-# `data/questions/answerable.jsonl`.
+# **Reference state.** The 272 section chunks of `darb.chunk_by_section` (one chunk per policy section, with the page
+# title in front), the searches `darb.BM25`, `darb.Vectors` and `darb.rrf`, and `data/questions/answerable.jsonl`.
 #
 # **Tasks**
 # - [ ] 1 · An evaluation of search: hit at k and MRR (6')
-# - [ ] 2 · Keyword search with BM25 (6')
-# - [ ] 3 · Vectors and the hybrid with RRF (7')
-# - [ ] 4 · By language, and the misses (6')
+# - [ ] 2 · Three searches, by language (6')
+# - [ ] 3 · The misses, and what each points to (7')
+# - [ ] 4 · How many passages to hand the model (6')
 # - [ ] ✱ Stretch · Weight one ranking more than the other
 
 # %%
@@ -35,7 +36,6 @@ sys.path.insert(0, os.getcwd())
 from collections import Counter
 
 import pandas as pd
-from rank_bm25 import BM25Okapi
 
 import llm
 import darb as D
@@ -81,111 +81,134 @@ print("first five chunks, whatever the question:", base)
 llm.check(base["hit@5"] < 0.2, "a search that ignores the question scores near zero")
 
 # %% [markdown]
-# ## 2 · Keyword search with BM25 (6')
+# ## 2 · Three searches, by language (6')
 #
-# BM25 scores a chunk by the query words it contains: rare words count more, repeated words count less and less, long
-# chunks are not favoured. Tokenise both sides with `D.tokens` (normalised words without stop words).
+# Three searches come with the course, each a function `search(question, k)`:
 #
-# ✏️ **Exercise** · Write `make_bm25(chunks)` that builds a `BM25Okapi` index over the chunks' tokens and returns a
-# `search(question, k)` function.
+# - **BM25** scores a chunk by the query words it contains: rare words count more, repeats count less and less.
+# - **Vectors** compares character 3- to 5-gram profiles, so "refund" also finds "refunded". Learned embeddings from a
+#   model do the same with meaning; these run on the laptop with no download.
+# - **Hybrid** merges the two rankings with reciprocal rank fusion (RRF): each list adds `1 / (60 + rank)` to a chunk.
+#
+# ✏️ **Exercise** · Write `by_language(searches)` that returns a DataFrame with one row per search and the columns
+# `hit@1`, `hit@5`, `mrr` (all questions), `hit@1 en` and `hit@1 ar`.
 
 # %%
-def make_bm25(chunks: list[dict]):
-    # BEGIN SOLUTION
-    index = BM25Okapi([D.tokens(c["text"]) or ["_"] for c in chunks])
-
-    def search(question: str, k: int = 5):
-        scores = index.get_scores(D.tokens(question))
-        top = sorted(range(len(chunks)), key=lambda i: -scores[i])[:k]
-        return [(float(scores[i]), chunks[i]) for i in top]
-    return search
-    # END SOLUTION
-
-
-# %%
-try:
-    bm25 = make_bm25(CHUNKS)
-except NotImplementedError:
-    bm25 = D.BM25(CHUNKS).search
-try:
-    print("BM25:", evaluate(bm25, QS))
-except NotImplementedError:
-    pass
-print([c["ref"] for _, c in bm25(QS[4]["question"], 3)], "for", QS[4]["question"])
-
-# %% [markdown]
-# ## 3 · Vectors and the hybrid with RRF (7')
-#
-# `D.Vectors` turns each chunk into a vector of character 3- to 5-gram weights and ranks by cosine similarity. It matches
-# parts of words ("refund" in "refunded", "الاسترداد" in "استرداد"), which keyword search misses. Learned embeddings
-# from a model do the same with meaning; these are computed on the laptop, with no model download.
-#
-# Reciprocal rank fusion (RRF) merges two rankings: each list adds `1 / (60 + rank)` to a chunk's score.
-#
-# ✏️ **Exercise** · Write `make_hybrid(search_a, search_b, depth=20)` that returns a search fusing the top `depth`
-# results of both with RRF.
-
-# %%
+bm25 = D.BM25(CHUNKS).search
 vec = D.Vectors(CHUNKS).search
+hybrid = lambda q, k=5: D.rrf(bm25(q, 20), vec(q, 20), top=k)
+SEARCHES = {"bm25": bm25, "vectors": vec, "hybrid": hybrid}
 
 
-def make_hybrid(search_a, search_b, depth: int = 20):
+def by_language(searches: dict) -> pd.DataFrame:
     # BEGIN SOLUTION
-    def search(question: str, k: int = 5):
-        score, keep = Counter(), {}
-        for ranking in (search_a(question, depth), search_b(question, depth)):
-            for rank, (_, c) in enumerate(ranking, 1):
-                score[c["chunk"]] += 1 / (60 + rank)
-                keep[c["chunk"]] = c
-        return [(s, keep[cid]) for cid, s in score.most_common(k)]
-    return search
+    rows = {}
+    for name, fn in searches.items():
+        row = evaluate(fn, QS)
+        for lang in ("en", "ar"):
+            row[f"hit@1 {lang}"] = evaluate(fn, [q for q in QS if q["lang"] == lang])["hit@1"]
+        rows[name] = row
+    return pd.DataFrame(rows).T
     # END SOLUTION
 
 
 # %%
 try:
-    hybrid = make_hybrid(bm25, vec)
+    TABLE = by_language(SEARCHES)
+    print(TABLE.to_string())
+    llm.check(TABLE.loc["hybrid", "hit@1"] >= min(TABLE.loc["bm25", "hit@1"], TABLE.loc["vectors", "hit@1"]),
+              "the hybrid is at least as good as the weaker of the two")
 except NotImplementedError:
-    hybrid = lambda q, k=5: D.rrf(bm25(q, 20), vec(q, 20), top=k)
-try:
-    table = pd.DataFrame({name: evaluate(fn, QS) for name, fn in [("bm25", bm25), ("vectors", vec), ("hybrid", hybrid)]}).T
-except NotImplementedError:
-    table = pd.DataFrame({"hit@1": [0.9, 0.9, 0.93]}, index=["bm25", "vectors", "hybrid"])
-print(table.to_string())
-llm.check(table.loc["hybrid", "hit@1"] >= min(table.loc["bm25", "hit@1"], table.loc["vectors", "hit@1"]),
-          "the hybrid is at least as good as the weaker of the two")
+    print("evaluate or by_language not written yet")
 
 # %% [markdown]
-# ## 4 · By language, and the misses (6')
+# 🔍 **Look at** · thirty questions is a small set: one question moves hit@1 by about 0.03 overall and 0.10 in Arabic.
+# Differences of one or two questions are noise. AE-304 (retrieval and knowledge engineering) measures searches on
+# larger sets and tunes them; here you only need to know whether this one is good enough to answer from.
+
+# %% [markdown]
+# ## 3 · The misses, and what each points to (7')
 #
-# ✏️ **Exercise** · Write `misses(search)` that returns one row per question where the source is not the top result:
-# the question's id, language, the source and the top result's ref. Then compare hit@1 by language for the three
-# searches.
+# ✏️ **Exercise** · Write `misses(search)` that returns one row per question whose source is not the top result: the
+# question's id and language, the source, and the top result's `ref`, `lang` and `status`. Then write `cause(row)`:
+# `"superseded page"` if the top result's status is `superseded`, `"other language"` if its language differs from the
+# question's, `"same page"` if its ref starts with the same page id as the source (`P03` in `P03.2`), else `"other page"`.
 
 # %%
 def misses(search) -> pd.DataFrame:
     # BEGIN SOLUTION
     rows = []
     for q in QS:
-        top = search(q["question"], 1)[0][1]["ref"]
-        if top != q["source"]:
-            rows.append({"id": q["id"], "lang": q["lang"], "source": q["source"], "top": top, "question": q["question"][:60]})
+        top = search(q["question"], 1)[0][1]
+        if top["ref"] != q["source"]:
+            rows.append({"id": q["id"], "lang": q["lang"], "source": q["source"], "top": top["ref"],
+                         "top_lang": top["lang"], "top_status": top["status"], "question": q["question"][:50]})
     return pd.DataFrame(rows)
+    # END SOLUTION
+
+
+def cause(row) -> str:
+    # BEGIN SOLUTION
+    if row["top_status"] == "superseded":
+        return "superseded page"
+    if row["top_lang"] != row["lang"]:
+        return "other language"
+    if row["top"].split(".")[0] == row["source"].split(".")[0]:
+        return "same page"
+    return "other page"
     # END SOLUTION
 
 
 # %%
 try:
-    for name, fn in [("bm25", bm25), ("vectors", vec), ("hybrid", hybrid)]:
-        by = {lang: evaluate(fn, [q for q in QS if q["lang"] == lang])["hit@1"] for lang in ("en", "ar")}
-        print(f"{name:8} hit@1 English {by['en']:.2f} | Arabic {by['ar']:.2f}")
-    print(misses(hybrid).to_string(index=False))
+    for name, fn in SEARCHES.items():
+        M = misses(fn)
+        print(f"{name:8} {len(M)} misses:", dict(Counter(M.apply(cause, axis=1))) if len(M) else "none")
+    M = misses(hybrid)
+    M["cause"] = M.apply(cause, axis=1)
+    print(M.to_string(index=False))
 except NotImplementedError:
-    print("misses not written yet")
+    print("misses or cause not written yet")
 
 # %% [markdown]
-# 🔍 **Look at** · each miss. Is the top result the superseded P31, a page in the other language, or a section of the
-# same page? Each points at a different fix: status, language filter, or chunking.
+# 🔍 **Look at** · each cause points to a different fix: a superseded page is fixed by filtering on status (the
+# provided `darb.Retriever` leaves superseded pages out), another language by a language filter, a section of the same
+# page by how the pages are split into chunks. None of them is fixed by a better prompt.
+
+# %% [markdown]
+# ## 4 · How many passages to hand the model (6')
+#
+# More passages raise the chance that the right one is there, and every passage is input tokens on every question.
+#
+# ✏️ **Exercise** · Write `hit_and_tokens(search, ks)` that returns a DataFrame with one row per k: `hit@k` over all
+# questions and `tokens`, the mean of the summed `llm.count_tokens` of the top-k chunks' text.
+
+# %%
+def hit_and_tokens(search, ks=(1, 2, 4, 8)) -> pd.DataFrame:
+    # BEGIN SOLUTION
+    rows = []
+    for k in ks:
+        hit = tokens = 0
+        for q in QS:
+            found = search(q["question"], k)
+            hit += q["source"] in [c["ref"] for _, c in found]
+            tokens += sum(llm.count_tokens(c["text"]) for _, c in found)
+        rows.append({"k": k, "hit@k": round(hit / len(QS), 2), "tokens": round(tokens / len(QS))})
+    return pd.DataFrame(rows).set_index("k")
+    # END SOLUTION
+
+
+# %%
+try:
+    K = hit_and_tokens(hybrid)
+    print(K.to_string())
+    llm.check(K["tokens"].is_monotonic_increasing, "each extra passage costs tokens on every question")
+except NotImplementedError:
+    print("hit_and_tokens not written yet")
+
+# %% [markdown]
+# 🔍 **Look at** · where the hit rate stops rising. Lab 3.3 hands the model four passages from `darb.Retriever`: past
+# that point, more passages mostly add tokens, and give the model more text that does not answer the question.
 
 # %% [markdown]
 # ## ✱ Stretch · Weight one ranking more than the other
@@ -213,15 +236,17 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why measure on questions with known source sections before choosing a search?
-# <details><summary>Answer</summary>Without them, "it looks better" is the only measure; with them, a change has a
-# number.</details>
+# 1. Why measure on questions with known source sections before answering from a search?
+# <details><summary>Answer</summary>Without them, "it looks right" is the only measure; with them, a change of search,
+# chunking or k has a number.</details>
 #
-# 2. Keyword search misses "refunded" for "refund". Which search catches it, and why?
+# 2. Keyword search misses "refunded" for "refund". Which of the three searches catches it, and why?
 # <details><summary>Answer</summary>The character n-gram vectors, which share most of their pieces; learned
 # embeddings would too.</details>
 #
-# 3. Thirty questions is a small set. What does one question change in hit@1?
-# <details><summary>Answer</summary>About 0.03: differences of one or two questions are noise.</details>
+# 3. The top result for a question is the superseded refund page. Is the fix in the prompt or in the search?
+# <details><summary>Answer</summary>In the search: filter on the page's status before ranking, so the old page cannot
+# be handed to the model at all.</details>
 #
-# **Carry forward.** `darb.Retriever` is this hybrid over the section chunks; Lab 3.3 hands its passages to the model.
+# **Carry forward.** `darb.Retriever` is this hybrid over the current section chunks; Lab 3.3 hands its passages to the
+# model.

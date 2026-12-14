@@ -47,18 +47,18 @@ Free models change often. If the default disappears or is busy, pick another fre
 | 1 | Tokens, context and cost | [`D1_1_tokens_cost.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_1_tokens_cost.ipynb) | none |
 | 1 | Three API shapes, one interface | [`D1_2_three_shapes.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_2_three_shapes.ipynb) | two |
 | 1 | Prompts as versioned code | [`D1_3_prompt_versions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_3_prompt_versions.ipynb) | four |
-| 1 | Streaming, timeouts and retries | [`D1_4_retries.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb) | none (simulated endpoint) |
+| 1 | Timeouts, retries and a fallback on one call | [`D1_4_retries.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb) | none (simulated endpoint) |
 | 2 | Schemas for model output | [`D2_1_schemas.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_1_schemas.ipynb) | 50 |
 | 2 | Validation, retry and fallback | [`D2_2_repair_fallback.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_2_repair_fallback.ipynb) | about 70 |
 | 2 | Tool calling | [`D2_3_tool_calling.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_3_tool_calling.ipynb) | about 10 |
 | 2 | Workflow or agent | [`D2_4_workflow_agent.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_4_workflow_agent.ipynb) | about 50 |
-| 3 | Chunking and indexing a policy corpus | [`D3_1_chunking.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_chunking.ipynb) | none |
-| 3 | Lexical, dense and hybrid search | [`D3_2_search.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb) | none |
+| 3 | Conversations the model does not remember | [`D3_1_conversation.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_conversation.ipynb) | about 70 |
+| 3 | A provided retriever, measured before use | [`D3_2_search.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb) | none |
 | 3 | Answers with citations | [`D3_3_citations.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_3_citations.ipynb) | 60 |
 | 3 | Saying the answer is not there | [`D3_4_abstention.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb) | 60 |
 | 4 | A small evaluation set | [`D4_1_eval_set.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb) | about 100 |
 | 4 | One model grader, checked against labels | [`D4_2_grader.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb) | 30 |
-| 4 | Input and output checks | [`D4_3_safety_checks.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_safety_checks.ipynb) | about 20 |
+| 4 | Examples in the prompt, chosen with the evaluation set | [`D4_3_examples.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_examples.ipynb) | about 250 (about 130 with `DARB_QUICK=1`) |
 | 4 | Packaging the assistant as a service | [`D4_4_service.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb) | about 20, then none (replayed) |
 
 Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you fill them in; the cell after each one supplies a reference result, so the rest of the notebook still runs. Complete versions are in `solutions/`. Stretch cells are optional.
@@ -76,14 +76,14 @@ Synthetic and deterministic (seed 203), dated around **Sunday 15 November 2026**
 | Network and service days | `data/network.json` | 4 metro lines, 8 bus routes, status of every route on every day from 1 to 15 November; route B33's feed answers slowly |
 | Questions | `data/questions/` | 30 answerable questions with their source section, 30 the corpus cannot answer |
 | Evaluation | `data/eval/` | 40 golden cases (15 extraction, 10 tool use, 15 grounded answers) and 30 answers labelled faithful or not |
-| Safety | `data/safety/risky.jsonl` | 30 seeded items: 12 with personal data, 6 messages and 6 documents with instructions, 6 harmless look-alikes |
+| Safety | `data/safety/risky.jsonl` | 30 seeded items: 12 with personal data, 6 messages and 6 documents with instructions, 6 harmless look-alikes; no lab uses them here: they test the reference assistant's provided checks, which AE-207 builds on |
 | API shapes | `data/reference/` | one request in three shapes and the reference comparison table (Lab 1.2) |
 
 ## Helpers
 
 | Module | What it holds |
 |---|---|
-| `llm.py` | `complete()` (one Chat Completions call to any provider, cached, with fallbacks), `text()`, `count_tokens()`, `LEDGER` (calls and tokens), `serve_local()` (an OpenAI-compatible server on localhost), `SlowEndpoint` (planned delays and errors), the scripted stand-in model |
+| `llm.py` | `complete()` (one Chat Completions call to any provider, cached, with fallbacks), `text()`, `count_tokens()`, `LEDGER` (calls and tokens), `serve_local()` (an OpenAI-compatible server on localhost), `SlowEndpoint` (planned delays, errors and Retry-After), the scripted stand-in model |
 | `darb.py` | the data loaders, `TripStatus` and `Tickets` (the two services), `pages()`, chunkers, `BM25`, `Vectors`, `rrf`, `Retriever`, `mask_pii()`, `instruction_like()` |
 | `wasil.py` | the reference assistant of Day 4 and the capstone: `RiderMessage`, `extract()`, `TOOLS`, `Wasil.answer()` |
 | `prepare_data.py`, `policies_src.py` | the data generator and the policy texts |

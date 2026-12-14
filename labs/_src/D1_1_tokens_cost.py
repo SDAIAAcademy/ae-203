@@ -172,7 +172,7 @@ llm.check(costs["large frontier model"] > 10 * costs["small open-weight model"],
 # ## 5 · Latency per message and load in the busiest hour (5')
 #
 # A reply's latency is roughly: time to the first token + output tokens / output speed. Use the assumed numbers
-# below until you measure them in Lab 1.4. Assume 15% of the day's messages arrive in the busiest hour.
+# below until a real provider measures them. Assume 15% of the day's messages arrive in the busiest hour.
 #
 # ✏️ **Exercise** · Write `latency(out_tokens, ttft, tokens_per_second)` and compute the requests per second in the
 # busiest hour.

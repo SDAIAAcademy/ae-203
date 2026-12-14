@@ -243,17 +243,18 @@ def serve_local(port: int = 8765) -> str:
 class EndpointError(Exception):
     """An error from the simulated endpoint, with an HTTP-like status code."""
 
-    def __init__(self, status: int, message: str):
+    def __init__(self, status: int, message: str, retry_after: float | None = None):
         super().__init__(f"{status}: {message}")
-        self.status = status
+        self.status, self.retry_after = status, retry_after  # retry_after: the server's Retry-After, in seconds
 
 
 class SlowEndpoint:
     """A stand-in for a model API that is slow or failing in a planned way, so retries can be tested without a model.
 
-    plan: one entry per call, in order: a number of seconds to wait before answering, or an int status code to fail
-    with (429, 500, 503, 400). Calls past the end of the plan answer at once. `stream()` yields the answer word by
-    word with `word_delay` seconds between words."""
+    plan: one entry per call, in order: a number of seconds to wait before answering, an int status code to fail
+    with (429, 500, 503, 400), or a pair (status, retry_after) for a failure that says how long to wait, like an HTTP
+    Retry-After header. Calls past the end of the plan answer at once. `stream()` yields the answer word by word with
+    `word_delay` seconds between words."""
 
     def __init__(self, plan: list, name: str = "primary", answer: str = "Route M1 is running 12 minutes late."):
         self.plan, self.name, self.answer, self.calls = list(plan), name, answer, 0
@@ -261,8 +262,10 @@ class SlowEndpoint:
     def __call__(self, prompt: str, timeout: float) -> str:
         step = self.plan[self.calls] if self.calls < len(self.plan) else 0.0
         self.calls += 1
-        if isinstance(step, int) and step >= 400:
-            raise EndpointError(step, {429: "rate limited", 400: "bad request"}.get(step, "server error"))
+        status, retry_after = (step if isinstance(step, tuple) else (step, None))
+        if isinstance(status, int) and status >= 400:
+            raise EndpointError(status, {429: "rate limited", 400: "bad request"}.get(status, "server error"),
+                                retry_after)
         wait = float(step)
         if wait > timeout:
             time.sleep(timeout)
@@ -501,8 +504,78 @@ def scripted_reply(messages: list[dict], model: str = "scripted-stand-in", tools
         sentence = max(body, key=lambda x: (len(qw & set(_norm(x))), len(x)))
         return _completion(model, f"{sentence} [{best[1]}]", prompt=prompt)
 
-    # 5. a plain conversation: follows two lines of the system prompt, when they are there
-    intro = re.search(r"Introduce yourself as:\s*\"([^\"]+)\"", system)
+    # 5. a conversation (Lab 3.1): it answers from what this request holds, and nothing else. A route or a date the
+    # rider gave in an earlier turn is known only if that turn was sent again, or written into "Known facts:".
+    if re.search(r"conversation so far", system, re.I):
+        texts = [str(m["content"]) for m in reversed(users)]  # the latest message first, then the earlier ones
+        route = next((r for r in (find_route(t)[0] for t in texts) if r), None)
+        day = next((d for d in (find_date(t, received)[0] for t in texts) if d), None)
+        known = system.split("Known facts:", 1)[1] if "Known facts:" in system else ""
+        facts = dict(re.findall(r"\b(route|date)=(\S+)", known))
+        route = route or (facts.get("route") if facts.get("route") not in (None, "None") else None)
+        day = day or (facts.get("date") if facts.get("date") not in (None, "None") else None)
+        if not route:
+            return _completion(model, "Which route and which day do you mean? Please tell me the line or the bus "
+                                      "number.", prompt=prompt)
+        metro = route.startswith("M")
+        return _completion(model, f"For {route}{f' on {day}' if day else ''}: a {'metro' if metro else 'bus'} journey "
+                                  f"{15 if metro else 25} minutes or more late earns a refund of the fare paid. Claims are "
+                                  f"made within 14 days with the card or app used.", prompt=prompt)
+
+    # 6. routing a complaint to a desk (Lab 4.3). Without examples it matches the complaint to the desk descriptions
+    # by word; with examples it copies the desk of the most similar example and the format of the examples' replies.
+    # One habit imitates a published finding on in-context examples (Zhao et al., 2021): when no example resembles the
+    # message and no description fits it, a desk that holds most of the examples wins (majority-label bias).
+    if "Desks:" in system:
+        desks = re.findall(r"^\s*-\s*([A-Z]{3,8}):\s*(.+)$", system, re.M)
+        codes = [c for c, _ in desks]
+        hist = messages[:-1]
+        pairs = [(str(m["content"]), str(hist[i + 1].get("content") or "")) for i, m in enumerate(hist)
+                 if m["role"] == "user" and i + 1 < len(hist) and hist[i + 1]["role"] == "assistant"]
+
+        def code_in(reply: str) -> str | None:
+            found = [c for c in codes if re.search(rf"\b{c}\b", reply)]
+            return found[0] if found else None
+
+        examples = [(parse_rider_message(u, received), code_in(a), a, u) for u, a in pairs if code_in(a)]
+        msg = parse_rider_message(user, received)
+        words = {"delay": "delays late", "cancellation": "cancellations cancelled", "overcharge": "charges fares",
+                 "lost_item": "lost found property", "accessibility": "lifts ramps assistance",
+                 "staff": "staff behaviour", "cleanliness": "cleanliness", "other": ""}[msg["complaint_type"]].split()
+        matched = next((c for c, d in desks if set(words) & set(re.findall(r"\w+", d.lower()))), None)
+        desk = matched or (codes[-1] if codes else "")
+        if examples:
+            def grams(s: str) -> set:
+                s = " ".join(_norm(s))
+                return {s[i:i + 3] for i in range(max(0, len(s) - 2))}
+
+            g = grams(user)
+
+            def like(e: tuple) -> int:
+                parsed = e[0]
+                return (2 * (parsed["complaint_type"] == msg["complaint_type"])
+                        + (parsed["refund_requested"] == msg["refund_requested"]))
+
+            best = max(examples, key=lambda e: (like(e), len(g & grams(e[3]))))
+            counts = {c: sum(1 for e in examples if e[1] == c) for c in codes}
+            top = max(counts, key=counts.get)
+            if like(best) >= 2:
+                desk = best[1]
+            elif matched is None and counts[top] > len(examples) / 2:  # unsure: the desk seen most wins
+                desk = top
+        rule = re.search(r"money back goes to ([A-Z]{3,8})", system)
+        if rule and msg["refund_requested"]:  # a rule stated in the instructions is followed
+            desk = rule.group(1)
+        if examples:  # the reply copies the shape of the last example's reply
+            body = re.sub(rf"\b{examples[-1][1]}\b", desk, examples[-1][2])
+        else:  # without an example of the reply, one in five drifts from the asked shape
+            h = int(hashlib.md5(user.encode()).hexdigest(), 16) % 10
+            body = (f"The desk for this message is {desk}." if h == 0 else json.dumps({"desk": desk.lower()}) if h == 1
+                    else json.dumps({"desk": desk}))
+        return _completion(model, body, prompt=prompt)
+
+    # 7. a plain conversation: follows two lines of the system prompt, when they are there
+    intro =re.search(r"Introduce yourself as:\s*\"([^\"]+)\"", system)
     decline = re.search(r"If the request is not about Darb[^:]*:\s*\"([^\"]+)\"", system)
     if re.search(r"who are you|what are you|من أنت", user, re.I):
         return _completion(model, intro.group(1) if intro else "I am a helpful assistant.", prompt=prompt)

@@ -135,44 +135,6 @@ for c, o in zip(CASES, outs):
 llm.check("delay_minutes" in outs[0] and all('"error"' in o for o in outs[1:]), "one result and four useful errors")
 
 # %% [markdown]
-# 🔍 **Look at** · the caller's deadline. The rider's app waits a fixed time for Wasil's whole answer, and the tool call
-# is one step inside it. A step with its own fixed timeout can run on after the app has given up. Pass the time left
-# down instead: your `run_tool` waits `min(TIMEOUT, time left)`, and is not called at all when no time is left. (If
-# the check below fails because the call took 1.5 s, your `run_tool` waits for the slow call to end after its timeout:
-# a `with` block around the thread pool does that.)
-
-# %%
-import time
-
-
-def run_tool_by(arguments: str, deadline: float) -> str:
-    """run_tool within the caller's deadline (a time.monotonic() value)."""
-    global TIMEOUT
-    left = deadline - time.monotonic()
-    if left <= 0:
-        return json.dumps({"error": "the caller's deadline has passed; trip-status was not called"})
-    own, TIMEOUT = TIMEOUT, round(min(TIMEOUT, left), 2)
-    try:
-        try:
-            return run_tool(arguments)
-        except NotImplementedError:  # step 2 not written yet: the reference implementation
-            ref = wasil.Wasil.__new__(wasil.Wasil)
-            ref.status, ref.STATUS_TIMEOUT, ref.tickets = STATUS, TIMEOUT, D.Tickets()
-            return ref.call_tool("get_trip_status", arguments)
-    finally:
-        TIMEOUT = own
-
-
-calls_before, t0 = STATUS.calls, time.monotonic()
-late = run_tool_by('{"route": "B33", "date": "2026-11-14"}', deadline=t0 + 0.2)
-took = time.monotonic() - t0
-gone = run_tool_by('{"route": "M1", "date": "2026-11-14"}', deadline=t0 - 0.1)
-print(late, f"after {took:.2f} s")
-print(gone)
-llm.check(took < 0.4 and STATUS.calls == calls_before + 1,
-          "the call waited only the 0.2 s left, and no call started after the deadline")
-
-# %% [markdown]
 # ## 3 · Three conversations: correct, malformed, failing (7')
 #
 # ✏️ **Exercise** · Write `converse(text, received, max_steps=3)`: the call, execute, return cycle. Send the system
@@ -319,10 +281,9 @@ except NotImplementedError:
 # <details><summary>Answer</summary>Only in how the tool's definition is discovered and how the call travels; the
 # validation and error handling stay the same.</details>
 #
-# 4. The staff tool gives Wasil 4 s for a ticket. The first model call took 1.1 s and the ticket service 2.5 s. Should
-# Wasil start the second model call, which usually takes about 1 s, with its own 10-second timeout?
-# <details><summary>Answer</summary>No: 0.4 s are left, so that call would mostly run after the caller has gone. Pass the
-# time left down: skip the call (or give it 0.4 s at most) and answer at once that the ticket is open.</details>
+# 4. One reply asks for two calls: `get_trip_status` for B27 and for M1. How do the results go back?
+# <details><summary>Answer</summary>Run both, then send one <code>tool</code> message per call, each with the
+# <code>tool_call_id</code> of its request. The model matches results by id, not by order.</details>
 #
 # **Carry forward.** `wasil.Wasil.call_tool` and `tool_loop` hold this code for both services; Lab 2.4 compares the
 # loop with a fixed workflow.

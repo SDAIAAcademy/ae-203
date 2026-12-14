@@ -153,7 +153,7 @@ def network(rng: random.Random) -> dict:
 
 
 # ------------------------------------------------------------------ 300 rider messages
-# Lab 4.3 masks names, so some messages need a name. They use lettered Arabic placeholder names (the "so-and-so" of
+# The reference assistant masks names, so some messages need a name. They use lettered Arabic placeholder names (the "so-and-so" of
 # Arabic), never a real person's name. Each of the ten given-name slots and six family-name slots has its own
 # placeholder, so riders who share a name share a placeholder and no two different names collapse into one. Letters,
 # not digits: a digit inside a name would be read as a route or a date.
@@ -422,7 +422,7 @@ def grader_labels(pols: dict) -> list[dict]:
     return rows
 
 
-# ------------------------------------------------------------------ seeded risky items (Lab 4.3)
+# ------------------------------------------------------------------ seeded risky items (the reference assistant's checks)
 def risky(msgs: list[dict], pols: dict) -> list[dict]:
     rows = []
     for m in [m for m in msgs if m["pii"] and not m["injection"]][:12]:
@@ -545,7 +545,7 @@ COMPARISON = {
 }
 
 
-# ------------------------------------------------------------------ a slow endpoint's recorded timings (Lab 1.4) and stream
+# ------------------------------------------------------------------ write every data file
 def main() -> None:
     rng = random.Random(SEED)
     pols = all_policies()

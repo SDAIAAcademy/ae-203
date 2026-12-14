@@ -148,7 +148,7 @@ Lab 3.1 · 25 min
 
 Chunk the Arabic and English policy pages two ways and index both versions.
 
-[D3_1_chunking.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D3_1_chunking.ipynb)
+[D3_1_chunking.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_chunking.ipynb)
 
 - [ ] Load the pages and normalise Arabic (6 min)
 - [ ] Chunk by section (6 min)
@@ -250,7 +250,7 @@ Lab 3.2 · 25 min
 
 Compare keyword, vector and combined search on 30 questions with known source pages, by language.
 
-[D3_2_search.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D3_2_search.ipynb)
+[D3_2_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb)
 
 - [ ] An evaluation of search: hit at k and MRR (6 min)
 - [ ] Keyword search with BM25 (6 min)
@@ -342,7 +342,7 @@ Lab 3.3 · 25 min
 
 Generate answers that cite page and section and check automatically that each citation exists, is in force and supports the answer.
 
-[D3_3_citations.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D3_3_citations.ipynb)
+[D3_3_citations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_3_citations.ipynb)
 
 - [ ] Passages with identifiers in the prompt (6 min)
 - [ ] Answer and collect citations (7 min)
@@ -435,7 +435,7 @@ Lab 3.4 · 25 min
 
 Add an abstention rule and measure it on 30 questions the corpus cannot answer and 30 it can.
 
-[D3_4_abstention.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D3_4_abstention.ipynb)
+[D3_4_abstention.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb)
 
 - [ ] Scores of answerable and unanswerable questions (6 min)
 - [ ] An abstention rule (6 min)

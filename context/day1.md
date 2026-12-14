@@ -145,7 +145,7 @@ Lab 1.1 · 25 min
 
 Count tokens for Arabic and English rider messages and estimate daily cost and latency for 10,000 messages, with an open tokenizer and no model call.
 
-[D1_1_tokens_cost.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D1_1_tokens_cost.ipynb)
+[D1_1_tokens_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_1_tokens_cost.ipynb)
 
 - [ ] Count tokens per message, by language (5 min)
 - [ ] The same policy in Arabic and in English (5 min)
@@ -298,7 +298,7 @@ Lab 1.2 · 25 min
 
 Read the same request in three API shapes, fill the comparison table against the reference, and send one request to a hosted and a local endpoint through one client.
 
-[D1_2_three_shapes.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D1_2_three_shapes.ipynb)
+[D1_2_three_shapes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_2_three_shapes.ipynb)
 
 - [ ] Read the tool call out of each shape (6 min)
 - [ ] Read the usage out of each shape (6 min)
@@ -426,7 +426,7 @@ Lab 1.3 · 25 min
 
 Move the assistant's instructions into a versioned template, write two tests that pin its behaviour, and watch a well-meant edit fail them.
 
-[D1_3_prompt_versions.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D1_3_prompt_versions.ipynb)
+[D1_3_prompt_versions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_3_prompt_versions.ipynb)
 
 - [ ] Save the instructions with a header (5 min)
 - [ ] Load and render, refusing missing variables (7 min)
@@ -554,7 +554,7 @@ Lab 1.4 · 25 min
 
 Add a timeout, a retry with backoff and a fallback model, and test them against a simulated slow endpoint.
 
-[D1_4_retries.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D1_4_retries.ipynb)
+[D1_4_retries.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb)
 
 - [ ] Stream a reply and measure the time to first token (6 min)
 - [ ] A retry with exponential backoff (7 min)

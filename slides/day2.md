@@ -149,7 +149,7 @@ Lab 2.1 · 25 min
 
 Extract route, date and complaint type from 50 rider messages into a typed schema and measure the valid rate and field accuracy.
 
-[D2_1_schemas.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D2_1_schemas.ipynb)
+[D2_1_schemas.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_1_schemas.ipynb)
 
 - [ ] The schema: RiderMessage (5 min)
 - [ ] Ask for it with a JSON Schema response format (6 min)
@@ -244,7 +244,7 @@ Lab 2.2 · 25 min
 
 Feed validation errors back to the model, cap the retries and route failures to a human queue, with tests and a measured valid-output rate.
 
-[D2_2_repair_fallback.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D2_2_repair_fallback.ipynb)
+[D2_2_repair_fallback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_2_repair_fallback.ipynb)
 
 - [ ] A validation error as a repair message (6 min)
 - [ ] The repair loop with a cap (7 min)
@@ -387,7 +387,7 @@ Lab 2.3 · 25 min
 
 Expose the trip-status service as a tool and handle a correct call, a malformed call, a tool error and a timeout, with a test for each.
 
-[D2_3_tool_calling.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D2_3_tool_calling.ipynb)
+[D2_3_tool_calling.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_3_tool_calling.ipynb)
 
 - [ ] A tool definition from a typed model (5 min)
 - [ ] Run a call: validate, execute, return (6 min)
@@ -478,7 +478,7 @@ Lab 2.4 · 25 min
 
 Write one task (a delay complaint that ends in a ticket) as a fixed workflow and as a tool loop, and compare steps, cost and failures on ten cases.
 
-[D2_4_workflow_agent.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D2_4_workflow_agent.ipynb)
+[D2_4_workflow_agent.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_4_workflow_agent.ipynb)
 
 - [ ] The fixed workflow (6 min)
 - [ ] The tool loop (7 min)

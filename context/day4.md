@@ -137,7 +137,7 @@ Lab 4.1 · 25 min
 
 Write code-based checks for 40 golden cases, run them against the assistant, report pass rates per category, and re-run after one change.
 
-[D4_1_eval_set.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D4_1_eval_set.ipynb)
+[D4_1_eval_set.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb)
 
 - [ ] Read the cases and write two of your own (6 min)
 - [ ] A check per category (7 min)
@@ -223,7 +223,7 @@ Lab 4.2 · 25 min
 
 Write a binary faithfulness grader and measure its agreement with 30 labelled answers.
 
-[D4_2_grader.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D4_2_grader.ipynb)
+[D4_2_grader.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb)
 
 - [ ] The grader prompt (6 min)
 - [ ] Grade one answer and parse the verdict (7 min)
@@ -322,7 +322,7 @@ Lab 4.3 · 25 min
 
 Mask personal data in messages and logs and flag instruction-like text in retrieved pages, with a before-and-after table on 30 seeded items.
 
-[D4_3_safety_checks.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D4_3_safety_checks.ipynb)
+[D4_3_safety_checks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_safety_checks.ipynb)
 
 - [ ] Mask personal data (7 min)
 - [ ] Flag instruction-like text (7 min)
@@ -436,7 +436,7 @@ Lab 4.4 · 25 min
 
 Wrap the assistant in a web API with a health check and run the tests against recorded model responses; report cost per 1,000 requests.
 
-[D4_4_service.ipynb](https://sdaiaacademy.github.io/ae-203/labs/D4_4_service.ipynb)
+[D4_4_service.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb)
 
 - [ ] The API: health and ask (6 min)
 - [ ] Record and replay model responses (7 min)

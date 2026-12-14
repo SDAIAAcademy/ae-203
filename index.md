@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-203/slides/day1.md
   - Count the tokens of a request, its instructions and its tool definitions
   - Compare the token cost of the same text in Arabic and English
   - Estimate daily cost and latency from tokens and example prices
-  - [Lab 1.1: Tokens and cost for 10,000 messages (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D1_1_tokens_cost.ipynb)
+  - [Lab 1.1: Tokens and cost for 10,000 messages (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_1_tokens_cost.ipynb)
 - **Session 2: Three API shapes, one interface**
   - Locate messages, tool calls and usage in each of the three API shapes
   - Fill a comparison table that matches the reference
   - Switch between a hosted and a local endpoint by configuration
-  - [Lab 1.2: One request, three shapes, one client (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D1_2_three_shapes.ipynb)
+  - [Lab 1.2: One request, three shapes, one client (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_2_three_shapes.ipynb)
 - **Session 3: Prompts as versioned code**
   - Separate system instructions from the rider's message
   - Keep a prompt as a versioned template with an owner
   - Pin a prompt's behaviour with tests before a release
-  - [Lab 1.3: Wasil's instructions as a versioned template (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D1_3_prompt_versions.ipynb)
+  - [Lab 1.3: Wasil's instructions as a versioned template (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_3_prompt_versions.ipynb)
 - **Session 4: Streaming, timeouts and retries**
   - Measure the time to first token of a streamed reply
   - Retry only the errors worth retrying, with backoff
   - Fall back to a second model and test every path
-  - [Lab 1.4: Timeouts, retries and a fallback model (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D1_4_retries.ipynb)
+  - [Lab 1.4: Timeouts, retries and a fallback model (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb)
 
 ### Day 2: Structured data and tools
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-203/slides/day2.md
   - Write a schema whose constraints catch wrong values
   - Request output under a JSON Schema response format
   - Measure the valid-output rate on a sample of messages
-  - [Lab 2.1: Route, date and complaint type as a typed object (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D2_1_schemas.ipynb)
+  - [Lab 2.1: Route, date and complaint type as a typed object (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_1_schemas.ipynb)
 - **Session 2: Validation, retry and fallback**
   - Turn a validation error into a repair message
   - Cap the retries of a repair loop
   - Route failures to a human queue and measure against a target
-  - [Lab 2.2: Repair, cap and a human queue (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D2_2_repair_fallback.ipynb)
+  - [Lab 2.2: Repair, cap and a human queue (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_2_repair_fallback.ipynb)
 - **Session 3: Tool calling**
   - Define a tool from a typed argument model
   - Validate arguments and return errors the model can act on
   - Test correct calls, malformed calls, tool errors and timeouts
-  - [Lab 2.3: The trip-status service as a tool (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D2_3_tool_calling.ipynb)
+  - [Lab 2.3: The trip-status service as a tool (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_3_tool_calling.ipynb)
 - **Session 4: Workflow or agent**
   - Write a task as a fixed workflow of model and tool steps
   - Write the same task as a model-driven tool loop
   - Choose between them from measured steps, cost and failures
-  - [Lab 2.4: Workflow or tool loop (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D2_4_workflow_agent.ipynb)
+  - [Lab 2.4: Workflow or tool loop (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_4_workflow_agent.ipynb)
 
 ### Day 3: Grounded answers
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-203/slides/day3.md
   - Normalise Arabic text before indexing
   - Chunk pages by section and by fixed windows
   - Index chunks in SQLite full-text search and query them
-  - [Lab 3.1: Two chunkings of the policy corpus (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D3_1_chunking.ipynb)
+  - [Lab 3.1: Two chunkings of the policy corpus (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_chunking.ipynb)
 - **Session 2: Lexical, dense and hybrid search**
   - Measure search with hit at k and mean reciprocal rank
   - Compare keyword and vector search by language
   - Fuse two rankings with reciprocal rank fusion
-  - [Lab 3.2: Keyword, vector and hybrid search (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D3_2_search.ipynb)
+  - [Lab 3.2: Keyword, vector and hybrid search (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb)
 - **Session 3: Answers with citations**
   - Give the model passages with stable identifiers
   - Check by code that each citation exists and supports the answer
   - Keep superseded pages from being cited
-  - [Lab 3.3: Answers with checked citations (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D3_3_citations.ipynb)
+  - [Lab 3.3: Answers with checked citations (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_3_citations.ipynb)
 - **Session 4: Saying the answer is not there**
   - Set an abstention threshold from measured scores
   - Measure abstention and false abstention rates
   - Tell the rider plainly and offer a person
-  - [Lab 3.4: Saying the answer is not there (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D3_4_abstention.ipynb)
+  - [Lab 3.4: Saying the answer is not there (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb)
 
 ### Day 4: Evaluate, protect and ship
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ae-203/slides/day4.md
   - Write golden cases with code-based checks
   - Report pass rates per category
   - Re-run the set after a change and compare
-  - [Lab 4.1: Forty golden cases (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D4_1_eval_set.ipynb)
+  - [Lab 4.1: Forty golden cases (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb)
 - **Session 2: One model grader, checked against labels**
   - Write a binary grader prompt with a parsable verdict
   - Measure agreement and kappa against labels
   - Decide when a model grader can be trusted
-  - [Lab 4.2: A faithfulness grader against labels (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D4_2_grader.ipynb)
+  - [Lab 4.2: A faithfulness grader against labels (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb)
 - **Session 3: Input and output checks**
   - Mask personal data before it reaches a model or a log
   - Flag instruction-like text in messages and retrieved pages
   - Count blocked, masked and passed cases with false positives
-  - [Lab 4.3: Masking and flagging (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D4_3_safety_checks.ipynb)
+  - [Lab 4.3: Masking and flagging (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_safety_checks.ipynb)
 - **Session 4: Packaging the assistant as a service**
   - Wrap the assistant in a web API with a health check
   - Test the service on recorded model responses
   - Report cost per 1,000 requests from measured usage
-  - [Lab 4.4: Wasil as a tested web service (25 min)](https://sdaiaacademy.github.io/ae-203/labs/D4_4_service.ipynb)
+  - [Lab 4.4: Wasil as a tested web service (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -221,4 +221,4 @@ An assistant for one of three supplied cases or an approved own case, submitted 
 
 SDAIA Academy · AI Engineering Track · Building Applications on Language Models
 
-Course version 2027.2.0 · engine 1.0.0 · built 2026-12-09 · commit 5c9b599
+Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit d4cfe90

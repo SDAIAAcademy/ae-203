@@ -64,22 +64,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Tokens and cost for 10,000 messages | [`D1_1_tokens_cost.ipynb`](labs/D1_1_tokens_cost.ipynb) |
-| 1.2 | Day 1 · Session 2 | One request, three shapes, one client | [`D1_2_three_shapes.ipynb`](labs/D1_2_three_shapes.ipynb) |
-| 1.3 | Day 1 · Session 3 | Wasil's instructions as a versioned template | [`D1_3_prompt_versions.ipynb`](labs/D1_3_prompt_versions.ipynb) |
-| 1.4 | Day 1 · Session 4 | Timeouts, retries and a fallback model | [`D1_4_retries.ipynb`](labs/D1_4_retries.ipynb) |
-| 2.1 | Day 2 · Session 1 | Route, date and complaint type as a typed object | [`D2_1_schemas.ipynb`](labs/D2_1_schemas.ipynb) |
-| 2.2 | Day 2 · Session 2 | Repair, cap and a human queue | [`D2_2_repair_fallback.ipynb`](labs/D2_2_repair_fallback.ipynb) |
-| 2.3 | Day 2 · Session 3 | The trip-status service as a tool | [`D2_3_tool_calling.ipynb`](labs/D2_3_tool_calling.ipynb) |
-| 2.4 | Day 2 · Session 4 | Workflow or tool loop | [`D2_4_workflow_agent.ipynb`](labs/D2_4_workflow_agent.ipynb) |
-| 3.1 | Day 3 · Session 1 | Two chunkings of the policy corpus | [`D3_1_chunking.ipynb`](labs/D3_1_chunking.ipynb) |
-| 3.2 | Day 3 · Session 2 | Keyword, vector and hybrid search | [`D3_2_search.ipynb`](labs/D3_2_search.ipynb) |
-| 3.3 | Day 3 · Session 3 | Answers with checked citations | [`D3_3_citations.ipynb`](labs/D3_3_citations.ipynb) |
-| 3.4 | Day 3 · Session 4 | Saying the answer is not there | [`D3_4_abstention.ipynb`](labs/D3_4_abstention.ipynb) |
-| 4.1 | Day 4 · Session 1 | Forty golden cases | [`D4_1_eval_set.ipynb`](labs/D4_1_eval_set.ipynb) |
-| 4.2 | Day 4 · Session 2 | A faithfulness grader against labels | [`D4_2_grader.ipynb`](labs/D4_2_grader.ipynb) |
-| 4.3 | Day 4 · Session 3 | Masking and flagging | [`D4_3_safety_checks.ipynb`](labs/D4_3_safety_checks.ipynb) |
-| 4.4 | Day 4 · Session 4 | Wasil as a tested web service | [`D4_4_service.ipynb`](labs/D4_4_service.ipynb) |
+| 1.1 | Day 1 · Session 1 | Tokens and cost for 10,000 messages | [`D1_1_tokens_cost.ipynb`](labs/D1_1_tokens_cost.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_1_tokens_cost.ipynb) |
+| 1.2 | Day 1 · Session 2 | One request, three shapes, one client | [`D1_2_three_shapes.ipynb`](labs/D1_2_three_shapes.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_2_three_shapes.ipynb) |
+| 1.3 | Day 1 · Session 3 | Wasil's instructions as a versioned template | [`D1_3_prompt_versions.ipynb`](labs/D1_3_prompt_versions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_3_prompt_versions.ipynb) |
+| 1.4 | Day 1 · Session 4 | Timeouts, retries and a fallback model | [`D1_4_retries.ipynb`](labs/D1_4_retries.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb) |
+| 2.1 | Day 2 · Session 1 | Route, date and complaint type as a typed object | [`D2_1_schemas.ipynb`](labs/D2_1_schemas.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_1_schemas.ipynb) |
+| 2.2 | Day 2 · Session 2 | Repair, cap and a human queue | [`D2_2_repair_fallback.ipynb`](labs/D2_2_repair_fallback.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_2_repair_fallback.ipynb) |
+| 2.3 | Day 2 · Session 3 | The trip-status service as a tool | [`D2_3_tool_calling.ipynb`](labs/D2_3_tool_calling.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_3_tool_calling.ipynb) |
+| 2.4 | Day 2 · Session 4 | Workflow or tool loop | [`D2_4_workflow_agent.ipynb`](labs/D2_4_workflow_agent.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_4_workflow_agent.ipynb) |
+| 3.1 | Day 3 · Session 1 | Two chunkings of the policy corpus | [`D3_1_chunking.ipynb`](labs/D3_1_chunking.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_chunking.ipynb) |
+| 3.2 | Day 3 · Session 2 | Keyword, vector and hybrid search | [`D3_2_search.ipynb`](labs/D3_2_search.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb) |
+| 3.3 | Day 3 · Session 3 | Answers with checked citations | [`D3_3_citations.ipynb`](labs/D3_3_citations.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_3_citations.ipynb) |
+| 3.4 | Day 3 · Session 4 | Saying the answer is not there | [`D3_4_abstention.ipynb`](labs/D3_4_abstention.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb) |
+| 4.1 | Day 4 · Session 1 | Forty golden cases | [`D4_1_eval_set.ipynb`](labs/D4_1_eval_set.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb) |
+| 4.2 | Day 4 · Session 2 | A faithfulness grader against labels | [`D4_2_grader.ipynb`](labs/D4_2_grader.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb) |
+| 4.3 | Day 4 · Session 3 | Masking and flagging | [`D4_3_safety_checks.ipynb`](labs/D4_3_safety_checks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_safety_checks.ipynb) |
+| 4.4 | Day 4 · Session 4 | Wasil as a tested web service | [`D4_4_service.ipynb`](labs/D4_4_service.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone

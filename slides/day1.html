@@ -95,7 +95,7 @@ daily_cost(10_000, 490, 60, 3.00, 15.00)   # 23.7 a day</code></pre>
     <div class="stat"><div class="big">2.1 s</div><div class="lbl">per reply with 0.6 s to the first token, 60 tokens at 40 per second (assumed)</div></div>
     <div class="stat"><div class="big">0.42</div><div class="lbl">requests per second in the busiest hour, if 15% of 10,000 arrive then</div></div>
   </div>
-  <aside class="notes"><p>Lab 1.1 step 5. The time to first token and the output speed are assumptions until Lab 1.4 and a real provider measure them. Short outputs are cheap and fast: asking for a short reply is a design decision. The busiest hour, not the daily total, is what meets rate limits.</p></aside>
+  <aside class="notes"><p>Lab 1.1 step 5. The time to first token and the output speed are assumptions until a real provider measures them. Short outputs are cheap and fast: asking for a short reply is a design decision. The busiest hour, not the daily total, is what meets rate limits.</p></aside>
 </section>
 
 <section class="slide" id="choose-model-per-task" data-label="Model per task" data-lo="LO1">
@@ -109,7 +109,7 @@ daily_cost(10_000, 490, 60, 3.00, 15.00)   # 23.7 a day</code></pre>
     <tr><td>Grade answers</td><td>Agrees with human labels</td><td>Validated on Day 4 before use</td></tr>
   </table>
   <div class="callout note mt-s"><b>Where data may go decides first.</b> Content classified above what a hosted provider may receive stays on a local model, whatever the scores.</div>
-  <aside class="notes"><p>No model names on this slide on purpose: names and prices change monthly. The method holds: a small evaluation (Day 4) decides, not a leaderboard. The last line links to the data protection officer's question on Day 4: the national data classification levels decide which content may go to a hosted model at all.</p></aside>
+  <aside class="notes"><p>No model names on this slide on purpose: names and prices change monthly. The method holds: a small evaluation (Day 4) decides, not a leaderboard. The last line is a rule, not a score: the national data classification levels decide which content may go to a hosted model at all, and AE-207 (responsible and secure AI engineering) implements it.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO1">
@@ -217,22 +217,7 @@ usage = resp.usage</code></pre>
       <div class="card c-navy flat"><h4>A gateway or library</h4><p class="small mb0">LiteLLM and similar tools translate between providers for you, with routing and budgets.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Show labs/llm.py on screen: complete() builds the request once; the provider is configuration. The scripted provider is the course's offline stand-in: rules, not a model, so labs run without a key. Never present its answers as a model's. A gateway is worth it when several teams share keys, budgets and routing.</p><p>Sources: LiteLLM documentation.</p></aside>
-</section>
-
-<section class="slide" id="connection-per-call" data-label="Connections" data-lo="LO1 LO7">
-  <div class="kicker">Before the first token</div>
-  <h2>A new client for every call opens a new connection every time</h2>
-  <table class="t small">
-    <tr><th>One complaint, three model calls</th><th>New client per call</th><th>One client, reused</th></tr>
-    <tr><td>Call 1: lookup, TCP, TLS</td><td>20 + 40 + 40 ms</td><td>20 + 40 + 40 ms</td></tr>
-    <tr><td>Call 2</td><td>20 + 40 + 40 ms</td><td>reused: 0 ms</td></tr>
-    <tr><td>Call 3</td><td>20 + 40 + 40 ms</td><td>reused: 0 ms</td></tr>
-    <tr><td><b>Set-up for the complaint</b></td><td><b>300 ms</b></td><td><b>100 ms</b></td></tr>
-  </table>
-  <p class="small mt-s">Assumed: a 40 ms round trip and a 20 ms name lookup; TCP and TLS 1.3 take one round trip each.</p>
-  <div class="callout tip mt-s"><b>Make the client once and reuse it:</b> its pool keeps the connection open. <code>llm.client()</code> keeps one per provider (Lab 1.2).</div>
-  <aside class="notes"><p>Three minutes, taken from the two slides that follow: show local-endpoint and free-models-change briskly, since Lab 1.2 step 4 and the lab notes repeat them. Numbers from labs/_tools/call_artifacts.py, which states the assumptions. Ask the room: which column do you get when the code builds OpenAI(...) inside the function that makes each call? The left one. The set-up comes before the request is even sent, so it adds to the time to first token of every call. At Wasil's volume, 20,000 calls a day (10,000 requests at two calls each, an example mix) with a new client each spend about 33 minutes a day on set-up alone. The rule holds for any HTTP library: one client or session per process and server, not one per request.</p><p>Show llm.client() in labs/llm.py: a dictionary of clients keyed by address, key and timeout, filled on the first call. The HTTPX documentation explains why it pays: a client instance pools connections and reuses them, so later requests skip the handshakes. The OpenAI Python README speaks of the client's connection pool and says the underlying HTTP connections are closed when the client is closed or garbage collected, so close a client only when the process ends or the settings change.</p><p>Sources: HTTPX clients page; OpenAI Python library.</p></aside>
+  <aside class="notes"><p>Show labs/llm.py on screen: complete() builds the request once; the provider is configuration. The scripted provider is the course's offline stand-in: rules, not a model, so labs run without a key. Never present its answers as a model's. A gateway is worth it when several teams share keys, budgets and routing. Make the client once and reuse it: llm.client() keeps one per provider, so calls share its open connections.</p><p>Sources: LiteLLM documentation.</p></aside>
 </section>
 
 <section class="slide" id="local-endpoint" data-label="Local" data-lo="LO1">
@@ -294,7 +279,23 @@ usage = resp.usage</code></pre>
     <li>The system message holds what is true for every rider: identity, rules, the date.</li>
     <li>The user message holds only what this rider wrote. Never paste rider text into the instructions.</li>
   </ul>
-  <aside class="notes"><p>The separation is not a security boundary: a model can still follow instructions written in the user's text (Day 4). It is a clarity boundary: it keeps the authority's rules in one reviewed place and makes the rider's words data.</p></aside>
+  <aside class="notes"><p>The separation is not a security boundary: a model can still follow instructions written in the user's text, which AE-207 (responsible and secure AI engineering) defends against. It is a clarity boundary: it keeps the authority's rules in one reviewed place and makes the rider's words data.</p></aside>
+</section>
+
+<section class="slide" id="audience-and-level" data-label="Audience" data-lo="LO1">
+  <div class="kicker">Who reads the answer</div>
+  <h2>Name the reader, the level and the length: the same facts read differently</h2>
+  <table class="t small">
+    <tr><th>In the instructions</th><th>Wasil, for a rider</th><th>A summary, for the duty manager</th></tr>
+    <tr><td>Reader</td><td>a rider, on a phone</td><td>the duty manager, at a desk</td></tr>
+    <tr><td>Language and level</td><td>the rider's language, plain words, no codes</td><td>English, route codes and policy section ids</td></tr>
+    <tr><td>Length and order</td><td>at most 60 words, the next step last</td><td>one line a complaint, figures first</td></tr>
+  </table>
+  <div class="cols cols-2 mt-s">
+    <div class="chat"><div class="msg ai"><span class="who">For the rider</span>Your bus was 31 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used.</div></div>
+    <div class="chat"><div class="msg ai"><span class="who">For the duty manager</span>B27 · 2026-11-14 · delay 31 min · refund-eligible (P03.1) · claim not yet made</div></div>
+  </div>
+  <aside class="notes"><p>The facts are the same; the reader decides the words. Each instruction is a property a test can check, as in Lab 1.3: count the words of the rider's reply, check its script matches the rider's message, check that no section id such as P03.1 appears in it. "Be clear and concise" is not testable; "at most 60 words, no internal codes" is. The 25-minute bus threshold is Darb's refund policy in the lab data.</p></aside>
 </section>
 
 <section class="slide" id="examples-in-prompt" data-label="Examples" data-lo="LO1">
@@ -310,7 +311,7 @@ usage = resp.usage</code></pre>
       <div class="card c-coral flat"><h4>Keep them few</h4><p class="small mb0">Each example is sent on every call; it is part of the stable prefix.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Examples are tokens too: two good examples cost a few dozen tokens per call, 10,000 times a day. They earn their place only if a test shows they help. Day 2 measures the valid-output rate with and without them as a stretch.</p></aside>
+  <aside class="notes"><p>Examples are tokens too: two good examples cost a few dozen tokens per call, 10,000 times a day. They earn their place only if a test shows they help. Day 4 Session 3 chooses examples with the evaluation set and measures what they buy.</p></aside>
 </section>
 
 <section class="slide" id="prompt-as-file" data-label="Prompt file" data-lo="LO1 LO5">
@@ -333,6 +334,22 @@ If the request is not about Darb, reply: ...</code></pre>
     </ul>
   </div>
   <aside class="notes"><p>The loader in the lab refuses to render when {today} is missing, so a template never reaches the model with a hole in it. Any template engine works; the point is the file, the version and the refusal.</p></aside>
+</section>
+
+<section class="slide" id="render-before-send" data-label="Rendering" data-lo="LO1">
+  <div class="kicker">Lab 1.3 · step 2</div>
+  <h2>Test the rendered prompt, not the template: three ways rendering goes wrong</h2>
+  <pre class="code s" data-file="Python's str.format, the renderer of Lab 1.3"><code class="language-python">&gt;&gt;&gt; "Today is {today}. Example: {example}".format(today="2026-11-15")
+KeyError: 'example'                       # a missing value: refuse, never send the hole
+&gt;&gt;&gt; 'Reply as {"route": "B27"}'.format()
+KeyError: '"route"'                       # JSON braces read as a placeholder
+&gt;&gt;&gt; 'Reply as {{"route": "B27"}}'.format()
+'Reply as {"route": "B27"}'               # doubled braces print one</code></pre>
+  <ul class="bullets small mt-s">
+    <li>A template sent with <code>{today}</code> still in it makes the model guess the date.</li>
+    <li>Rider text goes in the user message, never into the system template.</li>
+  </ul>
+  <aside class="notes"><p>Run the three lines in a Python shell if the room doubts them. Other template engines use other markers (string.Template uses $today, Jinja uses double braces); the habit is the same: render with sample values in a test, check that no marker is left, and look at the rendered text once before a release. The third rule repeats the first slide of the session for a reason: pasting the rider's words into the system template gives them the authority of Darb's instructions.</p></aside>
 </section>
 
 <section class="slide" id="tests-pin-behaviour" data-label="Prompt tests" data-lo="LO1 LO5">
@@ -404,45 +421,6 @@ def test_declines_off_topic(system):
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="streaming" data-label="Streaming" data-lo="LO1 LO7">
-  <div class="kicker">Lab 1.4 · step 1</div>
-  <h2>Streaming shows the first words early; the total time stays the same</h2>
-  <div class="cols cols-2">
-    <div class="stat"><div class="big">0.60 s</div><div class="lbl">to the first word on the simulated endpoint</div></div>
-    <div class="stat"><div class="big">about 1 s</div><div class="lbl">to the whole reply</div></div>
-  </div>
-  <ul class="bullets small mt">
-    <li>Stream to a person reading; do not stream to code that needs the whole JSON.</li>
-    <li>A streamed reply can still fail half way: handle the cut-off end.</li>
-  </ul>
-  <aside class="notes"><p>Numbers from the simulated endpoint in Lab 1.4 (a planned delay before the first word, then a fixed gap between words), so they are nearly the same on every laptop. With a real provider, ask for stream=True in Chat Completions and read the chunks; the time to first token is then a real measurement worth logging.</p></aside>
-</section>
-
-<section class="slide" id="buffered-stream" data-label="Buffered stream" data-lo="LO1 LO7">
-  <div class="kicker">Timing evidence</div>
-  <h2>The model streamed, yet the rider still waited for the whole reply</h2>
-  <table class="t small">
-    <tr><th>The same reply, timed after each hop</th><th>First byte</th><th>Last byte</th><th>Reads</th></tr>
-    <tr><td>Leaving the model server</td><td>0.60 s</td><td>1.15 s</td><td>12</td></tr>
-    <tr><td>After Darb's API gateway</td><td>0.61 s</td><td>1.16 s</td><td>12</td></tr>
-    <tr><td>On the rider's phone, after the edge proxy</td><td>1.17 s</td><td>1.17 s</td><td>1</td></tr>
-  </table>
-  <p class="lead mt">Which hop holds the reply back?</p>
-  <aside class="notes"><p>Two minutes for this slide and two for the next; the time comes from timeouts (shortened to one minute) and backoff-jitter, which Lab 1.4 step 2 repeats. Planned values from labs/_tools/call_artifacts.py: the model sends 12 pieces 0.05 s apart from 0.60 s, and each hop adds 0.01 s. Let the room answer before the next slide. The streaming code was right; the rider's experience was not.</p></aside>
-</section>
-
-<section class="slide" id="find-the-buffer" data-label="Find the buffer" data-lo="LO1 LO7">
-  <div class="kicker">Hop by hop</div>
-  <h2>The first hop where first and last byte meet is the one that buffers</h2>
-  <ul class="bullets">
-    <li>Time the first byte, the last byte and the number of reads after each hop, from the model outward.</li>
-    <li>A hop that buffers holds every piece until the reply is complete: first byte equals last byte, in one read, while the hop before it still streams.</li>
-    <li>Here that is the edge proxy. Turn off response buffering for the streaming route there, then time it again.</li>
-  </ul>
-  <div class="callout warn mt"><b>Change only the hop the numbers name.</b> If the gateway's row had already shown one read, the proxy after it would be innocent.</div>
-  <aside class="notes"><p>A parallel case from the same script: the model starts at 0.45 s and sends 20 pieces until 1.21 s; after the gateway the first and last byte both arrive at 1.23 s in one read, and the phone sees 1.24 s. There the gateway buffers and the proxy only passes on what it got. Proxies and gateways can be set to buffer whole responses, some of them by default, and compression or content inspection can do the same; the fix is a setting of that hop for the streaming route. Lab 1.4 shows the effect with a relay that buffers: the time to first token becomes the total time.</p></aside>
-</section>
-
 <section class="slide" id="timeouts" data-label="Timeouts" data-lo="LO1 LO7">
   <div class="kicker">Never wait forever</div>
   <h2>Every model call needs a timeout shorter than the rider's patience</h2>
@@ -451,7 +429,19 @@ def test_declines_off_topic(system):
     <li>Set it from your latency budget: Wasil's reply should start within a few seconds.</li>
     <li>A timeout is a failure you chose: decide what happens next, retry or fall back.</li>
   </ul>
-  <aside class="notes"><p>One minute: the slide was shortened to make room for the two slides on buffering. The client's default may be long: the OpenAI Python client takes a timeout argument, and llm.client() passes timeout and max_retries explicitly so nobody relies on a library default. Ask what Wasil should tell a rider after a timeout: that the answer is delayed and a ticket can be opened, not silence.</p></aside>
+  <aside class="notes"><p>The client's default may be long: the OpenAI Python client takes a timeout argument, and llm.client() passes timeout and max_retries explicitly so nobody relies on a library default. Ask what Wasil should tell a rider after a timeout: that the answer is delayed and a ticket can be opened, not silence.</p></aside>
+</section>
+
+<section class="slide" id="worst-case-time" data-label="Worst case" data-lo="LO1 LO7">
+  <div class="kicker">Lab 1.4 · step 1</div>
+  <h2>Add up the worst case before choosing the timeout and the retries</h2>
+  <div class="callout note"><b>Worst case</b> = (retries + 1) × timeout + the waits between attempts, plus the same for a fallback model.</div>
+  <table class="t small mt-s">
+    <tr><th>Policy for one model call</th><th>Worst case</th><th>Darb's budget: 20 s</th></tr>
+    <tr><td>Timeout 10 s, 3 retries, waits 1, 2 and 4 s</td><td>4 × 10 + 7 = 47 s</td><td>over</td></tr>
+    <tr><td>Timeout 4 s, 2 retries, waits 0.5 and 1 s, then a fallback with one 4 s attempt</td><td>3 × 4 + 1.5 + 4 = 17.5 s</td><td>fits</td></tr>
+  </table>
+  <aside class="notes"><p>The budget is Darb's: within 20 seconds the rider sees the answer or a message that it is delayed, with a ticket offered. Choose the timeout from the budget, not from a library default. The worst case is rare, but it is what a rider meets on the day the provider is struggling, which is the day that matters. A client library that retries on its own multiplies this: count its retries too, or turn them off, as llm.client() does with max_retries=0.</p></aside>
 </section>
 
 <section class="slide" id="which-errors-retry" data-label="Retry or not" data-lo="LO1 LO7">
@@ -470,17 +460,19 @@ def test_declines_off_topic(system):
 
 <section class="slide" id="backoff-jitter" data-label="Backoff" data-lo="LO1 LO7">
   <div class="kicker">How long to wait</div>
-  <h2>Wait longer after each failure, with a little randomness</h2>
+  <h2>Wait longer after each failure, or as long as the server asked</h2>
   <pre class="code s" data-file="Lab 1.4 · call_with_retry"><code class="language-python">for attempt in range(retries + 1):
+    hint = None
     try:
         return endpoint(prompt, timeout=timeout)
     except TimeoutError: ...
     except EndpointError as e:
         if e.status not in RETRYABLE:
             raise                      # a 400 is not retried
-    time.sleep(base * 2 ** attempt + random.uniform(0, base))</code></pre>
-  <div class="callout tip mt"><b>Jitter</b> keeps clients that failed together from retrying together.</div>
-  <aside class="notes"><p>In the lab's run: a timeout, then a 429, then an answer on the third attempt. Exponential backoff gives the provider room; jitter spreads the retries. A provider's Retry-After header, when present, beats your own guess.</p></aside>
+        hint = e.retry_after           # the server's Retry-After, or None
+    time.sleep(hint if hint is not None else base * 2 ** attempt)</code></pre>
+  <div class="callout tip mt"><b>A 429 with Retry-After: 20</b> means 20 s. If that does not fit the budget, go to the fallback at once.</div>
+  <aside class="notes"><p>In the lab's run: a timeout, a wait of 0.05 s, then a 429 that asked for 0.3 s, then an answer on the third attempt. Exponential backoff gives the provider room; the server's own hint beats your guess. Many clients failing at the same moment and retrying together is a service-wide problem: AE-204 (integration engineering) adds random jitter and a retry budget shared by all requests.</p></aside>
 </section>
 
 <section class="slide" id="fallback-model" data-label="Fallback" data-lo="LO1 LO7">
@@ -503,7 +495,7 @@ def test_declines_off_topic(system):
   <table class="t small">
     <tr><th>Test</th><th>Plan of the endpoint</th><th>Expected</th></tr>
     <tr><td>slow then ok</td><td>0.8 s, then 0.05 s</td><td>one timeout, then the reply</td></tr>
-    <tr><td>rate limited twice</td><td>429, 429, then 0 s</td><td>three attempts</td></tr>
+    <tr><td>rate limited, waits as told</td><td>429 asking 0.2 s, 429, then 0 s</td><td>three attempts, first wait 0.2 s</td></tr>
     <tr><td>fallback after server errors</td><td>503 three times</td><td>the fallback answers</td></tr>
     <tr><td>bad request not retried</td><td>400</td><td>one attempt, no fallback</td></tr>
   </table>

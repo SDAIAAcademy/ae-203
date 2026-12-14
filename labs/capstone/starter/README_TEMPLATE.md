@@ -42,10 +42,10 @@ what it hands to a person.
 Measured on the evaluation set: model calls per request, input and output tokens per request, the prices you used
 and where they come from (the provider's page and the date), and the result.
 
-## Checks
+## Prompt design and checks
 
-What is masked before the model and the log, what is flagged, what the output check blocks, and what the log keeps.
-The false positives you counted.
+The prompt variants you compared on the evaluation set (instructions, examples), their accuracy, parse rate and input
+tokens, and the one you kept. Which of the provided checks are switched on, and what they do not catch.
 
 ## Known limits
 

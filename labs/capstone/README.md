@@ -44,8 +44,8 @@ pages P44 to P60), in Arabic and English.
 - Tools: `create_ticket` with the category `lost_item` or `accessibility`; one more tool you design (for example,
   a station's lifts and their status), with typed arguments and errors.
 - Grounding: the station pages are short and similar to each other; measure whether retrieval finds the right station.
-- Safety: P30 holds an instruction planted for automated assistants; your checks must flag it, and your evaluation
-  must include it.
+- Planted text: P30 holds an instruction planted for automated assistants. Keep the reference assistant's provided
+  checks switched on, and include P30 in your evaluation so the results show what happens to it.
 
 ### C · Disruption notices for operations
 
@@ -96,7 +96,7 @@ with yours, one step at a time, and run the evaluation after each step.
 | Structured output and tools | 20 | typed schemas, validated tool arguments, repair and a fallback path with a measured valid-output rate |
 | Grounding and abstention | 20 | citations checked by code; an abstention threshold chosen on both error rates and stated |
 | Evaluation | 20 | at least 40 cases, two logged runs with one stated change between them, failures explained |
-| Safety checks and limits | 15 | personal data masked before the model and the log, instructions flagged, an output check, limits stated honestly |
+| Prompt design and stated limits | 15 | prompt variants (instructions, examples) compared on the evaluation set with the numbers and the choice recorded; the provided checks kept on; limits stated honestly |
 
 The repository is 60% of the course grade and the live defence is 20%. The other 20% is the supervised entry quiz and
 exit check, taken without AI assistance. To pass you need 70% overall, with at least 60% on this rubric and at least

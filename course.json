@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "ae-203",
   "code": "AE-203",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Building Applications on Language Models",
     "ar": "بناء التطبيقات القائمة على النماذج اللغوية"
   },
-  "tagline": "Build a tested bilingual assistant service on any language model: typed outputs, tools, grounded answers, evaluation and safety checks",
-  "description": "Participants build a bilingual rider assistant for a fictional transit authority on top of any language model, hosted or open-weight. They call models through a provider-neutral interface, extract validated structured data from rider messages, add tool calls to a synthetic trip-status service, ground answers in a policy corpus with citations and abstention, write a small evaluation set and run the assistant against it, and add input and output checks for personal data and instruction-like text. The result is a small tested web service.",
+  "tagline": "Build a tested bilingual assistant service on any language model: typed outputs, tools, conversations, grounded answers and evaluation",
+  "description": "Participants build a bilingual rider assistant for a fictional transit authority on top of any language model, hosted or open-weight. They call models through a provider-neutral interface with timeouts, retries and a fallback, extract validated structured data from rider messages, add tool calls to a synthetic trip-status service, keep conversations on the client, ground answers in a policy corpus with citations and abstention, write a small evaluation set and choose the examples in a prompt with it. The result is a small tested web service.",
   "track": "ai-engineering",
   "level": 200,
   "badge": {
@@ -32,9 +32,9 @@
   "outcomes": [
     {
       "id": "LO1",
-      "text": "Compare the main model API shapes and identify what changes in code when an application switches provider or moves to a local model, given the same request written for three interfaces",
+      "text": "Compare the main model API shapes and identify what changes in code when an application switches provider or moves to a local model, and what the client must send again to keep a conversation, given the same request written for three interfaces and a ten-turn rider conversation",
       "level": "Awareness",
-      "evidence": "an annotated comparison table that matches the reference on message structure, tool calls and usage reporting"
+      "evidence": "an annotated comparison table that matches the reference on message structure, tool calls and usage reporting, and the input tokens per turn of a conversation with and without trimming"
     },
     {
       "id": "LO2",
@@ -62,9 +62,9 @@
     },
     {
       "id": "LO6",
-      "text": "Configure input and output checks for personal data, off-topic requests and instruction-like text inside retrieved content, given 30 seeded risky messages and documents",
+      "text": "Choose the examples in a prompt with an evaluation set, covering every label and the exceptions the instructions do not state, given 300 labelled rider messages and six routing desks",
       "level": "Applied",
-      "evidence": "a before-and-after table of blocked, masked and passed cases with false positives counted"
+      "evidence": "a table of prompt variants with accuracy, parse rate and input tokens, and the recorded choice"
     },
     {
       "id": "LO7",
@@ -75,7 +75,7 @@
   ],
   "case_study": {
     "name": "Darb Transit Authority",
-    "summary": "Darb Transit Authority is a fictional city transport authority with four metro lines and eight bus routes. Participants build Wasil, its bilingual rider assistant: token and cost estimates, one client for hosted and local models, versioned instructions, retries, typed extraction from 300 rider messages in Arabic, English and Arabizi, tool calls to a trip-status and a ticket service, grounded answers with citations and abstention over 120 policy pages, a 40-case evaluation set with a validated model grader, personal data masking and instruction detection, and a tested web service. All data is synthetic and generated with a fixed seed."
+    "summary": "Darb Transit Authority is a fictional city transport authority with four metro lines and eight bus routes. Participants build Wasil, its bilingual rider assistant: token and cost estimates, one client for hosted and local models, versioned instructions, retries, typed extraction from 300 rider messages in Arabic, English and Arabizi, tool calls to a trip-status and a ticket service, conversations kept and trimmed by the client, grounded answers with citations and abstention over 120 policy pages, a 40-case evaluation set with a validated model grader, prompt examples chosen on an evaluation set, and a tested web service. All data is synthetic and generated with a fixed seed."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -172,13 +172,13 @@
             ],
             "stretch": "Send the Responses shape to a provider that serves it"
           },
-          "summary": "Chat Completions, Responses and Messages side by side, one client made once for hosted and local endpoints, and a cut-off reply told from an oversized request"
+          "summary": "Chat Completions, Responses and Messages side by side, one client for hosted and local endpoints, and a cut-off reply told from an oversized request"
         },
         {
           "title": "Prompts as versioned code",
           "outcomes": [
-            "Separate system instructions from the rider's message",
-            "Keep a prompt as a versioned template with an owner",
+            "Separate Darb's instructions from the rider's message, and name the reader, level and length",
+            "Keep a prompt as a versioned template with an owner, and test the rendered text",
             "Pin a prompt's behaviour with tests before a release"
           ],
           "lo": [
@@ -211,13 +211,13 @@
             ],
             "stretch": "Pin the Arabic disclosure too"
           },
-          "summary": "Instructions in a versioned file with an owner, rendered safely and pinned by tests"
+          "summary": "Instructions written for a named reader, kept in a versioned file with an owner, rendered safely and pinned by tests"
         },
         {
-          "title": "Streaming, timeouts and retries",
+          "title": "Timeouts, retries and a fallback on one call",
           "outcomes": [
-            "Measure the time to first token of a streamed reply",
-            "Retry only the errors worth retrying, with backoff",
+            "Compute the worst-case time of a retry policy against a budget",
+            "Retry only the errors worth retrying, with backoff and the server's Retry-After",
             "Fall back to a second model and test every path"
           ],
           "lo": [
@@ -226,31 +226,31 @@
           ],
           "lab": {
             "id": "1.4",
-            "title": "Timeouts, retries and a fallback model",
-            "summary": "Add a timeout, a retry with backoff and a fallback model, and test them against a simulated slow endpoint.",
+            "title": "Timeouts, retries and a fallback on one call",
+            "summary": "Add up the worst case of a retry policy, then add a timeout, a retry with backoff that respects Retry-After and a fallback model, and test them against a simulated slow endpoint.",
             "minutes": 25,
             "href": "D1_4_retries.ipynb",
             "steps": [
               {
-                "text": "Stream a reply and measure the time to first token",
-                "minutes": 6
+                "text": "The worst-case time of a retry policy",
+                "minutes": 5
               },
               {
-                "text": "A retry with exponential backoff",
+                "text": "A retry with backoff, only for errors worth retrying",
                 "minutes": 7
               },
               {
-                "text": "A fallback model",
+                "text": "A fallback model when the primary keeps failing",
                 "minutes": 6
               },
               {
                 "text": "Four tests against planned failures",
-                "minutes": 6
+                "minutes": 7
               }
             ],
-            "stretch": "A retry budget shared by all requests"
+            "stretch": "Stop retrying when the next attempt cannot finish in time"
           },
-          "summary": "Streaming and where it gets buffered, timeouts, which errors to retry, backoff with jitter, and a fallback model"
+          "summary": "A timeout chosen from a budget, which errors to retry, backoff and Retry-After, and a fallback model"
         }
       ]
     },
@@ -264,7 +264,7 @@
           "title": "Schemas for model output",
           "outcomes": [
             "Write a schema whose constraints catch wrong values",
-            "Request output under a JSON Schema response format",
+            "Request output under a JSON Schema response format, and know what it does not guarantee",
             "Measure the valid-output rate on a sample of messages"
           ],
           "lo": [
@@ -296,7 +296,7 @@
             ],
             "stretch": "A strict schema the provider enforces"
           },
-          "summary": "A typed schema for what the assistant needs from a message, and how often the model meets it"
+          "summary": "A typed schema for what the assistant needs from a message, what an enforced schema does and does not guarantee, and how often the model meets it"
         },
         {
           "title": "Validation, retry and fallback",
@@ -340,7 +340,7 @@
           "title": "Tool calling",
           "outcomes": [
             "Define a tool from a typed argument model",
-            "Validate arguments and return errors the model can act on",
+            "Read a tool call as a request, validate its arguments and return errors the model can act on",
             "Test correct calls, malformed calls, tool errors and timeouts"
           ],
           "lo": [
@@ -372,7 +372,7 @@
             ],
             "stretch": "The ticket service as a second tool"
           },
-          "summary": "Tool schemas, the call-execute-return cycle, argument validation, tool errors and timeouts, and the caller's deadline passed down the chain"
+          "summary": "Tool schemas, the call-execute-return cycle with call ids, argument validation, tool errors and timeouts"
         },
         {
           "title": "Workflow or agent",
@@ -417,61 +417,61 @@
     {
       "id": "day3",
       "kind": "day",
-      "title": "Grounded answers",
+      "title": "Conversations and grounded answers",
       "deck": "slides/day3.html",
       "sessions": [
         {
-          "title": "Chunking and indexing a policy corpus",
+          "title": "Conversations the model does not remember",
           "outcomes": [
-            "Normalise Arabic text before indexing",
-            "Chunk pages by section and by fixed windows",
-            "Index chunks in SQLite full-text search and query them"
+            "Send again with each call the history the model needs",
+            "Trim a conversation to a token budget and keep its facts as state",
+            "Keep each conversation apart in a store keyed by its id"
           ],
           "lo": [
-            "LO4"
+            "LO1"
           ],
           "lab": {
             "id": "3.1",
-            "title": "Two chunkings of the policy corpus",
-            "summary": "Chunk the Arabic and English policy pages two ways and index both versions.",
+            "title": "A conversation the client keeps",
+            "summary": "Send the history of a ten-turn rider conversation again with each call, measure the input tokens per turn, trim it to a budget while keeping route and date as state, and keep two riders apart in a store.",
             "minutes": 25,
-            "href": "D3_1_chunking.ipynb",
+            "href": "D3_1_conversation.ipynb",
             "steps": [
               {
-                "text": "Load the pages and normalise Arabic",
+                "text": "One turn that sends the history again",
                 "minutes": 6
               },
               {
-                "text": "Chunk by section",
+                "text": "Ten turns: input tokens per turn and in total",
                 "minutes": 6
               },
               {
-                "text": "Chunk by fixed windows with overlap",
+                "text": "Trim to a budget, and keep the facts as state",
                 "minutes": 7
               },
               {
-                "text": "Index both in SQLite full-text search",
+                "text": "A store keyed by conversation id",
                 "minutes": 6
               }
             ],
-            "stretch": "Window sizes against chunk counts"
+            "stretch": "What trimming saved over the ten turns"
           },
-          "summary": "Two ways to cut the bilingual policy corpus into chunks, and a full-text index for each"
+          "summary": "The history sent again with every call, input tokens that grow each turn, trimming with the facts kept as state, and a store per conversation"
         },
         {
-          "title": "Lexical, dense and hybrid search",
+          "title": "A provided retriever, measured before use",
           "outcomes": [
-            "Measure search with hit at k and mean reciprocal rank",
-            "Compare keyword and vector search by language",
-            "Fuse two rankings with reciprocal rank fusion"
+            "Measure a search with hit at k and mean reciprocal rank",
+            "Compare the provided keyword, vector and hybrid searches by language",
+            "Trace each miss to its cause and choose how many passages to send"
           ],
           "lo": [
             "LO4"
           ],
           "lab": {
             "id": "3.2",
-            "title": "Keyword, vector and hybrid search",
-            "summary": "Compare keyword, vector and combined search on 30 questions with known source pages, by language.",
+            "title": "Measuring a provided retriever",
+            "summary": "Measure the provided keyword, vector and hybrid searches on 30 questions with known source sections, by language, read the misses and choose how many passages to hand the model.",
             "minutes": 25,
             "href": "D3_2_search.ipynb",
             "steps": [
@@ -480,21 +480,21 @@
                 "minutes": 6
               },
               {
-                "text": "Keyword search with BM25",
+                "text": "Three searches, by language",
                 "minutes": 6
               },
               {
-                "text": "Vectors and the hybrid with RRF",
+                "text": "The misses, and what each points to",
                 "minutes": 7
               },
               {
-                "text": "By language, and the misses",
+                "text": "How many passages to hand the model",
                 "minutes": 6
               }
             ],
             "stretch": "Weight one ranking more than the other"
           },
-          "summary": "Keyword, vector and hybrid search measured on questions with known source pages"
+          "summary": "Section chunks, and keyword, vector and hybrid search used as provided and measured on questions with known sources, by language, with every miss read"
         },
         {
           "title": "Answers with citations",
@@ -577,7 +577,7 @@
     {
       "id": "day4",
       "kind": "day",
-      "title": "Evaluate, protect and ship",
+      "title": "Evaluate, choose and ship",
       "deck": "slides/day4.html",
       "sessions": [
         {
@@ -657,42 +657,46 @@
           "summary": "A binary faithfulness grader and its agreement with human labels before it is trusted"
         },
         {
-          "title": "Input and output checks",
+          "title": "Examples in the prompt, chosen with the evaluation set",
           "outcomes": [
-            "Mask personal data before it reaches a model or a log",
-            "Flag instruction-like text in messages and retrieved pages",
-            "Count blocked, masked and passed cases with false positives"
+            "Design prompt examples that cover every label and both sides of each exception",
+            "Score prompt variants on accuracy, parse rate and input tokens",
+            "Record the chosen variant with its numbers"
           ],
           "lo": [
             "LO6"
           ],
           "lab": {
             "id": "4.3",
-            "title": "Masking and flagging",
-            "summary": "Mask personal data in messages and logs and flag instruction-like text in retrieved pages, with a before-and-after table on 30 seeded items.",
+            "title": "Examples chosen with the evaluation set",
+            "summary": "Route 36 rider messages to six desks with the instructions alone, with random examples, with a designed set and with two flawed sets, and record which variant to keep.",
             "minutes": 25,
-            "href": "D4_3_safety_checks.ipynb",
+            "href": "D4_3_examples.ipynb",
             "steps": [
               {
-                "text": "Mask personal data",
-                "minutes": 7
-              },
-              {
-                "text": "Flag instruction-like text",
-                "minutes": 7
-              },
-              {
-                "text": "Before and after on 30 items",
+                "text": "Score a prompt variant: accuracy, parse rate, tokens",
                 "minutes": 6
               },
               {
-                "text": "A log line that leaks nothing",
+                "text": "Random examples, and what they miss",
                 "minutes": 5
+              },
+              {
+                "text": "Design the examples",
+                "minutes": 7
+              },
+              {
+                "text": "Two sets that go wrong",
+                "minutes": 4
+              },
+              {
+                "text": "Record the choice",
+                "minutes": 3
               }
             ],
-            "stretch": "Which fields may go to a hosted model"
+            "stretch": "State the exception in the instructions too"
           },
-          "summary": "Personal data masking, instruction-like text in messages and pages, output validation and safe logs"
+          "summary": "Examples for a routing task and its reply format, chosen and measured on an evaluation set, with the biases random or unbalanced examples bring"
         },
         {
           "title": "Packaging the assistant as a service",
@@ -730,7 +734,7 @@
             ],
             "stretch": "Run the service and call it from the command line"
           },
-          "summary": "A web API around the assistant, a health check, client errors answered with 4xx and never 5xx, tests on recorded responses, configuration and cost"
+          "summary": "A web API around the assistant, a health check, a typed request refused before any model call, tests on recorded responses, configuration and cost"
         }
       ]
     },
@@ -764,7 +768,7 @@
         "weight": 20
       },
       {
-        "criterion": "Safety checks and limits",
+        "criterion": "Prompt design and stated limits",
         "weight": 15
       }
     ]
@@ -813,13 +817,6 @@
       ]
     },
     {
-      "slot": "Personal data detection",
-      "examples": [
-        "Presidio",
-        "regular-expression and dictionary rules"
-      ]
-    },
-    {
       "slot": "Web service framework",
       "examples": [
         "FastAPI",
@@ -858,6 +855,18 @@
         {
           "title": "OpenAI API reference: Responses",
           "url": "https://developers.openai.com/api/reference/resources/responses"
+        },
+        {
+          "title": "OpenAI: function calling guide",
+          "url": "https://developers.openai.com/api/docs/guides/function-calling"
+        },
+        {
+          "title": "OpenAI: structured outputs guide",
+          "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+        },
+        {
+          "title": "OpenAI: conversation state guide",
+          "url": "https://developers.openai.com/api/docs/guides/conversation-state"
         },
         {
           "title": "Anthropic API reference: Messages",
@@ -905,20 +914,8 @@
           "url": "https://github.com/dorianbrown/rank_bm25"
         },
         {
-          "title": "SQLite FTS5 full-text search",
-          "url": "https://www.sqlite.org/fts5.html"
-        },
-        {
-          "title": "Python sqlite3",
-          "url": "https://docs.python.org/3/library/sqlite3.html"
-        },
-        {
           "title": "FastAPI: testing",
           "url": "https://fastapi.tiangolo.com/tutorial/testing/"
-        },
-        {
-          "title": "Microsoft Presidio",
-          "url": "https://github.com/microsoft/presidio"
         },
         {
           "title": "promptfoo",
@@ -931,19 +928,11 @@
       ]
     },
     {
-      "group": "HTTP and services",
+      "group": "Research",
       "items": [
         {
-          "title": "RFC 9110: HTTP Semantics",
-          "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
-        },
-        {
-          "title": "gRPC: deadlines",
-          "url": "https://grpc.io/docs/guides/deadlines/"
-        },
-        {
-          "title": "HTTPX: clients and connection pooling",
-          "url": "https://www.python-httpx.org/advanced/clients/"
+          "title": "Zhao, Wallace, Feng, Klein and Singh: Calibrate Before Use: Improving Few-Shot Performance of Language Models (ICML 2021)",
+          "url": "https://arxiv.org/abs/2102.09690"
         }
       ]
     },

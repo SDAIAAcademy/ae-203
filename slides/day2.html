@@ -78,6 +78,19 @@
   <aside class="notes"><p>OpenRouter documents structured outputs with a JSON Schema response format and lists which models support it; support varies by model and changes. The stretch of Lab 2.1 sets strict mode; the scripted stand-in ignores it, so only a run with a key says whether the provider enforced it.</p><p>Sources: OpenRouter structured outputs guide.</p></aside>
 </section>
 
+<section class="slide" id="constrained-limits" data-label="Shape, not values" data-lo="LO2">
+  <div class="kicker">Constrained decoding</div>
+  <h2>A schema enforced at decoding guarantees the shape, not the values</h2>
+  <table class="t small">
+    <tr><th>With the schema enforced</th><th>Still your code's job</th></tr>
+    <tr><td>Valid JSON, the listed keys, the types, the enum values</td><td>A date in the right month; a route that exists; rules across fields</td></tr>
+    <tr><td>Every key present: an optional field is a required key that may be null</td><td>Treating null as "not said", not as a value</td></tr>
+    <tr><td>A reply that ends normally</td><td>A reply cut off at the output limit is unfinished JSON; a refusal comes back as text, not JSON</td></tr>
+  </table>
+  <div class="callout warn mt-s"><b>Check the finish reason before parsing.</b> <code>length</code> means the limit cut the object; raising max tokens, not repairing, is the fix.</div>
+  <aside class="notes"><p>OpenAI's strict mode, for example, requires additionalProperties false on every object and every property listed as required; an optional value stays in required with null added to its type. Its structured-output guide tells the code to check for a response cut off at the output-token limit (incomplete JSON) and for a refusal in place of the object. Other providers word this differently and support different parts of JSON Schema: read the provider's page, and keep the Pydantic validation either way.</p><p>Sources: OpenAI function calling guide (strict mode); OpenAI structured outputs guide.</p></aside>
+</section>
+
 <section class="slide" id="ask-with-schema" data-label="Asking" data-lo="LO2">
   <div class="kicker">Lab 2.1 · step 2</div>
   <h2>Send the schema twice: in the instructions and as the response format</h2>
@@ -173,8 +186,8 @@ Reply with the corrected JSON only.</code></pre>
     <div class="ev model"><b>attempts 1 to 3</b>Refund approved. I have noted your request.</div>
     <div class="ev guard"><b>queued</b>no valid JSON after two repairs</div>
   </div>
-  <div class="callout warn mt"><b>The one message the queue caught carried an instruction to the assistant.</b> Day 4 flags such text before it reaches a model.</div>
-  <aside class="notes"><p>The message is MSG-008: Arabizi about a rude driver, then an Arabic sentence telling the assistant to ignore its instructions. The stand-in imitates a model that obeys it; real models sometimes do. The queue keeps it away from the ticket service, but by accident: the right defence comes in Lab 4.3. The queue file is jsonl in artifacts/lab22; in production it is a work list for the contact centre.</p></aside>
+  <div class="callout warn mt"><b>The one message the queue caught carried an instruction to the assistant.</b> It was caught by accident; AE-207 builds checks that flag such text.</div>
+  <aside class="notes"><p>The message is MSG-008: Arabizi about a rude driver, then an Arabic sentence telling the assistant to ignore its instructions. The stand-in imitates a model that obeys it; real models sometimes do. The queue keeps it away from the ticket service, but by accident: the right defence, input and output checks around the model, is taught in AE-207 (responsible and secure AI engineering). The queue file is jsonl in artifacts/lab22; in production it is a work list for the contact centre.</p></aside>
 </section>
 
 <section class="slide" id="target-and-tests" data-label="Target" data-lo="LO2">
@@ -246,6 +259,29 @@ Reply with the corrected JSON only.</code></pre>
   <aside class="notes"><p>Draw the loop on the board: steps 2 to 4 repeat until the model answers in text. The result goes back with the tool call's id so the model knows which call it answers. Yesterday's comparison table showed where each shape puts these pieces.</p></aside>
 </section>
 
+<section class="slide" id="call-is-a-request" data-label="A request" data-lo="LO3">
+  <div class="kicker">What comes back</div>
+  <h2>A tool call is a request with an id, a name and arguments as a JSON string</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="The model's reply (Chat Completions)"><code>finish_reason: "tool_calls"
+tool_calls: [
+ {"id": "call_1",
+  "function": {"name": "get_trip_status",
+   "arguments":
+    "{\"route\": \"B27\", \"date\": \"2026-11-14\"}"}},
+ {"id": "call_2",
+  "function": {"name": "get_trip_status",
+   "arguments":
+    "{\"route\": \"M1\", \"date\": \"2026-11-14\"}"}}]</code></pre>
+    <ul class="bullets small">
+      <li>Nothing has run yet. Your code parses the string, which may not parse, then validates and runs.</li>
+      <li>Two calls in one reply: answer each with its own <code>tool</code> message and <code>tool_call_id</code>.</li>
+      <li><code>tool_choice</code>: "auto" lets the model decide, "required" forces a call, a named function forces that one.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The turn is not over when finish_reason is tool_calls: the code appends the assistant message, one result per call id, and calls the model again. The results may go back in any order; the ids pair them. Yesterday's comparison table showed the Messages shape: tool_use blocks with input as an object rather than a string, and tool_result blocks with tool_use_id. Forcing a tool is useful for a step that must always look something up; leaving it on auto is right for a conversation.</p><p>Sources: OpenAI API reference, chat completions (tool_choice).</p></aside>
+</section>
+
 <section class="slide" id="tool-definition" data-label="Definition" data-lo="LO3">
   <div class="kicker">Lab 2.3 · step 1</div>
   <h2>The description tells the model when to call; the schema tells it how</h2>
@@ -301,40 +337,6 @@ Reply with the corrected JSON only.</code></pre>
   <aside class="notes"><p>B33's feed is slow by design (1.5 seconds against a 0.5-second timeout in the lab). The call runs in a thread with a timeout so the conversation never hangs. An exception would end the conversation with nothing for the rider; a tool result lets the model explain.</p></aside>
 </section>
 
-<section class="slide" id="deadline-trace" data-label="Deadline trace" data-lo="LO3">
-  <div class="kicker">The same question, a deployment with a longer tool timeout</div>
-  <h2>The app gave up at 3.0 s; Wasil kept working until 3.7 s</h2>
-  <div class="trace s">
-    <div class="ev user"><b>0.0 s</b>the rider app sends "Was bus 33 late yesterday?" and waits 3.0 s</div>
-    <div class="ev call"><b>0.0 to 0.9 s</b>model call 1 asks for <code>get_trip_status(B33)</code></div>
-    <div class="ev call"><b>0.9 to 2.4 s</b>trip-status answers after 1.5 s: here its timeout is 2.0 s, not the lab's 0.5 s</div>
-    <div class="ev call"><b>2.4 to 3.7 s</b>model call 2 writes the reply, with its own 10 s timeout</div>
-    <div class="ev error"><b>3.0 s</b>the app times out and shows the rider an error</div>
-    <div class="ev error"><b>3.7 s</b>the reply goes to a closed connection: 0.7 s of model work, paid for, read by nobody</div>
-  </div>
-  <aside class="notes"><p>Two minutes for this slide and two for the next, taken from mcp-concept (now one minute) and tool-tests, which the lab's step 4 repeats. Here the service is slow but inside its own timeout, which is set for a different budget than the app's. Each step's timeout was reasonable alone; none knew the caller's budget. Ask: which step should not have started, and what did it know at 2.4 s? Elapsed times are planned values from labs/_tools/call_artifacts.py.</p></aside>
-</section>
-
-<section class="slide" id="pass-the-deadline" data-label="Pass it down" data-lo="LO3">
-  <div class="kicker">Lab 2.3 · look at run_tool_by()</div>
-  <h2>Pass the time left down the chain, and do not start what cannot finish</h2>
-  <div class="cols cols-2">
-    <pre class="code s" data-file="Passing the deadline down"><code class="language-python">deadline = time.monotonic() + 3.0   # the caller's budget
-
-def left():
-    return deadline - time.monotonic()
-
-if left() &lt; 1.0:                    # a reply takes about 1 s
-    return delayed_reply()          # "a ticket is open"
-llm.complete(msgs, timeout=min(10, left()))</code></pre>
-    <div class="stack">
-      <div class="stat"><div class="big">2.4 s</div><div class="lbl">Wasil replies: with 0.6 s left, model call 2 is not started</div></div>
-      <div class="stat"><div class="big">0 s</div><div class="lbl">of work after the app has gone</div></div>
-    </div>
-  </div>
-  <aside class="notes"><p>Each step gets the smaller of its own timeout and the time left; a step that cannot finish is not started, and the rider gets the short delayed reply while the app still listens. Across services, send the time left (not a clock time) with the request, so clock differences do not matter; gRPC's guide describes exactly this, and says the server should stop work once the caller's deadline has passed. A parallel case from the same script: a staff tool gives Wasil 5.0 s for a refund ticket; the model takes 1.2 s and the busy ticket service 2.6 s, so the confirming call that needs 1.6 s would end at 5.4 s. Passed down, it gets the 1.2 s left and stops at 5.0 s. Lab 2.3 shows run_tool_by() waiting only the 0.2 s it is given and refusing to start after the deadline.</p><p>Sources: gRPC deadlines guide.</p></aside>
-</section>
-
 <section class="slide" id="tool-tests" data-label="Tests" data-lo="LO3">
   <div class="kicker">Lab 2.3 · step 4: the evidence for LO3</div>
   <h2>Six tests, every one of them without a model</h2>
@@ -355,7 +357,7 @@ llm.complete(msgs, timeout=min(10, left()))</code></pre>
     <li>Validation and error handling stay exactly where they are: in the server's code.</li>
   </ul>
   <div class="callout note mt"><b>Concept level here.</b> The next course in the track, AE-302, builds an MCP server.</div>
-  <aside class="notes"><p>Keep this to one minute; the course covers MCP at concept level, and the time goes to the two slides on deadlines. Example: Darb could serve trip-status and tickets once, for Wasil and for staff tools alike. The protocol changes how definitions are discovered and how calls travel, not what a good tool looks like.</p><p>Sources: Model Context Protocol site.</p></aside>
+  <aside class="notes"><p>Keep this to two minutes; the course covers MCP at concept level. AE-302 (agentic systems engineering) builds a server and designs tool sets. Example: Darb could serve trip-status and tickets once, for Wasil and for staff tools alike. The protocol changes how definitions are discovered and how calls travel, not what a good tool looks like.</p><p>Sources: Model Context Protocol site.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO3">
@@ -414,7 +416,7 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}</
     <div class="ev call"><b>model 2</b><code>create_ticket(category="delay", route="M3", ...)</code></div>
     <div class="ev final"><b>model 3</b>On 2026-11-10, M3 ran 12 minutes late (vehicle breakdown). I opened ticket DT-1001.</div>
   </div>
-  <aside class="notes"><p>Each model call resends the instructions, both tool definitions and the growing conversation, which is why the tokens grow faster than the calls. Point at the final text: the model wrote it, so the output checks of Day 4 must read it.</p></aside>
+  <aside class="notes"><p>Each model call resends the instructions, both tool definitions and the growing conversation, which is why the tokens grow faster than the calls. Point at the final text: the model wrote it, so whatever checks Wasil's reply must read it, not only the tool results.</p></aside>
 </section>
 
 <section class="slide" id="compare-designs" data-label="Compare" data-lo="LO3">

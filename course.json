@@ -134,7 +134,7 @@
             ],
             "stretch": "Arabizi against Arabic script for the same complaint"
           },
-          "summary": "Tokens recalled from FN-105, what Arabic costs in tokens, and what a request really sends and costs"
+          "summary": "Tokens in a short recap, what Arabic costs in tokens, and what a request really sends and costs"
         },
         {
           "title": "Three API shapes, one interface",

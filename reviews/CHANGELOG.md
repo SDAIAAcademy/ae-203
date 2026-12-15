@@ -11,7 +11,7 @@ Pacing and terms: the slides now introduce the standard terms where the course t
 - Fragments: slides with three or more points, a flow, a comparison or a result to predict reveal in speaking order; every edited slide's notes say what each press shows and the question to ask before it.
 - Pointers to other courses moved to small text or the speaker notes (FN-105, AE-202, AE-207, AE-302, AE-304, AE-308); the day 1 agenda no longer says "recalled from FN-105".
 - Day 1 `checkpoint-4`: "tool schema" became "tool definition" in the stem and in option C (key unchanged); `digit-trap`'s column headings now render (they were code on the dark header).
-- Words on slides: day 1 2,635 to 2,595, day 2 2,168 to 2,185, day 3 2,265 to 2,297, day 4 2,218 to 2,200.
+- Words on slides: day 1 2,635 to 2,596, day 2 2,168 to 2,185, day 3 2,265 to 2,297, day 4 2,218 to 2,200.
 
 ## 2027.4.0 (2026-12-15)
 

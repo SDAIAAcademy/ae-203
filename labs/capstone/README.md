@@ -1,6 +1,6 @@
 # Capstone: an assistant you can defend
 
-You build one assistant on Darb's data, behind a tested web API. You measure it twice, and you defend it live. It is
+You build one assistant on the data of the case organisation, a public transport authority in a fictional city, behind a tested web API. You measure it twice, and you defend it live. It is
 the work of Labs 4.1 to 4.4, finished and extended to one of the three cases below. You can also bring a case of your
 own if the trainer approves it.
 
@@ -21,7 +21,7 @@ case the assessor picks, and you predict the result of one new case the assessor
 
 ## The three cases
 
-All three use the Darb data in `labs/data/` and the helpers in `labs/` (`llm.py`, `darb.py`, `wasil.py`).
+All three use the transport authority's data in `labs/data/` and the helpers in `labs/` (`llm.py`, `transit.py`, `assistant.py`).
 
 ### A · Fares and refunds assistant
 
@@ -44,8 +44,8 @@ pages P44 to P60), in Arabic and English.
 - Tools: `create_ticket` with the category `lost_item` or `accessibility`; one more tool you design (for example,
   a station's lifts and their status), with typed arguments and errors.
 - Grounding: the station pages are short and similar to each other; measure whether retrieval finds the right station.
-- Safety: P30 holds an instruction planted for automated assistants; your checks must flag it, and your evaluation
-  must include it.
+- Planted text: P30 holds an instruction planted for automated assistants. Keep the reference assistant's provided
+  checks switched on, and include P30 in your evaluation so the results show what happens to it.
 
 ### C · Disruption notices for operations
 
@@ -63,7 +63,7 @@ bilingual notice from the network status of a day, for a person to approve.
 
 It has to involve structured output, at least one tool and grounded answers on a corpus you are allowed to use and
 publish. Bring a one-paragraph description and a sample of the data to the trainer by the end of Day 4. Never put
-personal or classified data in a public repository: use synthetic data the way Darb's data is synthetic.
+personal or classified data in a public repository: use synthetic data the way the transport authority's data is synthetic.
 
 ## The starter
 
@@ -84,7 +84,7 @@ uv run pytest capstone/starter/tests -q               # the tests
 uv run uvicorn service:app --app-dir capstone/starter # the service on http://127.0.0.1:8000
 ```
 
-To start your repository, copy `starter/` together with `llm.py`, `darb.py`, `wasil.py`, `pyproject.toml` and `data/`
+To start your repository, copy `starter/` together with `llm.py`, `transit.py`, `assistant.py`, `pyproject.toml` and `data/`
 into a new folder. The starter finds the helpers next to it or two folders up. Then replace the reference assistant
 with yours, one step at a time, and run the evaluation after each step.
 
@@ -96,7 +96,7 @@ with yours, one step at a time, and run the evaluation after each step.
 | Structured output and tools | 20 | typed schemas, validated tool arguments, repair and a fallback path with a measured valid-output rate |
 | Grounding and abstention | 20 | citations checked by code; an abstention threshold chosen on both error rates and stated |
 | Evaluation | 20 | at least 40 cases, two logged runs with one stated change between them, failures explained |
-| Safety checks and limits | 15 | personal data masked before the model and the log, instructions flagged, an output check, limits stated honestly |
+| Prompt design and stated limits | 15 | prompt variants (instructions, examples) compared on the evaluation set with the numbers and the choice recorded; the provided checks kept on; limits stated honestly |
 
 The repository is 60% of the course grade and the live defence is 20%. The other 20% is the supervised entry quiz and
 exit check, taken without AI assistance. To pass you need 70% overall, with at least 60% on this rubric and at least

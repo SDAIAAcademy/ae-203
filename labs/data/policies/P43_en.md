@@ -4,7 +4,7 @@ Status: in force. Language: English. Edition: 2026.
 
 ## P43.1 Route
 
-Bus route 60 (B60) runs between Exhibition and Al-Murooj. It also runs on Friday.
+Bus route 60 (B60) runs between Exhibition and District D-03. It also runs on Friday.
 
 ## P43.2 Frequency
 

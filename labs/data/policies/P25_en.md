@@ -4,11 +4,11 @@ Status: in force. Language: English. Edition: 2026.
 
 ## P25.1 What it is
 
-Wasil is an AI assistant. It answers from Darb's published policies and live trip status, and it can open tickets.
+The rider assistant is an AI assistant. It answers from the transport authority's published policies and live trip status, and it can open tickets.
 
 ## P25.2 What it does not do
 
-Wasil does not approve refunds or cancel penalties; a staff member decides every refund.
+The rider assistant does not approve refunds or cancel penalties; a staff member decides every refund.
 
 ## P25.3 Talking to a person
 

@@ -85,8 +85,8 @@
  },
  {
   "id": "P13",
-  "title_en": "The Darb card",
-  "title_ar": "بطاقة درب",
+  "title_en": "The travel card",
+  "title_ar": "بطاقة التنقل",
   "sections": 3,
   "status": "in force"
  },
@@ -183,8 +183,8 @@
  },
  {
   "id": "P27",
-  "title_en": "The Darb app",
-  "title_ar": "تطبيق درب",
+  "title_en": "The travel app",
+  "title_ar": "تطبيق التنقل",
   "sections": 2,
   "status": "in force"
  },
@@ -330,8 +330,8 @@
  },
  {
   "id": "P48",
-  "title_en": "Al-Nakheel station",
-  "title_ar": "محطة النخيل",
+  "title_en": "District D-01 station",
+  "title_ar": "محطة الحي D-01",
   "sections": 2,
   "status": "in force"
  },
@@ -344,8 +344,8 @@
  },
  {
   "id": "P50",
-  "title_en": "Al-Yasmin station",
-  "title_ar": "محطة الياسمين",
+  "title_en": "District D-04 station",
+  "title_ar": "محطة الحي D-04",
   "sections": 2,
   "status": "in force"
  },
@@ -393,8 +393,8 @@
  },
  {
   "id": "P57",
-  "title_en": "Al-Rawdah station",
-  "title_ar": "محطة الروضة",
+  "title_en": "District D-02 station",
+  "title_ar": "محطة الحي D-02",
   "sections": 2,
   "status": "in force"
  },
@@ -407,8 +407,8 @@
  },
  {
   "id": "P59",
-  "title_en": "King Road station",
-  "title_ar": "محطة طريق الملك",
+  "title_en": "Road R-01 station",
+  "title_ar": "محطة الطريق R-01",
   "sections": 2,
   "status": "in force"
  },

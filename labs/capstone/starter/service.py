@@ -1,4 +1,4 @@
-"""Wasil as a web service: the capstone starter.
+"""The rider assistant as a web service: the capstone starter.
 
 Run from labs/:  uv run uvicorn service:app --app-dir capstone/starter
 Settings come from the environment (see Settings); nothing is hard-coded.
@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 for p in (HERE, HERE.parent.parent):  # the helpers next to this file, or in labs/
-    if (p / "wasil.py").exists():
+    if (p / "assistant.py").exists():
         sys.path.insert(0, str(p))
         break
 
@@ -17,7 +17,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 import llm
-import wasil
+import assistant
 
 
 class Settings(BaseModel):
@@ -29,8 +29,8 @@ class Settings(BaseModel):
     @classmethod
     def from_env(cls) -> "Settings":
         return cls(provider=os.getenv("LLM_PROVIDER", llm.PROVIDER), model=os.getenv("LLM_MODEL", llm.MODEL),
-                   status_timeout=float(os.getenv("WASIL_STATUS_TIMEOUT", "1.0")),
-                   abstain_below=float(os.getenv("WASIL_ABSTAIN_BELOW", "7.0")))
+                   status_timeout=float(os.getenv("ASSISTANT_STATUS_TIMEOUT", "1.0")),
+                   abstain_below=float(os.getenv("ASSISTANT_ABSTAIN_BELOW", "7.0")))
 
 
 class Ask(BaseModel):
@@ -47,9 +47,9 @@ class Reply(BaseModel):
     disclosure: str
 
 
-def build_assistant(settings: Settings) -> wasil.Wasil:
+def build_assistant(settings: Settings) -> assistant.Assistant:
     """Replace this with your own assistant, keeping the same answer() contract."""
-    w = wasil.Wasil()
+    w = assistant.Assistant()
     w.STATUS_TIMEOUT = settings.status_timeout
     w.ABSTAIN_BELOW = settings.abstain_below
     return w
@@ -57,8 +57,8 @@ def build_assistant(settings: Settings) -> wasil.Wasil:
 
 def make_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
-    assistant = build_assistant(settings)
-    app = FastAPI(title="Wasil")
+    rider_assistant = build_assistant(settings)
+    app = FastAPI(title="Rider assistant")
 
     @app.get("/health")
     def health() -> dict:
@@ -66,7 +66,7 @@ def make_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/ask", response_model=Reply)
     def ask(req: Ask) -> Reply:
-        out = assistant.answer(req.text, req.received)
+        out = rider_assistant.answer(req.text, req.received)
         return Reply(answer=out["answer"], kind=out["kind"], citations=out["citations"], abstained=out["abstained"],
                      flags=out["flags"], disclosure=out["disclosure"])
 

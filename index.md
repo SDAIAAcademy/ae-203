@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-203/index.html"
@@ -13,9 +13,9 @@ source: "https://sdaiaacademy.github.io/ae-203/index.html"
 
 AI Engineering Track · 4 teaching days + capstone day · 26 hours · Level 200
 
-Build a tested bilingual assistant service on any language model: typed outputs, tools, grounded answers, evaluation and safety checks
+Build a tested bilingual assistant service on any language model: typed outputs, tools, conversations, grounded answers and evaluation
 
-Participants build a bilingual rider assistant for a fictional transit authority on top of any language model, hosted or open-weight. They call models through a provider-neutral interface, extract validated structured data from rider messages, add tool calls to a synthetic trip-status service, ground answers in a policy corpus with citations and abstention, write a small evaluation set and run the assistant against it, and add input and output checks for personal data and instruction-like text. The result is a small tested web service.
+Participants build a bilingual rider assistant for a fictional transit authority on top of any language model, hosted or open-weight. They call models through a provider-neutral interface with timeouts, retries and a fallback, extract validated structured data from rider messages, add tool calls to a synthetic trip-status service, keep conversations on the client, ground answers in a policy corpus with citations and abstention, write a small evaluation set and choose the examples in a prompt with it. The result is a small tested web service.
 
 **Who it is for:** Practitioners. Graduates and early-career developers who have completed the FN courses or passed the placement test, and software engineers moving into AI work.
 
@@ -23,7 +23,7 @@ Participants build a bilingual rider assistant for a fictional transit authority
 
 ## The case study
 
-**Darb Transit Authority.** Darb Transit Authority is a fictional city transport authority with four metro lines and eight bus routes. Participants build Wasil, its bilingual rider assistant: token and cost estimates, one client for hosted and local models, versioned instructions, retries, typed extraction from 300 rider messages in Arabic, English and Arabizi, tool calls to a trip-status and a ticket service, grounded answers with citations and abstention over 120 policy pages, a 40-case evaluation set with a validated model grader, personal data masking and instruction detection, and a tested web service. All data is synthetic and generated with a fixed seed.
+**A city public transport authority.** The case organisation is a public transport authority in a fictional city, with four metro lines and eight bus routes. Participants build its bilingual rider assistant: token and cost estimates, one client for hosted and local models, versioned instructions, retries, typed extraction from 300 rider messages in Arabic, English and Arabizi, tool calls to a trip-status and a ticket service, conversations kept and trimmed by the client, grounded answers with citations and abstention over 120 policy pages, a 40-case evaluation set with a validated model grader, prompt examples chosen on an evaluation set, and a tested web service. All data is synthetic and generated with a fixed seed.
 
 ## The course
 
@@ -42,15 +42,15 @@ Slides: https://sdaiaacademy.github.io/ae-203/slides/day1.md
   - Switch between a hosted and a local endpoint by configuration
   - [Lab 1.2: One request, three shapes, one client (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_2_three_shapes.ipynb)
 - **Session 3: Prompts as versioned code**
-  - Separate system instructions from the rider's message
-  - Keep a prompt as a versioned template with an owner
+  - Separate the transport authority's instructions from the rider's message, and name the reader, level and length
+  - Keep a prompt as a versioned template with an owner, and test the rendered text
   - Pin a prompt's behaviour with tests before a release
-  - [Lab 1.3: Wasil's instructions as a versioned template (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_3_prompt_versions.ipynb)
-- **Session 4: Streaming, timeouts and retries**
-  - Measure the time to first token of a streamed reply
-  - Retry only the errors worth retrying, with backoff
+  - [Lab 1.3: The assistant's instructions as a versioned template (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_3_prompt_versions.ipynb)
+- **Session 4: Timeouts, retries and a fallback on one call**
+  - Compute the worst-case time of a retry policy against a budget
+  - Retry only the errors worth retrying, with backoff and the server's Retry-After
   - Fall back to a second model and test every path
-  - [Lab 1.4: Timeouts, retries and a fallback model (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb)
+  - [Lab 1.4: Timeouts, retries and a fallback on one call (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb)
 
 ### Day 2: Structured data and tools
 
@@ -58,7 +58,7 @@ Slides: https://sdaiaacademy.github.io/ae-203/slides/day2.md
 
 - **Session 1: Schemas for model output**
   - Write a schema whose constraints catch wrong values
-  - Request output under a JSON Schema response format
+  - Request output under a JSON Schema response format, and know what it does not guarantee
   - Measure the valid-output rate on a sample of messages
   - [Lab 2.1: Route, date and complaint type as a typed object (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_1_schemas.ipynb)
 - **Session 2: Validation, retry and fallback**
@@ -68,7 +68,7 @@ Slides: https://sdaiaacademy.github.io/ae-203/slides/day2.md
   - [Lab 2.2: Repair, cap and a human queue (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_2_repair_fallback.ipynb)
 - **Session 3: Tool calling**
   - Define a tool from a typed argument model
-  - Validate arguments and return errors the model can act on
+  - Read a tool call as a request, validate its arguments and return errors the model can act on
   - Test correct calls, malformed calls, tool errors and timeouts
   - [Lab 2.3: The trip-status service as a tool (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_3_tool_calling.ipynb)
 - **Session 4: Workflow or agent**
@@ -77,20 +77,20 @@ Slides: https://sdaiaacademy.github.io/ae-203/slides/day2.md
   - Choose between them from measured steps, cost and failures
   - [Lab 2.4: Workflow or tool loop (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_4_workflow_agent.ipynb)
 
-### Day 3: Grounded answers
+### Day 3: Conversations and grounded answers
 
 Slides: https://sdaiaacademy.github.io/ae-203/slides/day3.md
 
-- **Session 1: Chunking and indexing a policy corpus**
-  - Normalise Arabic text before indexing
-  - Chunk pages by section and by fixed windows
-  - Index chunks in SQLite full-text search and query them
-  - [Lab 3.1: Two chunkings of the policy corpus (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_chunking.ipynb)
-- **Session 2: Lexical, dense and hybrid search**
-  - Measure search with hit at k and mean reciprocal rank
-  - Compare keyword and vector search by language
-  - Fuse two rankings with reciprocal rank fusion
-  - [Lab 3.2: Keyword, vector and hybrid search (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb)
+- **Session 1: Conversations the model does not remember**
+  - Send again with each call the history the model needs
+  - Trim a conversation to a token budget and keep its facts as state
+  - Keep each conversation apart in a store keyed by its id
+  - [Lab 3.1: A conversation the client keeps (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_conversation.ipynb)
+- **Session 2: A provided retriever, measured before use**
+  - Measure a search with hit at k and mean reciprocal rank
+  - Compare the provided keyword, vector and hybrid searches by language
+  - Trace each miss to its cause and choose how many passages to send
+  - [Lab 3.2: Measuring a provided retriever (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb)
 - **Session 3: Answers with citations**
   - Give the model passages with stable identifiers
   - Check by code that each citation exists and supports the answer
@@ -102,7 +102,7 @@ Slides: https://sdaiaacademy.github.io/ae-203/slides/day3.md
   - Tell the rider plainly and offer a person
   - [Lab 3.4: Saying the answer is not there (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb)
 
-### Day 4: Evaluate, protect and ship
+### Day 4: Evaluate, choose and ship
 
 Slides: https://sdaiaacademy.github.io/ae-203/slides/day4.md
 
@@ -116,16 +116,16 @@ Slides: https://sdaiaacademy.github.io/ae-203/slides/day4.md
   - Measure agreement and kappa against labels
   - Decide when a model grader can be trusted
   - [Lab 4.2: A faithfulness grader against labels (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb)
-- **Session 3: Input and output checks**
-  - Mask personal data before it reaches a model or a log
-  - Flag instruction-like text in messages and retrieved pages
-  - Count blocked, masked and passed cases with false positives
-  - [Lab 4.3: Masking and flagging (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_safety_checks.ipynb)
+- **Session 3: Examples in the prompt, chosen with the evaluation set**
+  - Design prompt examples that cover every label and both sides of each exception
+  - Score prompt variants on accuracy, parse rate and input tokens
+  - Record the chosen variant with its numbers
+  - [Lab 4.3: Examples chosen with the evaluation set (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_examples.ipynb)
 - **Session 4: Packaging the assistant as a service**
   - Wrap the assistant in a web API with a health check
   - Test the service on recorded model responses
   - Report cost per 1,000 requests from measured usage
-  - [Lab 4.4: Wasil as a tested web service (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb)
+  - [Lab 4.4: The assistant as a tested web service (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -143,16 +143,16 @@ An assistant for one of three supplied cases or an approved own case, submitted 
 - Structured output and tools: 20%
 - Grounding and abstention: 20%
 - Evaluation: 20%
-- Safety checks and limits: 15%
+- Prompt design and stated limits: 15%
 
 ## Outcomes
 
-- **LO1** Compare the main model API shapes and identify what changes in code when an application switches provider or moves to a local model, given the same request written for three interfaces (Awareness) Evidence: an annotated comparison table that matches the reference on message structure, tool calls and usage reporting
+- **LO1** Compare the main model API shapes and identify what changes in code when an application switches provider or moves to a local model, and what the client must send again to keep a conversation, given the same request written for three interfaces and a ten-turn rider conversation (Awareness) Evidence: an annotated comparison table that matches the reference on message structure, tool calls and usage reporting, and the input tokens per turn of a conversation with and without trimming
 - **LO2** Implement structured extraction from free-text messages with schema validation, bounded retries and a fallback path, given 300 synthetic Arabic and English rider messages and a target schema (Applied) Evidence: an extraction module with tests and a measured valid-output rate against a stated target
 - **LO3** Implement tool calling for two services with typed arguments, argument validation and handling of tool errors, given a synthetic trip-status service and a ticket-creation service (Applied) Evidence: a passing test suite that includes malformed calls, timeouts and tool errors
 - **LO4** Implement a grounded answering step that retrieves policy passages, cites them and declines when the corpus holds no answer, given 120 bilingual policy pages and 30 questions the corpus cannot answer (Applied) Evidence: answers whose citations are checked automatically and a measured abstention rate
 - **LO5** Prepare a small evaluation set and measure the assistant with code-based checks and one model-graded check validated against labels, given 40 labelled cases across extraction, tool use and grounded answers (Applied) Evidence: an evaluation run with pass rates per category and the grader's agreement with the labels
-- **LO6** Configure input and output checks for personal data, off-topic requests and instruction-like text inside retrieved content, given 30 seeded risky messages and documents (Applied) Evidence: a before-and-after table of blocked, masked and passed cases with false positives counted
+- **LO6** Choose the examples in a prompt with an evaluation set, covering every label and the exceptions the instructions do not state, given 300 labelled rider messages and six routing desks (Applied) Evidence: a table of prompt variants with accuracy, parse rate and input tokens, and the recorded choice
 - **LO7** Build a bilingual assistant service that combines structured extraction, tool calls and grounded answers behind a tested API, given the case corpus and services, a provider-neutral client and a cost limit per 1,000 requests (Performance) Evidence: a locally runnable service whose repository README reports evaluation results and cost from two measured runs
 
 ## Tools
@@ -162,7 +162,6 @@ An assistant for one of three supplied cases or an approved own case, submitted 
 - **Schema validation and structured output:** Pydantic, Instructor, Outlines
 - **Embeddings and vector search:** Sentence Transformers with FAISS, pgvector, Chroma
 - **Lexical search:** SQLite full-text search, rank-bm25
-- **Personal data detection:** Presidio, regular-expression and dictionary rules
 - **Web service framework:** FastAPI, Flask
 - **Evaluation harness:** pytest with custom assertions, promptfoo, Inspect
 
@@ -183,6 +182,9 @@ An assistant for one of three supplied cases or an approved own case, submitted 
 - [OpenRouter: structured outputs](https://openrouter.ai/docs/guides/features/structured-outputs)
 - [OpenAI API reference: Chat Completions](https://developers.openai.com/api/reference/resources/chat)
 - [OpenAI API reference: Responses](https://developers.openai.com/api/reference/resources/responses)
+- [OpenAI: function calling guide](https://developers.openai.com/api/docs/guides/function-calling)
+- [OpenAI: structured outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs)
+- [OpenAI: conversation state guide](https://developers.openai.com/api/docs/guides/conversation-state)
 - [Anthropic API reference: Messages](https://docs.anthropic.com/en/api/messages)
 - [Open Responses specification](https://www.openresponses.org/)
 - [OpenAI Python library](https://github.com/openai/openai-python)
@@ -196,18 +198,13 @@ An assistant for one of three supplied cases or an approved own case, submitted 
 
 - [Pydantic: JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/)
 - [rank-bm25](https://github.com/dorianbrown/rank_bm25)
-- [SQLite FTS5 full-text search](https://www.sqlite.org/fts5.html)
-- [Python sqlite3](https://docs.python.org/3/library/sqlite3.html)
 - [FastAPI: testing](https://fastapi.tiangolo.com/tutorial/testing/)
-- [Microsoft Presidio](https://github.com/microsoft/presidio)
 - [promptfoo](https://www.promptfoo.dev/)
 - [Inspect](https://inspect.aisi.org.uk/)
 
-### HTTP and services
+### Research
 
-- [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [gRPC: deadlines](https://grpc.io/docs/guides/deadlines/)
-- [HTTPX: clients and connection pooling](https://www.python-httpx.org/advanced/clients/)
+- [Zhao, Wallace, Feng, Klein and Singh: Calibrate Before Use: Improving Few-Shot Performance of Language Models (ICML 2021)](https://arxiv.org/abs/2102.09690)
 
 ### National references
 
@@ -221,4 +218,4 @@ An assistant for one of three supplied cases or an approved own case, submitted 
 
 SDAIA Academy · AI Engineering Track · Building Applications on Language Models
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit d4cfe90
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 144d719

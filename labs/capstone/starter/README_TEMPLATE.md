@@ -12,7 +12,7 @@ uv run python evaluate.py --note "..." # the evaluation, logged to runs.jsonl
 uv run uvicorn service:app             # the service on http://127.0.0.1:8000
 ```
 
-Settings (environment): `LLM_PROVIDER`, `LLM_MODEL`, `WASIL_STATUS_TIMEOUT`, `WASIL_ABSTAIN_BELOW`, and others you
+Settings (environment): `LLM_PROVIDER`, `LLM_MODEL`, `ASSISTANT_STATUS_TIMEOUT`, `ASSISTANT_ABSTAIN_BELOW`, and others you
 add. Keys go in `.env`, which is never committed.
 
 ## What it does
@@ -42,10 +42,10 @@ what it hands to a person.
 Measured on the evaluation set: model calls per request, input and output tokens per request, the prices you used
 and where they come from (the provider's page and the date), and the result.
 
-## Checks
+## Prompt design and checks
 
-What is masked before the model and the log, what is flagged, what the output check blocks, and what the log keeps.
-The false positives you counted.
+The prompt variants you compared on the evaluation set (instructions, examples), their accuracy, parse rate and input
+tokens, and the one you kept. Which of the provided checks are switched on, and what they do not catch.
 
 ## Known limits
 

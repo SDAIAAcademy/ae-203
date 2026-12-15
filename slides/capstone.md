@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -39,7 +39,7 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 | Structured output and tools | 20% |
 | Grounding and abstention | 20% |
 | Evaluation | 20% |
-| Safety checks and limits | 15% |
+| Prompt design and stated limits | 15% |
 
 > **Show results from at least two measured runs.** A claim without a number is a plan, not a result.
 
@@ -53,12 +53,12 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 
 > **Peer feedback.** After each talk, everyone writes one strength, one question and one suggestion.
 
-#### [capstone#cases] One assistant on Darb's data, from one of three cases or an approved own case
+#### [capstone#cases] One assistant on the data of a fictional city's transport authority, from one of three cases or an approved own case
 
 *What was built*
 
 - **A · Fares and refunds.** Refund eligibility decided by code from the trip status and P03 or P04; answers that never cite the superseded P31.
-- **B · Accessibility and lost property.** Lost-item and assistance requests, one tool of the participant's design, the planted P30 flagged.
+- **B · Accessibility and lost property.** Lost-item and assistance requests, one tool of the participant's design, the planted P30 in the evaluation.
 - **C · Disruption notices.** Bilingual notices from the day's status, every number checked against the data, for a person to approve.
 
 #### [capstone#defence] Run it, explain a failure, predict a new case

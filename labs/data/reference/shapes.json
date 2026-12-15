@@ -5,7 +5,7 @@
    "messages": [
     {
      "role": "system",
-     "content": "You are Wasil, the rider assistant of Darb Transit Authority. Today is 2026-11-15."
+     "content": "You are the rider assistant of the transport authority. Today is 2026-11-15."
     },
     {
      "role": "user",
@@ -77,7 +77,7 @@
  "responses": {
   "request": {
    "model": "MODEL",
-   "instructions": "You are Wasil, the rider assistant of Darb Transit Authority. Today is 2026-11-15.",
+   "instructions": "You are the rider assistant of the transport authority. Today is 2026-11-15.",
    "input": "Was the Red Line late yesterday?",
    "tools": [
     {
@@ -133,7 +133,7 @@
   "request": {
    "model": "MODEL",
    "max_tokens": 512,
-   "system": "You are Wasil, the rider assistant of Darb Transit Authority. Today is 2026-11-15.",
+   "system": "You are the rider assistant of the transport authority. Today is 2026-11-15.",
    "messages": [
     {
      "role": "user",

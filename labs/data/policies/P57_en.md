@@ -1,10 +1,10 @@
-# P57 · Al-Rawdah station
+# P57 · District D-02 station
 
 Status: in force. Language: English. Edition: 2026.
 
 ## P57.1 Services
 
-Al-Rawdah station is served by M2, M4.
+District D-02 station is served by M2, M4.
 
 ## P57.2 Facilities
 

@@ -4,7 +4,7 @@ Status: in force. Language: English. Edition: 2026.
 
 ## P36.1 Route
 
-Bus route 10 (B10) runs between Central and Al-Yasmin. It also runs on Friday.
+Bus route 10 (B10) runs between Central and District D-04. It also runs on Friday.
 
 ## P36.2 Frequency
 

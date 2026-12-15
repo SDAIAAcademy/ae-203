@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -25,16 +25,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Schemas for model output**: A typed schema for what the assistant needs from a message, and how often the model meets it
+- **Session 1 · Schemas for model output**: A typed schema for what the assistant needs from a message, what an enforced schema does and does not guarantee, and how often the model meets it
 - **Session 2 · Validation, retry and fallback**: Validation errors as feedback, a cap on retries, and a human queue for what still fails
-- **Session 3 · Tool calling**: Tool schemas, the call-execute-return cycle, argument validation, tool errors and timeouts, and the caller's deadline passed down the chain
+- **Session 3 · Tool calling**: Tool schemas, the call-execute-return cycle with call ids, argument validation, tool errors and timeouts
 - **Session 4 · Workflow or agent**: The same task as a fixed workflow and as a tool loop, compared on steps, cost and failures
 
-#### [day2#review-day1] What changes when Wasil moves to a local server?
+#### [day2#review-day1] What changes when the assistant moves to a local server?
 
 *Review of Day 1*
 
-**Question:** The data protection officer rules that messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in Wasil's code?
+**Question:** The data protection officer rules that messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?
 
 - A. Rewrite the calls for the local server's own API
 - B. Replace the token counter before anything else
@@ -48,7 +48,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Session 1*
 
 - Write a schema whose constraints catch wrong values
-- Request output under a JSON Schema response format
+- Request output under a JSON Schema response format, and know what it does not guarantee
 - Measure the valid-output rate on a sample of messages
 
 #### [day2#text-to-data] A ticket service needs fields, not a paragraph
@@ -57,7 +57,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 **Rider:** el bas 27 ta2a5ar ams, abi refund
 
-**Wasil reads:** {"route": "B27", "date": "2026-11-14", "complaint_type": "delay", "refund_requested": true}
+**The assistant reads:** {"route": "B27", "date": "2026-11-14", "complaint_type": "delay", "refund_requested": true}
 
 - Every field has a type and a list of allowed values.
 - The service downstream trusts the fields because code checked them.
@@ -99,6 +99,18 @@ class RiderMessage(BaseModel):
 
 > **Not every free model or gateway enforces the schema.** Validate anyway: a schema cannot say "a date this month" or "a route that exists".
 
+#### [day2#constrained-limits] A schema enforced at decoding guarantees the shape, not the values
+
+*Constrained decoding*
+
+| With the schema enforced | Still your code's job |
+| --- | --- |
+| Valid JSON, the listed keys, the types, the enum values | A date in the right month; a route that exists; rules across fields |
+| Every key present: an optional field is a required key that may be null | Treating null as "not said", not as a value |
+| A reply that ends normally | A reply cut off at the output limit is unfinished JSON; a refusal comes back as text, not JSON |
+
+> **Check the finish reason before parsing.** `length` means the limit cut the object; raising max tokens, not repairing, is the fix.
+
 #### [day2#ask-with-schema] Send the schema twice: in the instructions and as the response format
 
 *Lab 2.1 · step 2*
@@ -114,7 +126,7 @@ Fixed instructions · Data
 
 Plus `response_format={"type": "json_schema", "json_schema": {...}}`, which the provider may use to constrain the reply.
 
-#### [day2#first-try-results] Valid on the first try: 80%, below Darb's 95% target
+#### [day2#first-try-results] Valid on the first try: 80%, below the transport authority's 95% target
 
 *Lab 2.1 · step 4, 50 messages, scripted stand-in*
 
@@ -202,7 +214,7 @@ Reply with the corrected JSON only.
 - attempts 1 to 3: Refund approved. I have noted your request.
 - queued: no valid JSON after two repairs
 
-> **The one message the queue caught carried an instruction to the assistant.** Day 4 flags such text before it reaches a model.
+> **The one message the queue caught carried an instruction to the assistant.** It was caught by accident; AE-207 builds checks that flag such text.
 
 #### [day2#target-and-tests] A rate against a stated target, and tests for the paths that matter
 
@@ -231,7 +243,7 @@ Reply with the corrected JSON only.
 
 *Checkpoint*
 
-**Question:** A message still fails validation after two repairs. The operations control duty manager asks what Wasil should do with it.
+**Question:** A message still fails validation after two repairs. The operations control duty manager asks what the assistant should do with it.
 
 - A. Keep repairing until the reply validates
 - B. Send the last reply to the ticket service anyway
@@ -259,7 +271,7 @@ Feed validation errors back to the model, cap the retries and route failures to 
 *Session 3*
 
 - Define a tool from a typed argument model
-- Validate arguments and return errors the model can act on
+- Read a tool call as a request, validate its arguments and return errors the model can act on
 - Test correct calls, malformed calls, tool errors and timeouts
 
 #### [day2#tool-cycle] The model asks; your code decides, runs and answers
@@ -272,6 +284,28 @@ Feed validation errors back to the model, cap the retries and route failures to 
 4. **4 · Return** the result as a tool message
 
 > **The model never touches the service.** Every call passes through code you wrote and tested.
+
+#### [day2#call-is-a-request] A tool call is a request with an id, a name and arguments as a JSON string
+
+*What comes back*
+
+```
+# file: The model's reply (Chat Completions)
+finish_reason: "tool_calls"
+tool_calls: [
+ {"id": "call_1",
+  "function": {"name": "get_trip_status",
+   "arguments":
+    "{\"route\": \"B27\", \"date\": \"2026-11-14\"}"}},
+ {"id": "call_2",
+  "function": {"name": "get_trip_status",
+   "arguments":
+    "{\"route\": \"M1\", \"date\": \"2026-11-14\"}"}}]
+```
+
+- Nothing has run yet. Your code parses the string, which may not parse, then validates and runs.
+- Two calls in one reply: answer each with its own `tool` message and `tool_call_id`.
+- `tool_choice`: "auto" lets the model decide, "required" forces a call, a named function forces that one.
 
 #### [day2#tool-definition] The description tells the model when to call; the schema tells it how
 
@@ -291,7 +325,7 @@ Feed validation errors back to the model, cap the retries and route failures to 
 
 *Lab 2.3 · step 2*
 
-| The model sent | Wasil returns |
+| The model sent | The assistant returns |
 | --- | --- |
 | `{"route": "M1", "date": "2026-11-14"}` | the status |
 | `{"route": "bas 27", ...}` | `invalid arguments: route: String should match pattern ...` |
@@ -315,41 +349,11 @@ Feed validation errors back to the model, cap the retries and route failures to 
 
 **Rider:** Was bus 99 late yesterday?
 
-**Wasil (good example):** I could not find that route. Darb runs metro lines M1 to M4 and bus routes B10 to B60; which one did you take?
+**Assistant (good example):** I could not find that route. The transport authority runs metro lines M1 to M4 and bus routes B10 to B60; which one did you take?
 
 **Rider:** Was bus 33 late yesterday?
 
-**Wasil (good example):** I could not reach the trip-status service just now. I have noted your message and a staff member will follow up.
-
-#### [day2#deadline-trace] The app gave up at 3.0 s; Wasil kept working until 3.7 s
-
-*The same question, a deployment with a longer tool timeout*
-
-- 0.0 s: the rider app sends "Was bus 33 late yesterday?" and waits 3.0 s
-- 0.0 to 0.9 s: model call 1 asks for `get_trip_status(B33)`
-- 0.9 to 2.4 s: trip-status answers after 1.5 s: here its timeout is 2.0 s, not the lab's 0.5 s
-- 2.4 to 3.7 s: model call 2 writes the reply, with its own 10 s timeout
-- 3.0 s: the app times out and shows the rider an error
-- 3.7 s: the reply goes to a closed connection: 0.7 s of model work, paid for, read by nobody
-
-#### [day2#pass-the-deadline] Pass the time left down the chain, and do not start what cannot finish
-
-*Lab 2.3 · look at run_tool_by()*
-
-```python
-# file: Passing the deadline down
-deadline = time.monotonic() + 3.0   # the caller's budget
-
-def left():
-    return deadline - time.monotonic()
-
-if left() < 1.0:                    # a reply takes about 1 s
-    return delayed_reply()          # "a ticket is open"
-llm.complete(msgs, timeout=min(10, left()))
-```
-
-- **2.4 s** Wasil replies: with 0.6 s left, model call 2 is not started
-- **0 s** of work after the app has gone
+**Assistant (good example):** I could not reach the trip-status service just now. I have noted your message and a staff member will follow up.
 
 #### [day2#tool-tests] Six tests, every one of them without a model
 
@@ -374,7 +378,7 @@ llm.complete(msgs, timeout=min(10, left()))
 
 *Checkpoint*
 
-**Question:** The model calls `get_trip_status(route="bas 27", date="2026-11-14")`. What should Wasil's code send back to the model?
+**Question:** The model calls `get_trip_status(route="bas 27", date="2026-11-14")`. What should the assistant's code send back to the model?
 
 - A. Pass the call to the service and return what it says
 - B. An error saying the route must match M1 to M4 or B and two digits
@@ -420,7 +424,7 @@ Expose the trip-status service as a tool and handle a correct call, a malformed 
 
 ```python
 # file: Lab 2.4 · workflow()
-obj, _, _ = wasil.extract(m["text"], m["received"])        # model
+obj, _, _ = assistant.extract(m["text"], m["received"])        # model
 if obj is None:
     return {"ticket": None, "reply": "a member of staff will read it"}
 status = svc.call_tool("get_trip_status", {...})              # code
@@ -445,7 +449,7 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}
 |  | Workflow | Tool loop |
 | --- | --- | --- |
 | Model calls | 14 | 33 |
-| Tokens | 5,974 | 24,569 |
+| Tokens | 5,974 | 24,437 |
 | Right tickets (of 10) | 10 | 10 |
 
 #### [day2#rules-in-code] A rule written in a policy is code, not a judgement for the model
@@ -465,7 +469,7 @@ def eligible(route, delay):
 
 *Checkpoint*
 
-**Question:** Every delay complaint needs the same three steps: read the message, look up the status, open a ticket. Ten test cases give the same right tickets both ways. Which design should Wasil use?
+**Question:** Every delay complaint needs the same three steps: read the message, look up the status, open a ticket. Ten test cases give the same right tickets both ways. Which design should the assistant use?
 
 - A. The tool loop, because it is more flexible
 - B. Either, since both got ten of ten
@@ -498,4 +502,4 @@ Write one task (a delay complaint that ends in a ticket) as a fixed workflow and
 
 *Next*
 
-Wasil answers from Darb's 120 policy pages, cites them, and says when the answer is not there. Finish open labs from `labs/solutions/`.
+The assistant answers from the transport authority's 120 policy pages, cites them, and says when the answer is not there. Finish open labs from `labs/solutions/`.

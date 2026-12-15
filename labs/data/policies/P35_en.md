@@ -4,7 +4,7 @@ Status: in force. Language: English. Edition: 2026.
 
 ## P35.1 Route
 
-The Orange Line runs between Harbour and Hills with 6 stations: Harbour, Fish Market, Old Souq, Museum, Al-Rawdah, Hills.
+The Orange Line runs between Harbour and Hills with 6 stations: Harbour, Fish Market, Old Souq, Museum, District D-02, Hills.
 
 ## P35.2 Frequency
 

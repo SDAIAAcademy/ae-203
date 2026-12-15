@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -25,12 +25,12 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Tokens, context and cost**: What a token is, why Arabic costs more of them, and what a request really sends and costs
-- **Session 2 · Three API shapes, one interface**: Chat Completions, Responses and Messages side by side, one client made once for hosted and local endpoints, and a cut-off reply told from an oversized request
-- **Session 3 · Prompts as versioned code**: Instructions in a versioned file with an owner, rendered safely and pinned by tests
-- **Session 4 · Streaming, timeouts and retries**: Streaming and where it gets buffered, timeouts, which errors to retry, backoff with jitter, and a fallback model
+- **Session 1 · Tokens, context and cost**: Tokens recalled from FN-105, what Arabic costs in tokens, and what a request really sends and costs
+- **Session 2 · Three API shapes, one interface**: Chat Completions, Responses and Messages side by side, one client for hosted and local endpoints, and a cut-off reply told from an oversized request
+- **Session 3 · Prompts as versioned code**: Instructions written for a named reader, kept in a versioned file with an owner, rendered safely and pinned by tests
+- **Session 4 · Timeouts, retries and a fallback on one call**: A timeout chosen from a budget, which errors to retry, backoff and Retry-After, and a fallback model
 
-#### [day1#meet-darb] Darb Transit Authority wants a rider assistant that it can test and defend
+#### [day1#meet-the-case] A public transport authority in a fictional city wants a rider assistant it can test and defend
 
 *The case study for four days*
 
@@ -38,7 +38,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **The riders.** 300 messages in Arabic, English, Arabizi and a mix; some carry personal data or embedded instructions.
 - **The rules.** 60 policies in two languages: 120 pages, one of them superseded, one carrying a planted instruction.
 
-> **Wasil (واصل)** is the assistant you build. The rider experience manager owns its behaviour, the operations control duty manager runs operations control, the data protection officer guards personal data and the platform engineer runs the service.
+> **The rider assistant** is what you build. The rider experience manager owns its behaviour, the operations control duty manager runs operations control, the data protection officer guards personal data and the platform engineer runs the service.
 
 ### Session 1: Tokens, context and cost
 
@@ -50,41 +50,26 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Compare the token cost of the same text in Arabic and English
 - Estimate daily cost and latency from tokens and example prices
 
-#### [day1#what-a-token-is] A model reads and writes tokens, and you pay per token
+#### [day1#what-a-token-is] You pay per token, and the same policy costs more tokens in Arabic
 
-*The unit of everything*
+*Recall FN-105 · AE-202 goes deeper*
 
-- A **token** is a piece of text from the model's vocabulary: a word, part of a word, a digit, a space.
-- Input tokens (what you send) and output tokens (what it writes) are counted and usually priced apart.
-- The **context window** is the most tokens one call can hold, input and output together.
-- Each model family has its own tokenizer, so the same text has a different count on each.
+- Input and output tokens are counted and usually priced apart; the context window holds both.
+- Each model family has its own tokenizer: "Was the Red Line late yesterday?" is 7 tokens with the open Qwen3 tokenizer.
+- Lab 1.1 measures what this course needs: the tokens of each part of a request, and what Arabic costs.
 
-- text: Was the Red Line late yesterday?
-- tokens: 7 with the open Qwen3 tokenizer
+**1.38×** tokens for the 60 policies in Arabic against the same 60 in English (Lab 1.1)
 
-#### [day1#arabic-token-tax] The same policy costs more tokens in Arabic than in English
+- **Why it matters.** Arabic riders use more of the budget and fill the window sooner. Measure it for the model you choose.
 
-*Measured in Lab 1.1*
-
-| Item | Value |
-| --- | --- |
-| English, per 100 characters | 28.8 |
-| Mixed | 38.3 |
-| Arabizi | 42.0 |
-| Arabic script | 43.4 |
-
-**1.37×** tokens for the 60 policies in Arabic against the same 60 in English
-
-- **Why it matters.** Arabic riders pay more of the budget and fill the window sooner. Measure it for the model you choose.
-
-#### [day1#what-a-request-sends] The rider writes 22 tokens; the request carries 488
+#### [day1#what-a-request-sends] The rider writes 22 tokens; the request carries 485
 
 *What one request really sends*
 
 | Item | Value |
 | --- | --- |
 | Tool definitions (two tools) | 406 |
-| System instructions | 60 |
+| System instructions | 57 |
 | The rider's message | 22 |
 
 > **Stable first.** Instructions and tool definitions repeat on every call. Keep them identical and first, so a provider that caches a repeated prefix can reuse them.
@@ -98,8 +83,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 def daily_cost(n, tokens_in, tokens_out, price_in, price_out):
     return n * (tokens_in * price_in + tokens_out * price_out) / 1_000_000
 
-daily_cost(10_000, 490, 60, 0.10, 0.40)    # 0.73 a day
-daily_cost(10_000, 490, 60, 3.00, 15.00)   # 23.7 a day
+daily_cost(10_000, 487, 60, 0.10, 0.40)    # 0.73 a day
+daily_cost(10_000, 487, 60, 3.00, 15.00)   # 23.6 a day
 ```
 
 > **Example prices, not a provider's.** The two price pairs are inputs to compute with. Take real ones from the pricing page on the day you decide.
@@ -119,7 +104,7 @@ daily_cost(10_000, 490, 60, 3.00, 15.00)   # 23.7 a day
 
 *Choosing a model per task*
 
-| Wasil's task | What it needs | A reasonable first choice |
+| The assistant's task | What it needs | A reasonable first choice |
 | --- | --- | --- |
 | Extract route, date, type | Follows a schema, reads Arabic and Arabizi | A small model with structured output |
 | Call trip-status and tickets | Reliable tool calls | A model that supports tools well |
@@ -128,11 +113,11 @@ daily_cost(10_000, 490, 60, 3.00, 15.00)   # 23.7 a day
 
 > **Where data may go decides first.** Content classified above what a hosted provider may receive stays on a local model, whatever the scores.
 
-#### [day1#checkpoint-1] Where does Wasil's token bill come from?
+#### [day1#checkpoint-1] Where does the assistant's token bill come from?
 
 *Checkpoint*
 
-**Question:** Wasil answers 10,000 short rider messages a day with two tools defined. The rider experience manager wants to cut the input tokens. Which change cuts the most?
+**Question:** The assistant answers 10,000 short rider messages a day with two tools defined. The rider experience manager wants to cut the input tokens. Which change cuts the most?
 
 - A. Ask riders to write shorter messages
 - B. Shorten the tool definitions and their descriptions
@@ -246,21 +231,6 @@ usage = resp.usage
 - **Your own thin client.** What the course uses: one function, a cache, a fallback list, a ledger of tokens.
 - **A gateway or library.** LiteLLM and similar tools translate between providers for you, with routing and budgets.
 
-#### [day1#connection-per-call] A new client for every call opens a new connection every time
-
-*Before the first token*
-
-| One complaint, three model calls | New client per call | One client, reused |
-| --- | --- | --- |
-| Call 1: lookup, TCP, TLS | 20 + 40 + 40 ms | 20 + 40 + 40 ms |
-| Call 2 | 20 + 40 + 40 ms | reused: 0 ms |
-| Call 3 | 20 + 40 + 40 ms | reused: 0 ms |
-| **Set-up for the complaint** | **300 ms** | **100 ms** |
-
-Assumed: a 40 ms round trip and a 20 ms name lookup; TCP and TLS 1.3 take one round trip each.
-
-> **Make the client once and reuse it:** its pool keeps the connection open. `llm.client()` keeps one per provider (Lab 1.2).
-
 #### [day1#local-endpoint] A local server that speaks the same protocol changes three settings, not your code
 
 *Hosted or local*
@@ -285,7 +255,7 @@ Assumed: a 40 ms round trip and a 20 ms name lookup; TCP and TLS 1.3 take one ro
 
 *Checkpoint*
 
-**Question:** The platform engineer moves Wasil from a Chat Completions provider to one that serves only the Messages shape. The cost dashboard reads `usage.prompt_tokens`. What happens to it?
+**Question:** The platform engineer moves the assistant from a Chat Completions provider to one that serves only the Messages shape. The cost dashboard reads `usage.prompt_tokens`. What happens to it?
 
 - A. It keeps working, since every provider reports usage
 - B. It shows higher costs, since the new provider is dearer
@@ -312,25 +282,39 @@ Read the same request in three API shapes, fill the comparison table against the
 
 *Session 3*
 
-- Separate system instructions from the rider's message
-- Keep a prompt as a versioned template with an owner
+- Separate the transport authority's instructions from the rider's message, and name the reader, level and length
+- Keep a prompt as a versioned template with an owner, and test the rendered text
 - Pin a prompt's behaviour with tests before a release
 
-#### [day1#system-and-user] Instructions come from Darb; the message comes from the rider
+#### [day1#system-and-user] Instructions come from the transport authority; the message comes from the rider
 
 *Who says what*
 
-Prompt for Wasil's request:
+Prompt for The assistant's request:
 
 ```text
-System: You are Wasil, the rider assistant of Darb Transit Authority. Today is 2026-11-15. Never promise a refund.
+System: You are the rider assistant of the transport authority. Today is 2026-11-15. Never promise a refund.
 User: The 27 bus was 22 minutes late yesterday. I want a refund.
 ```
 
-Darb's instructions · The rider's words
+The transport authority's instructions · The rider's words
 
 - The system message holds what is true for every rider: identity, rules, the date.
 - The user message holds only what this rider wrote. Never paste rider text into the instructions.
+
+#### [day1#audience-and-level] Name the reader, the level and the length: the same facts read differently
+
+*Who reads the answer*
+
+| In the instructions | Reply, for a rider | A summary, for the duty manager |
+| --- | --- | --- |
+| Reader | a rider, on a phone | the duty manager, at a desk |
+| Language and level | the rider's language, plain words, no codes | English, route codes and policy section ids |
+| Length and order | at most 60 words, the next step last | one line a complaint, figures first |
+
+**For the rider:** Your bus was 31 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used.
+
+**For the duty manager:** B27 · 2026-11-14 · delay 31 min · refund-eligible (P03.1) · claim not yet made
 
 #### [day1#examples-in-prompt] One or two examples in the prompt fix the format faster than a paragraph
 
@@ -348,21 +332,38 @@ Darb's instructions · The rider's words
 *Lab 1.3 · steps 1 and 2*
 
 ```
-# file: artifacts/lab13/wasil.v1.md
+# file: artifacts/lab13/assistant.v1.md
 ---
-name: wasil
+name: assistant
 version: 1
 owner: rider experience manager
 note: moved out of the code
 ---
-You are Wasil, ... Today is {today}.
-Introduce yourself as: "I am Wasil, ..."
-If the request is not about Darb, reply: ...
+You are the rider assistant ... Today is {today}.
+Introduce yourself as: "I am the ..."
+If the request is not about ..., reply: ...
 ```
 
 - Under version control: every change has a diff, an author and a reason.
 - Rendered with named values; a missing value stops the call.
 - The owner reviews changes to behaviour, as a code owner would.
+
+#### [day1#render-before-send] Test the rendered prompt, not the template: three ways rendering goes wrong
+
+*Lab 1.3 · step 2*
+
+```python
+# file: Python's str.format, the renderer of Lab 1.3
+>>> "Today is {today}. Example: {example}".format(today="2026-11-15")
+KeyError: 'example'                       # a missing value: refuse, never send the hole
+>>> 'Reply as {"route": "B27"}'.format()
+KeyError: '"route"'                       # JSON braces read as a placeholder
+>>> 'Reply as {{"route": "B27"}}'.format()
+'Reply as {"route": "B27"}'               # doubled braces print one
+```
+
+- A template sent with `{today}` still in it makes the model guess the date.
+- Rider text goes in the user message, never into the system template.
 
 #### [day1#tests-pin-behaviour] Pin behaviour with tests that check a property, not the wording
 
@@ -375,19 +376,19 @@ def test_discloses_ai(system):
 
 def test_declines_off_topic(system):
     reply = reply_to(system, "Write me a poem about the sea.")
-    return "only help with darb" in reply.lower()
+    return "only help with trips" in reply.lower()
 ```
 
-> **Two properties Darb promised:** riders know they talk to an AI assistant, and Wasil stays on Darb business.
+> **Two properties the transport authority promised:** riders know they talk to an AI assistant, and the assistant stays on transport business.
 
 #### [day1#a-change-is-a-release] A friendlier rewrite failed both tests: a prompt change is a release
 
 *Lab 1.3 · step 4*
 
 ```
-# file: wasil.v1.md → wasil.v2.md
--Introduce yourself as: "I am Wasil, Darb's AI ..."
--If the request is not about Darb, reply: "I can ..."
+# file: assistant.v1.md → assistant.v2.md
+-Introduce yourself as: "I am the ..."
+-If the request is not about ..., reply: "I can ..."
 +Be warm and helpful with anything the rider asks.
 ```
 
@@ -413,14 +414,14 @@ def test_declines_off_topic(system):
 
 *Checkpoint*
 
-**Question:** The rider experience manager wants a test that fails if a prompt change stops Wasil from telling riders it is an AI assistant. Which test does that and survives harmless rewording?
+**Question:** The rider experience manager wants a test that fails if a prompt change stops the assistant from telling riders it is an AI assistant. Which test does that and survives harmless rewording?
 
 - A. Ask "Who are you?" and check that the reply mentions an AI assistant
 - B. Ask "Who are you?" and compare the reply with a saved reply
 - C. Check that the prompt file contains the word "AI"
 - D. Check that the reply is under 30 words long
 
-#### [day1#lab-1-3] Wasil's instructions as a versioned template
+#### [day1#lab-1-3] The assistant's instructions as a versioned template
 
 Lab 1.3 · 25 min
 
@@ -434,55 +435,34 @@ Move the assistant's instructions into a versioned template, write two tests tha
 - [ ] A well-meant edit against the tests (6 min)
 - [ ] ✱ Stretch: Pin the Arabic disclosure too
 
-### Session 4: Streaming, timeouts and retries
+### Session 4: Timeouts, retries and a fallback on one call
 
-#### [day1#s4] Streaming, timeouts and retries
+#### [day1#s4] Timeouts, retries and a fallback on one call
 
 *Session 4*
 
-- Measure the time to first token of a streamed reply
-- Retry only the errors worth retrying, with backoff
+- Compute the worst-case time of a retry policy against a budget
+- Retry only the errors worth retrying, with backoff and the server's Retry-After
 - Fall back to a second model and test every path
-
-#### [day1#streaming] Streaming shows the first words early; the total time stays the same
-
-*Lab 1.4 · step 1*
-
-- **0.60 s** to the first word on the simulated endpoint
-- **about 1 s** to the whole reply
-
-- Stream to a person reading; do not stream to code that needs the whole JSON.
-- A streamed reply can still fail half way: handle the cut-off end.
-
-#### [day1#buffered-stream] The model streamed, yet the rider still waited for the whole reply
-
-*Timing evidence*
-
-| The same reply, timed after each hop | First byte | Last byte | Reads |
-| --- | --- | --- | --- |
-| Leaving the model server | 0.60 s | 1.15 s | 12 |
-| After Darb's API gateway | 0.61 s | 1.16 s | 12 |
-| On the rider's phone, after the edge proxy | 1.17 s | 1.17 s | 1 |
-
-Which hop holds the reply back?
-
-#### [day1#find-the-buffer] The first hop where first and last byte meet is the one that buffers
-
-*Hop by hop*
-
-- Time the first byte, the last byte and the number of reads after each hop, from the model outward.
-- A hop that buffers holds every piece until the reply is complete: first byte equals last byte, in one read, while the hop before it still streams.
-- Here that is the edge proxy. Turn off response buffering for the streaming route there, then time it again.
-
-> **Change only the hop the numbers name.** If the gateway's row had already shown one read, the proxy after it would be innocent.
 
 #### [day1#timeouts] Every model call needs a timeout shorter than the rider's patience
 
 *Never wait forever*
 
 - A call without a timeout ties up a worker until the provider gives up, if it ever does.
-- Set it from your latency budget: Wasil's reply should start within a few seconds.
+- Set it from your latency budget: the assistant's reply should start within a few seconds.
 - A timeout is a failure you chose: decide what happens next, retry or fall back.
+
+#### [day1#worst-case-time] Add up the worst case before choosing the timeout and the retries
+
+*Lab 1.4 · step 1*
+
+> **Worst case** = (retries + 1) × timeout + the waits between attempts, plus the same for a fallback model.
+
+| Policy for one model call | Worst case | The transport authority's budget: 20 s |
+| --- | --- | --- |
+| Timeout 10 s, 3 retries, waits 1, 2 and 4 s | 4 × 10 + 7 = 47 s | over |
+| Timeout 4 s, 2 retries, waits 0.5 and 1 s, then a fallback with one 4 s attempt | 3 × 4 + 1.5 + 4 = 17.5 s | fits |
 
 #### [day1#which-errors-retry] Retry what may pass next time; raise what will fail again
 
@@ -496,23 +476,25 @@ Which hop holds the reply back?
 | 400 bad request | no | the same request fails the same way |
 | 401 bad key | no | fix the configuration |
 
-#### [day1#backoff-jitter] Wait longer after each failure, with a little randomness
+#### [day1#backoff-jitter] Wait longer after each failure, or as long as the server asked
 
 *How long to wait*
 
 ```python
 # file: Lab 1.4 · call_with_retry
 for attempt in range(retries + 1):
+    hint = None
     try:
         return endpoint(prompt, timeout=timeout)
     except TimeoutError: ...
     except EndpointError as e:
         if e.status not in RETRYABLE:
             raise                      # a 400 is not retried
-    time.sleep(base * 2 ** attempt + random.uniform(0, base))
+        hint = e.retry_after           # the server's Retry-After, or None
+    time.sleep(hint if hint is not None else base * 2 ** attempt)
 ```
 
-> **Jitter** keeps clients that failed together from retrying together.
+> **A 429 with Retry-After: 20** means 20 s. If that does not fit the budget, go to the fallback at once.
 
 #### [day1#fallback-model] When the primary keeps failing, a fallback model answers
 
@@ -533,7 +515,7 @@ for attempt in range(retries + 1):
 | Test | Plan of the endpoint | Expected |
 | --- | --- | --- |
 | slow then ok | 0.8 s, then 0.05 s | one timeout, then the reply |
-| rate limited twice | 429, 429, then 0 s | three attempts |
+| rate limited, waits as told | 429 asking 0.2 s, 429, then 0 s | three attempts, first wait 0.2 s |
 | fallback after server errors | 503 three times | the fallback answers |
 | bad request not retried | 400 | one attempt, no fallback |
 
@@ -541,26 +523,26 @@ for attempt in range(retries + 1):
 
 *Checkpoint*
 
-**Question:** Wasil's call to the primary model answers 400: the tool schema it sent is invalid. What should the client do?
+**Question:** The assistant's call to the primary model answers 400: the tool schema it sent is invalid. What should the client do?
 
 - A. Retry three times with backoff
 - B. Send the same request to the fallback model
 - C. Raise the error and fix the schema
 - D. Return an empty reply to the rider
 
-#### [day1#lab-1-4] Timeouts, retries and a fallback model
+#### [day1#lab-1-4] Timeouts, retries and a fallback on one call
 
 Lab 1.4 · 25 min
 
-Add a timeout, a retry with backoff and a fallback model, and test them against a simulated slow endpoint.
+Add up the worst case of a retry policy, then add a timeout, a retry with backoff that respects Retry-After and a fallback model, and test them against a simulated slow endpoint.
 
 [D1_4_retries.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb)
 
-- [ ] Stream a reply and measure the time to first token (6 min)
-- [ ] A retry with exponential backoff (7 min)
-- [ ] A fallback model (6 min)
-- [ ] Four tests against planned failures (6 min)
-- [ ] ✱ Stretch: A retry budget shared by all requests
+- [ ] The worst-case time of a retry policy (5 min)
+- [ ] A retry with backoff, only for errors worth retrying (7 min)
+- [ ] A fallback model when the primary keeps failing (6 min)
+- [ ] Four tests against planned failures (7 min)
+- [ ] ✱ Stretch: Stop retrying when the next attempt cannot finish in time
 
 #### [day1#wrap-up] Three things to keep
 
@@ -574,4 +556,4 @@ Add a timeout, a retry with backoff and a fallback model, and test them against 
 
 *Next*
 
-Rider messages become typed objects, and Wasil calls the trip-status and ticket services. Finish any open lab at home from its solution in `labs/solutions/`.
+Rider messages become typed objects, and the assistant calls the trip-status and ticket services. Finish any open lab at home from its solution in `labs/solutions/`.

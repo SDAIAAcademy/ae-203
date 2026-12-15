@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.4.0 (2026-12-15)
+
+- Bank: `lo1-audience-register`, an exam-style practice question on instructions written for a named reader, with the language, length and codes a test can check (day 1, session 3, `audience-and-level`).
+
 ## 2027.3.0 (2026-12-15)
 
 Track alignment: AE-203 keeps client-side model calling. Service integration goes to AE-204, masking and injection checks to AE-207, search depth to AE-304, agent memory and MCP depth to AE-302.

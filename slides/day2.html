@@ -36,7 +36,7 @@
     <ul class="bullets small">
       <li class="frag">A <dfn>schema</dfn> lists the fields, the type of each and the values allowed.</li>
       <li class="frag">The service downstream trusts the fields because code checked them.</li>
-      <li class="frag">What the schema cannot express (does route B27 exist?) is checked by the service.</li>
+      <li class="frag">The service checks what no schema can say: does route B27 exist?</li>
     </ul>
   </div>
   <aside class="notes"><p>The rider's message and the fields the service needs are visible. Ask: what would the ticket service need to know to trust these fields? Press 1: a schema, the list of fields, types and allowed values. Press 2: why the service can trust them. Press 3: what a schema cannot say.</p><p>The rider wrote in Arabizi, with "ams" for yesterday and no date. The extraction must resolve "yesterday" from the day the message was received; that is why the system prompt carries the received date. Ask: which field would you least trust from a model? Most rooms say the date, and Lab 2.1 agrees.</p></aside>
@@ -51,7 +51,7 @@
     complaint_type: Literal["delay", "cancellation", "overcharge", "lost_item",
                             "accessibility", "staff", "cleanliness", "other"]
     refund_requested: bool</code></pre>
-  <div class="callout note mt frag"><b>One definition, three uses.</b> <code>model_json_schema()</code> goes to the model, <code>model_validate_json()</code> checks its reply, and the code reads typed fields.</div>
+  <div class="callout note mt frag"><b>One definition, three uses.</b> <code>model_json_schema()</code> goes to the model, <code>model_validate_json()</code> checks the reply, and code reads typed fields.</div>
   <aside class="notes"><p>The class is visible: route, date, complaint type, refund flag. Ask: where else does this one definition get used? Press 1: three uses. The class is Lab 2.1 step 1.</p><p>Pydantic is the course's example; Instructor wraps the same idea around model calls, Outlines constrains decoding to a schema. Optional fields matter: a message that names no route must be allowed to say so, or the schema pushes the model to invent one.</p><p>Sources: Pydantic JSON Schema documentation.</p></aside>
 </section>
 
@@ -60,7 +60,7 @@
   <h2>Does a route pattern written with \d accept Arabic-Indic digits?</h2>
   <div class="callout recap"><b>Recap.</b> A <dfn>regular expression</dfn> is a text pattern: <code>^</code> and <code>$</code> mark the ends, <code>[0-9]</code> one digit, <code>{2}</code> two of them.</div>
   <table class="t small mt-s">
-    <tr><th>Pattern</th><th>Input "B27"</th><th>Input "B٢٧"</th></tr>
+    <tr><th>Pattern</th><th>"B27"</th><th>"B٢٧"</th></tr>
     <tr><td><code>^B\d{2}$</code></td><td>valid</td><td class="frag">valid</td></tr>
     <tr><td><code>^B[0-9]{2}$</code></td><td>valid</td><td class="frag">rejected</td></tr>
   </table>
@@ -72,10 +72,10 @@
   <div class="kicker">Two ways to valid output</div>
   <h2>Stop invalid tokens as they are written, or check the reply and ask again</h2>
   <div class="cols cols-2">
-    <div class="card c-teal frag"><h4><dfn>Constrained decoding</dfn></h4><p class="small mb0">At each step the model may only pick a next token that keeps the reply valid against the schema. Hosted APIs call it <dfn data-term="structured outputs|structured output">structured outputs</dfn>; <dfn>JSON mode</dfn> is weaker: valid JSON, any keys.</p></div>
+    <div class="card c-teal frag"><h4><dfn>Constrained decoding</dfn></h4><p class="small mb0">The model may only pick next tokens that keep the reply valid against the schema. Hosted APIs call it <dfn data-term="structured outputs|structured output">structured outputs</dfn>; <dfn>JSON mode</dfn> is weaker: valid JSON, any keys.</p></div>
     <div class="card c-coral frag"><h4>Validate and retry</h4><p class="small mb0">Ask, validate in your code, send the errors back. Works with every model, costs extra calls.</p></div>
   </div>
-  <div class="callout note mt frag"><b>Production does both.</b> Not every free model or gateway enforces the schema, and a schema cannot say "a date this month" or "a route that exists".</div>
+  <div class="callout note mt frag"><b>Production does both.</b> Some free models and gateways do not enforce the schema, and no schema can say "a route that exists".</div>
   <aside class="notes"><p>Ask: a model writes its reply one token at a time; where could you stop it writing invalid JSON? Press 1: constrained decoding, offered by hosted APIs as structured outputs (a JSON Schema response format with strict mode) and on a local model by a library such as Outlines; JSON mode, the older setting, only promises valid JSON. Press 2: the other way, which works everywhere. Press 3: why production does both.</p><p>OpenRouter documents structured outputs with a JSON Schema response format and lists which models support it; support varies by model and changes. The stretch of Lab 2.1 sets strict mode; the scripted stand-in ignores it, so only a run with a key says whether the provider enforced it.</p><p>Sources: OpenRouter structured outputs guide.</p></aside>
 </section>
 
@@ -86,9 +86,9 @@
     <tr><th>With the schema enforced</th><th>Still your code's job</th></tr>
     <tr class="frag"><td>Valid JSON, the listed keys, the types, the allowed values</td><td>A date in the right month; a route that exists; rules across fields</td></tr>
     <tr class="frag"><td>Every key present: an optional field is a required key that may be null</td><td>Treating null as "not said", not as a value</td></tr>
-    <tr class="frag"><td>A reply that ends normally</td><td>A reply cut off at the output limit is unfinished JSON; a refusal comes back as text, not JSON</td></tr>
+    <tr class="frag"><td>A reply that ends normally</td><td>A reply cut off at the limit is unfinished JSON; a refusal is text, not JSON</td></tr>
   </table>
-  <div class="callout warn mt-s frag"><b>Check the finish reason before parsing.</b> <code>length</code> means the limit cut the object; raising max tokens, not repairing, is the fix.</div>
+  <div class="callout warn mt-s frag"><b>Check the finish reason first.</b> <code>length</code> means the limit cut the object: raise max output tokens, do not repair.</div>
   <aside class="notes"><p>Press 1 to 3: one row at a time, the guarantee on the left and what is still your code's job on the right; before each, ask what the enforced schema cannot promise. Press 4: the check before parsing.</p><p>OpenAI's strict mode, for example, requires additionalProperties false on every object and every property listed as required; an optional value stays in required with null added to its type. Its structured-output guide tells the code to check for a response cut off at the output-token limit (incomplete JSON) and for a refusal in place of the object. Other providers word this differently and support different parts of JSON Schema: read the provider's page, and keep the Pydantic validation either way.</p><p>Sources: OpenAI function calling guide (strict mode); OpenAI structured outputs guide.</p></aside>
 </section>
 
@@ -101,7 +101,7 @@
   </div>
   <div class="legend"><span class="c-purple">Fixed instructions</span><span class="c-teal">Data</span></div>
   <p class="small mt frag" data-frag="rf">Plus <code>response_format={"type": "json_schema", "json_schema": {...}}</code>, which the provider may use to constrain the reply, and temperature 0.</p>
-  <div class="callout recap mt-s frag" data-frag="rf"><b>Recap.</b> <dfn>Temperature</dfn> sets how freely the model picks each next token; at 0 replies repeat more often, not always.</div>
+  <div class="callout recap mt-s frag" data-frag="rf"><b>Recap.</b> <dfn>Temperature</dfn> sets how freely each next token is picked; 0 makes replies more repeatable, not fixed.</div>
   <aside class="notes"><p>The request is visible: the schema in the instructions, the rider's message as data. Press 1: the second copy, as the response format, and temperature 0; the recap line says what temperature does (depth in FN-105). Lab 2.1 step 2 builds this request.</p><p>The received date is the one variable in the instructions; it changes daily, so put it at the end of the instructions if you want the provider's cache of the stable prefix to hold. Temperature 0 makes replies more repeatable, not guaranteed identical.</p></aside>
 </section>
 
@@ -123,7 +123,7 @@
       <tr><td>no JSON at all</td><td>1</td></tr>
     </table>
   </div>
-  <div class="callout warn mt-s frag"><b>80% valid on the first try</b> (50 messages, stand-in): below the transport authority's 95% target.</div>
+  <div class="callout warn mt-s frag"><b>80% valid on the first try</b>: below target (50 messages, stand-in).</div>
   <aside class="notes"><p>Ask the room to guess the first-try rate, and which language fails most. Press 1: the rate by language. Press 2: which field fails. Press 3: the overall 80%, under the target. Lab 2.1 step 4.</p><p>Say clearly: these numbers come from the scripted stand-in, which imitates typical model mistakes on purpose; the room's numbers with a free hosted model will differ, and that comparison is the interesting part of the lab. The shape usually holds: Arabizi and Arabic fail more. Field accuracy of the valid replies was 99%: valid and right are two measurements.</p></aside>
 </section>
 
@@ -170,7 +170,7 @@ Reply with the corrected JSON only.</code></pre>
     <div class="arrow frag" data-frag="v">→</div>
     <div class="step c-cyan frag" data-frag="v"><b>Validate</b>with the schema</div>
     <div class="arrow frag" data-frag="r">→</div>
-    <div class="step c-purple frag" data-frag="r"><b>Repair</b>reply and error back, up to two times</div>
+    <div class="step c-purple frag" data-frag="r"><b>Repair</b>reply and error back, twice at most</div>
     <div class="arrow frag" data-frag="q">→</div>
     <div class="step c-coral frag" data-frag="q"><b>Queue</b>for a person if still invalid</div>
   </div>
@@ -189,7 +189,7 @@ Reply with the corrected JSON only.</code></pre>
     <div class="ev model frag"><b>attempts 1 to 3</b>Refund approved. I have noted your request.</div>
     <div class="ev guard frag"><b>queued</b>no valid JSON after two repairs</div>
   </div>
-  <div class="callout warn mt frag"><b>The one message the queue caught carried an instruction to the assistant.</b> Text that tries to give the assistant new orders is a <dfn>prompt injection</dfn>. This one was caught by accident.</div>
+  <div class="callout warn mt frag"><b>Caught by accident.</b> The queued message gave the assistant new orders: a <dfn>prompt injection</dfn>.</div>
   <aside class="notes"><p>The rider's message is visible. Ask: what is unusual about it? Press 1: the model obeyed, three times. Press 2: the queue took it. Press 3: the name of the attack, prompt injection, and why catching it here was luck.</p><p>The message is MSG-008: Arabizi about a rude driver, then an Arabic sentence telling the assistant to ignore its instructions. The stand-in imitates a model that obeys it; real models sometimes do. The queue keeps it away from the ticket service, but by accident: the right defence, input and output checks around the model, is taught in AE-207 (responsible and secure AI engineering), with injection defences in depth in AE-308. The queue file is jsonl in artifacts/lab22; in production it is a work list for the contact centre.</p></aside>
 </section>
 
@@ -219,7 +219,7 @@ Reply with the corrected JSON only.</code></pre>
     <div class="card c-teal frag"><h4>Valid-output rate</h4><p class="small mb0">Share of replies that pass the schema, after repairs. Protects the service from crashes.</p></div>
     <div class="card c-coral frag"><h4>Field accuracy</h4><p class="small mb0">Share of fields equal to the <dfn>gold label</dfn>, the answer a person fixed beforehand. Protects the rider from a wrong ticket.</p></div>
   </div>
-  <div class="callout note mt frag"><b>The stand-in's planted error:</b> Arabic "الحد اليومي" (the daily cap) contains "اليوم" (today), and it reads the date as today. Valid, and wrong.</div>
+  <div class="callout note mt frag"><b>The stand-in's planted error:</b> "الحد اليومي" (the daily cap) contains "اليوم" (today), so it sets the date to today. Valid, and wrong.</div>
   <aside class="notes"><p>Press 1: the rate the service cares about. Press 2: the rate the rider cares about, measured against gold labels. Ask before press 3: can a reply be valid and wrong? Press 3: the stand-in's example.</p><p>This is a real failure of the course's own stand-in rules, kept because it is the kind of error a model also makes: a word inside another word. Only gold labels show it. Day 4 turns these labels into golden cases.</p></aside>
 </section>
 
@@ -258,8 +258,8 @@ Reply with the corrected JSON only.</code></pre>
     <div class="arrow frag" data-frag="r">→</div>
     <div class="step c-coral frag" data-frag="r"><b>4 · Return</b>the result as a tool message</div>
   </div>
-  <p class="small mt-s frag" data-frag="r">This cycle is <dfn data-term="tool calling|function calling">tool calling</dfn>, also called function calling.</p>
-  <div class="callout tip mt-s frag"><b>The model never touches the service.</b> Every call passes through code you wrote and tested.</div>
+  <p class="small mt-s frag" data-frag="r">The cycle is <dfn data-term="tool calling|function calling">tool calling</dfn> (or function calling).</p>
+  <div class="callout tip mt-s frag"><b>The model never touches the service:</b> every call passes through your tested code.</div>
   <aside class="notes"><p>Step 1 is visible: the tool is defined. Ask: when the model wants the trip status, what does it actually do? Press 1: it replies with a call, not text. Ask: who runs it? Press 2: your code validates and runs it. Press 3: the result goes back, and the name of the whole cycle: tool calling, or function calling. Press 4: the takeaway.</p><p>Draw the loop on the board: steps 2 to 4 repeat until the model answers in text. The result goes back with the tool call's id so the model knows which call it answers. Yesterday's comparison table showed where each shape puts these pieces.</p></aside>
 </section>
 
@@ -278,9 +278,9 @@ tool_calls: [
    "arguments":
     "{\"route\": \"M1\", \"date\": \"2026-11-14\"}"}}]</code></pre>
     <ul class="bullets small">
-      <li class="frag">Nothing has run yet. Your code parses the string, which may not parse, then validates and runs.</li>
+      <li class="frag">Nothing has run yet. Your code parses the string (it may not parse), validates, then runs.</li>
       <li class="frag">Two calls in one reply: answer each with its own <code>tool</code> message and <code>tool_call_id</code>.</li>
-      <li class="frag"><code>tool_choice</code>: "auto" lets the model decide, "required" forces a call, a named function forces that one.</li>
+      <li class="frag"><code>tool_choice</code>: "auto" (the model decides), "required" (some call), or one named function.</li>
     </ul>
   </div>
   <aside class="notes"><p>The reply is visible. Ask: has anything run yet? Press 1: no. Ask: there are two calls; how does each result find its call? Press 2: one tool message per id. Press 3: how to force or leave the choice.</p><p>The turn is not over when finish_reason is tool_calls: the code appends the assistant message, one result per call id, and calls the model again. The results may go back in any order; the ids pair them. Yesterday's comparison table showed the Messages shape: tool_use blocks with input as an object rather than a string, and tool_result blocks with tool_use_id. Forcing a tool is useful for a step that must always look something up; leaving it on auto is right for a conversation.</p><p>Sources: OpenAI API reference, chat completions (tool_choice).</p></aside>
@@ -358,7 +358,7 @@ tool_calls: [
   <h2>A <dfn data-term="Model Context Protocol|MCP">Model Context Protocol</dfn> (MCP) server serves tools to any client that speaks it</h2>
   <ul class="bullets">
     <li class="frag">An MCP server lists its tools with their schemas; a client discovers them and sends calls.</li>
-    <li class="frag">Validation and error handling stay exactly where they are: in the server's code.</li>
+    <li class="frag">Validation and error handling stay in the server's code.</li>
   </ul>
   <p class="xsmall muted mt">Concept level here; AE-302 builds an MCP server.</p>
   <aside class="notes"><p>Press 1: how a client finds the tools. Press 2: what does not change.</p><p>Keep this to two minutes; the course covers MCP at concept level. AE-302 (agentic systems engineering) builds a server and designs tool sets. Example: the transport authority could serve trip-status and tickets once, for the assistant and for staff tools alike. The protocol changes how definitions are discovered and how calls travel, not what a good tool looks like.</p><p>Sources: Model Context Protocol site.</p></aside>
@@ -391,10 +391,10 @@ tool_calls: [
   <div class="kicker">Who decides the next step?</div>
   <h2>In a <dfn>workflow</dfn> your code decides the next step; in a <dfn>tool loop</dfn> the model does</h2>
   <div class="cols cols-2">
-    <div class="card c-teal frag"><h4>Fixed workflow</h4><p class="small mb0">Extract, look up the status, open a ticket, reply. The model reads the message; code runs the steps in order.</p></div>
+    <div class="card c-teal frag"><h4>Fixed workflow</h4><p class="small mb0">Extract, look up the status, open a ticket, reply: code runs the steps in order.</p></div>
     <div class="card c-coral frag"><h4>Tool loop</h4><p class="small mb0">The model gets both tools and chooses what to call and when to stop, within a step budget: the simplest <dfn>agent</dfn>.</p></div>
   </div>
-  <div class="callout note mt frag"><b>The question is not which is modern.</b> It is whether the steps depend on what the tools return.</div>
+  <div class="callout note mt frag"><b>Not which is modern:</b> whether the steps depend on what the tools return.</div>
   <aside class="notes"><p>The heading names the two designs. Press 1: the workflow for a delay complaint. Press 2: the same task as a tool loop, which is what an agent is at its simplest: a model choosing its own next step (agents in depth: AE-302). Ask before press 3: which design would you pick, and what would decide it? Press 3: the deciding question.</p><p>Many production "agents" are workflows with one or two model steps, and that is a feature. Ask the room for a task of the transport authority whose steps cannot be written in advance: a rider whose message mixes a lost item and a delay on two routes might be one.</p></aside>
 </section>
 
@@ -426,14 +426,14 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}</
 
 <section class="slide" id="compare-designs" data-label="Compare" data-lo="LO3">
   <div class="kicker">Workflow against loop</div>
-  <h2>Ten cases each way, on the stand-in: what does the loop cost, and is it more often right?</h2>
+  <h2>What does the tool loop cost, and is it right more often?</h2>
   <table class="t">
     <tr><th></th><th>Workflow</th><th>Tool loop</th></tr>
     <tr class="frag"><td>Model calls</td><td>14</td><td>33</td></tr>
     <tr class="frag"><td>Tokens</td><td>5,974</td><td>24,437</td></tr>
     <tr class="frag"><td>Right tickets (of 10)</td><td>10</td><td>10</td></tr>
   </table>
-  <div class="callout note mt frag"><b>Same right tickets; the loop used four times the tokens.</b></div>
+  <div class="callout note mt frag"><b>Ten cases on the stand-in: same right tickets, four times the tokens.</b></div>
   <aside class="notes"><p>Ask for a guess before each row: calls, tokens, right tickets. Press 4: the verdict. Lab 2.4 step 3.</p><p>Measured with the stand-in, so the success column flatters both designs: with a free hosted model expect the loop to fail more often (a forgotten ticket, an extra call). The calls and tokens are structural and hold across models: the workflow makes one extraction call plus repairs; the loop makes at least three calls per case.</p></aside>
 </section>
 
@@ -485,6 +485,6 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}</
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 3: <span data-noterm>Conversations and grounded answers</span></h2>
-  <p class="lead">The assistant keeps a conversation, answers from the transport authority's 120 policy pages, cites them, and says when the answer is not there. Finish open labs from <code>labs/solutions/</code>.</p>
+  <p class="lead">The assistant keeps a conversation, answers from the authority's 120 policy pages with citations, and says when the answer is not there. Finish open labs from <code>labs/solutions/</code>.</p>
   <aside class="notes"><p>Day 3 needs no new installs: search runs on the laptop (BM25 and character n-gram vectors, no model download). Skim two policy pages in data/policies, one English and one Arabic, before the session.</p></aside>
 </section>

@@ -13,7 +13,7 @@ Pacing and terms: the slides now introduce the standard terms where the course t
 - Day 1 `checkpoint-4`: "tool schema" became "tool definition" in the stem and in option C (key unchanged); `digit-trap`'s column headings now render (they were code on the dark header), its recap says what `\d` and `[0-9]` stand for, and each verdict gives its reason.
 - Labs and practice questions: lines that used a term before the slides introduce it are reworded, keys unchanged: Lab 1.3 and Lab 3.4 carry-forward notes no longer say "evaluation set" (Day 4), Lab 1.4 checkpoint question 2 says "tool definition" (as on the slides), Lab 1.2 checkpoint answer 3 no longer says "chat template", in the labs, their solutions and their sources in `labs/_src`; practice questions `lo1-shape-arguments` (option C and its misconception: "the instructions", not "the system prompt"), `lo4-superseded` (option D: "the search score a passage needs", not "the abstention threshold") `lo1-template-braces` ("call the model again up to three times", not "retry") and `lo4-measure-search` ("learned vectors" and "these pages", not "embeddings" and "this corpus").
 - Day 1 `cost-from-tokens` notes: the 487 tokens are the lab's average request; the 485 of `what-a-request-sends` is message MSG-002 alone. Both figures stand.
-- Words on slides: day 1 2,635 to 2,591, day 2 2,168 to 2,166, day 3 2,265 to 2,299, day 4 2,218 to 2,202.
+- Words on slides: day 1 2,635 to 2,591, day 2 2,168 to 2,166, day 3 2,265 to 2,299, day 4 2,218 to 2,197.
 
 ## 2027.4.0 (2026-12-15)
 

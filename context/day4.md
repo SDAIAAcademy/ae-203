@@ -137,7 +137,7 @@ Lab 4.1 · 25 min
 
 Write code-based checks for 40 golden cases, run them against the assistant, report pass rates per category, and re-run after one change.
 
-[D4_1_eval_set.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb)
 
 - [ ] Read the cases and write two of your own (6 min)
 - [ ] A check per category (7 min)
@@ -223,7 +223,7 @@ Lab 4.2 · 25 min
 
 Write a binary faithfulness grader and measure its agreement with 30 labelled answers.
 
-[D4_2_grader.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb)
 
 - [ ] The grader prompt (6 min)
 - [ ] Grade one answer and parse the verdict (7 min)
@@ -337,7 +337,7 @@ Lab 4.3 · 25 min
 
 Route 36 rider messages to six desks with the instructions alone, with random examples, with a designed set and with two flawed sets, and record which variant to keep.
 
-[D4_3_examples.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_examples.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_examples.ipynb)
 
 - [ ] Score a prompt variant: accuracy, parse rate, tokens (6 min)
 - [ ] Random examples, and what they miss (5 min)
@@ -444,7 +444,7 @@ Lab 4.4 · 25 min
 
 Wrap the assistant in a web API with a health check and run the tests against recorded model responses; report cost per 1,000 requests.
 
-[D4_4_service.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb)
 
 - [ ] The API: health and ask (6 min)
 - [ ] Record and replay model responses (7 min)

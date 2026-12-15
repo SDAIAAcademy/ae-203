@@ -147,7 +147,7 @@ Lab 1.1 · 25 min
 
 Count tokens for Arabic and English rider messages and estimate daily cost and latency for 10,000 messages, with an open tokenizer and no model call.
 
-[D1_1_tokens_cost.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_1_tokens_cost.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_1_tokens_cost.ipynb)
 
 - [ ] Count tokens per message, by language (5 min)
 - [ ] The same policy in Arabic and in English (5 min)
@@ -285,7 +285,7 @@ Lab 1.2 · 25 min
 
 Read the same request in three API shapes, fill the comparison table against the reference, and send one request to a hosted and a local endpoint through one client.
 
-[D1_2_three_shapes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_2_three_shapes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_2_three_shapes.ipynb)
 
 - [ ] Read the tool call out of each shape (6 min)
 - [ ] Read the usage out of each shape (6 min)
@@ -444,7 +444,7 @@ Lab 1.3 · 25 min
 
 Move the assistant's instructions into a versioned template, write two tests that pin its behaviour, and watch a well-meant edit fail them.
 
-[D1_3_prompt_versions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_3_prompt_versions.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_3_prompt_versions.ipynb)
 
 - [ ] Save the instructions with a header (5 min)
 - [ ] Load and render, refusing missing variables (7 min)
@@ -553,7 +553,7 @@ Lab 1.4 · 25 min
 
 Add up the worst case of a retry policy, then add a timeout, a retry with backoff that respects Retry-After and a fallback model, and test them against a simulated slow endpoint.
 
-[D1_4_retries.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb)
 
 - [ ] The worst-case time of a retry policy (5 min)
 - [ ] A retry with backoff, only for errors worth retrying (7 min)
@@ -725,7 +725,7 @@ Lab 2.1 · 25 min
 
 Extract route, date and complaint type from 50 rider messages into a typed schema and measure the valid rate and field accuracy.
 
-[D2_1_schemas.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_1_schemas.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_1_schemas.ipynb)
 
 - [ ] The schema: RiderMessage (5 min)
 - [ ] Ask for it with a JSON Schema response format (6 min)
@@ -820,7 +820,7 @@ Lab 2.2 · 25 min
 
 Feed validation errors back to the model, cap the retries and route failures to a human queue, with tests and a measured valid-output rate.
 
-[D2_2_repair_fallback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_2_repair_fallback.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_2_repair_fallback.ipynb)
 
 - [ ] A validation error as a repair message (6 min)
 - [ ] The repair loop with a cap (7 min)
@@ -955,7 +955,7 @@ Lab 2.3 · 25 min
 
 Expose the trip-status service as a tool and handle a correct call, a malformed call, a tool error and a timeout, with a test for each.
 
-[D2_3_tool_calling.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_3_tool_calling.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_3_tool_calling.ipynb)
 
 - [ ] A tool definition from a typed model (5 min)
 - [ ] Run a call: validate, execute, return (6 min)
@@ -1046,7 +1046,7 @@ Lab 2.4 · 25 min
 
 Write one task (a delay complaint that ends in a ticket) as a fixed workflow and as a tool loop, and compare steps, cost and failures on ten cases.
 
-[D2_4_workflow_agent.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_4_workflow_agent.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_4_workflow_agent.ipynb)
 
 - [ ] The fixed workflow (6 min)
 - [ ] The tool loop (7 min)
@@ -1217,7 +1217,7 @@ Lab 3.1 · 25 min
 
 Send the history of a ten-turn rider conversation again with each call, measure the input tokens per turn, trim it to a budget while keeping route and date as state, and keep two riders apart in a store.
 
-[D3_1_conversation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_conversation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_conversation.ipynb)
 
 - [ ] One turn that sends the history again (6 min)
 - [ ] Ten turns: input tokens per turn and in total (6 min)
@@ -1353,7 +1353,7 @@ Lab 3.2 · 25 min
 
 Measure the provided keyword, vector and hybrid searches on 30 questions with known source sections, by language, read the misses and choose how many passages to hand the model.
 
-[D3_2_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb)
 
 - [ ] An evaluation of search: hit at k and MRR (6 min)
 - [ ] Three searches, by language (6 min)
@@ -1445,7 +1445,7 @@ Lab 3.3 · 25 min
 
 Generate answers that cite page and section and check automatically that each citation exists, is in force and supports the answer.
 
-[D3_3_citations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_3_citations.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_3_citations.ipynb)
 
 - [ ] Passages with identifiers in the prompt (6 min)
 - [ ] Answer and collect citations (7 min)
@@ -1538,7 +1538,7 @@ Lab 3.4 · 25 min
 
 Add an abstention rule and measure it on 30 questions the corpus cannot answer and 30 it can.
 
-[D3_4_abstention.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb)
 
 - [ ] Scores of answerable and unanswerable questions (6 min)
 - [ ] An abstention rule (6 min)
@@ -1686,7 +1686,7 @@ Lab 4.1 · 25 min
 
 Write code-based checks for 40 golden cases, run them against the assistant, report pass rates per category, and re-run after one change.
 
-[D4_1_eval_set.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb)
 
 - [ ] Read the cases and write two of your own (6 min)
 - [ ] A check per category (7 min)
@@ -1772,7 +1772,7 @@ Lab 4.2 · 25 min
 
 Write a binary faithfulness grader and measure its agreement with 30 labelled answers.
 
-[D4_2_grader.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb)
 
 - [ ] The grader prompt (6 min)
 - [ ] Grade one answer and parse the verdict (7 min)
@@ -1886,7 +1886,7 @@ Lab 4.3 · 25 min
 
 Route 36 rider messages to six desks with the instructions alone, with random examples, with a designed set and with two flawed sets, and record which variant to keep.
 
-[D4_3_examples.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_examples.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_examples.ipynb)
 
 - [ ] Score a prompt variant: accuracy, parse rate, tokens (6 min)
 - [ ] Random examples, and what they miss (5 min)
@@ -1993,7 +1993,7 @@ Lab 4.4 · 25 min
 
 Wrap the assistant in a web API with a health check and run the tests against recorded model responses; report cost per 1,000 requests.
 
-[D4_4_service.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb)
 
 - [ ] The API: health and ask (6 min)
 - [ ] Record and replay model responses (7 min)

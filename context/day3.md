@@ -160,7 +160,7 @@ Lab 3.1 · 25 min
 
 Send the history of a ten-turn rider conversation again with each call, measure the input tokens per turn, trim it to a budget while keeping route and date as state, and keep two riders apart in a store.
 
-[D3_1_conversation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_conversation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_1_conversation.ipynb)
 
 - [ ] One turn that sends the history again (6 min)
 - [ ] Ten turns: input tokens per turn and in total (6 min)
@@ -296,7 +296,7 @@ Lab 3.2 · 25 min
 
 Measure the provided keyword, vector and hybrid searches on 30 questions with known source sections, by language, read the misses and choose how many passages to hand the model.
 
-[D3_2_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb)
 
 - [ ] An evaluation of search: hit at k and MRR (6 min)
 - [ ] Three searches, by language (6 min)
@@ -388,7 +388,7 @@ Lab 3.3 · 25 min
 
 Generate answers that cite page and section and check automatically that each citation exists, is in force and supports the answer.
 
-[D3_3_citations.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_3_citations.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_3_citations.ipynb)
 
 - [ ] Passages with identifiers in the prompt (6 min)
 - [ ] Answer and collect citations (7 min)
@@ -481,7 +481,7 @@ Lab 3.4 · 25 min
 
 Add an abstention rule and measure it on 30 questions the corpus cannot answer and 30 it can.
 
-[D3_4_abstention.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb)
 
 - [ ] Scores of answerable and unanswerable questions (6 min)
 - [ ] An abstention rule (6 min)

@@ -274,7 +274,7 @@ usage = resp.usage</code></pre>
     <li class="frag">The <dfn data-term="system message|system prompt">system message</dfn> holds what is true for every rider: identity, rules, the date.</li>
     <li class="frag">The <dfn>user message</dfn> holds only what this rider wrote. Never paste rider text into the instructions.</li>
   </ul>
-  <aside class="notes"><p>The request is visible in two colours. Ask: what could go wrong if the rider's text were pasted into the instructions? Press 1: the system message (also called the system prompt), the authority's part. Press 2: the user message, the rider's part, and the rule that keeps them apart.</p><p>The separation is not a security boundary: a model can still follow instructions written in the user's text (prompt injection, Day 2); AE-207 (responsible and secure AI engineering) builds the checks and AE-308 the defences in depth. It is a clarity boundary: it keeps the authority's rules in one reviewed place and makes the rider's words data.</p></aside>
+  <aside class="notes"><p>The request is visible in two colours. Press 1: the system message (also called the system prompt), the authority's part. Ask before press 2: what could go wrong if the rider's text were pasted into the instructions? (The rider's words would carry the authority's weight; Day 2 names this.) Press 2: the user message, the rider's part, and the rule that keeps them apart.</p><p>The separation is not a security boundary: a model can still follow instructions written in the user's text (prompt injection, Day 2); AE-207 (responsible and secure AI engineering) builds the checks and AE-308 the defences in depth. It is a clarity boundary: it keeps the authority's rules in one reviewed place and makes the rider's words data.</p></aside>
 </section>
 
 <section class="slide" id="audience-and-level" data-label="Audience" data-lo="LO1">
@@ -481,7 +481,7 @@ def test_declines_off_topic(system):
     <div class="ev final frag" data-frag="fb"><b>reply</b>[fallback] Route M1 is running 12 minutes late.</div>
   </div>
   <div class="callout warn mt frag"><b>A fallback is another model.</b> It must pass the same tests; record which model answered each request.</div>
-  <aside class="notes"><p>Three timeouts are visible; the retries are spent. Press 1: the fallback answers. Ask before press 2: what does the evaluation set of Day 4 have to say about the fallback? Press 2: it must pass the same tests.</p><p>The trace is the lab's run on the simulated endpoint (Lab 1.4 step 3). llm.complete does the same with LLM_FALLBACKS for real providers on a 429 or 5xx.</p></aside>
+  <aside class="notes"><p>Three timeouts are visible; the retries are spent. Press 1: the fallback answers. Ask before press 2: what must the fallback pass before it answers riders? Press 2: the same tests as the primary.</p><p>The trace is the lab's run on the simulated endpoint (Lab 1.4 step 3). llm.complete does the same with LLM_FALLBACKS for real providers on a 429 or 5xx.</p></aside>
 </section>
 
 <section class="slide" id="test-the-failures" data-label="Test failures" data-lo="LO1 LO7">

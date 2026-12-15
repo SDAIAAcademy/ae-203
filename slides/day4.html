@@ -227,7 +227,7 @@ and nothing else: {"verdict": "PASS" or "FAIL", "reason": "one sentence"}.</code
     <div class="stat frag"><div class="big">140</div><div class="lbl">input tokens per call</div></div>
   </div>
   <div class="callout note mt"><b>Six messages per desk</b>, fixed by a seed; two of the six fares messages ask for money back after a delay, two after a cancellation.</div>
-  <aside class="notes"><p>The message set is the line at the bottom. Press 1: accuracy with instructions alone, the zero-shot baseline (Day 1's few-shot prompt is its opposite). Press 2: the parse rate; ask why it is not 1.00. Press 3: the token cost every variant is compared with. Lab 4.3 step 1.</p><p>On the stand-in, which imitates the habits the session is about: without an example of the reply, one reply in about twelve here came back as a sentence or with a lowercase code. Hosted models differ in how often they drift; the parse rate is the number that tells. A reply that does not parse is a wrong desk in production, so accuracy counts it as wrong.</p></aside>
+  <aside class="notes"><p>The zero-shot line and the message set are visible. Press 1: accuracy with instructions alone, the zero-shot baseline (Day 1's few-shot prompt is its opposite). Press 2: the parse rate; ask why it is not 1.00. Press 3: the token cost every variant is compared with. Lab 4.3 step 1.</p><p>On the stand-in, which imitates the habits the session is about: without an example of the reply, one reply in about twelve here came back as a sentence or with a lowercase code. Hosted models differ in how often they drift; the parse rate is the number that tells. A reply that does not parse is a wrong desk in production, so accuracy counts it as wrong.</p></aside>
 </section>
 
 <section class="slide" id="random-draws" data-label="Random draws" data-lo="LO6">
@@ -336,7 +336,7 @@ def ask(req: Ask) -> Reply:
     out = w.answer(req.text, req.received)
     return Reply(answer=out["answer"], ...)</code></pre>
     <div class="stack">
-      <div class="card c-teal flat frag"><h4>Ask</h4><p class="small mb0">text of 1 to 2,000 characters; an optional date. An empty message gets 422 before any model call.</p></div>
+      <div class="card c-teal flat frag"><h4>Ask</h4><p class="small mb0">text of 1 to 2,000 characters; an optional date. An empty message is refused before any model call.</p></div>
       <div class="card c-coral flat frag"><h4>Reply</h4><p class="small mb0">answer, kind, citations, abstained, flags, and the AI disclosure. Never the input.</p></div>
     </div>
   </div>

@@ -228,15 +228,15 @@ Claims are made within 14 days...</code></pre>
 <section class="slide" id="three-searches" data-label="Three searches" data-lo="LO4">
   <div class="kicker">Three searches</div>
   <h2>Three provided searches: by keywords, by spelling, and the two fused</h2>
-  <div class="callout recap"><b>Recap.</b> A <dfn>vector</dfn> is a list of numbers that stands for a text; texts with close vectors are ranked as alike.</div>
+  <div class="callout recap"><b>Recap.</b> A <dfn>vector</dfn> is a list of numbers that stands for a text; close vectors mean similar texts.</div>
   <table class="t small mt-s">
     <tr><th>Search</th><th>How it ranks</th><th>hit@1</th><th>hit@5</th><th>MRR</th></tr>
-    <tr><td><dfn>BM25</dfn></td><td>query words in the chunk: rare words count more, repeats less</td><td class="frag" data-frag="b">0.90</td><td class="frag" data-frag="b">0.97</td><td class="frag" data-frag="b">0.92</td></tr>
+    <tr><td><dfn>BM25</dfn> (Best Matching 25)</td><td>query words in the chunk: rare words count more, repeats less</td><td class="frag" data-frag="b">0.90</td><td class="frag" data-frag="b">0.97</td><td class="frag" data-frag="b">0.92</td></tr>
     <tr><td>Vectors</td><td>vectors of 3- to 5-character pieces, closest first</td><td class="frag" data-frag="v">0.93</td><td class="frag" data-frag="v">0.97</td><td class="frag" data-frag="v">0.95</td></tr>
     <tr><td><dfn data-term="hybrid search|hybrid">Hybrid</dfn></td><td>both rankings fused: each adds 1 / (60 + rank)</td><td class="frag" data-frag="h">0.93</td><td class="frag" data-frag="h">0.97</td><td class="frag" data-frag="h">0.94</td></tr>
   </table>
   <div class="callout note mt-s frag"><b>The lab's vectors match spelling</b> ("استرداد" in "الاسترداد"); learned vectors match meaning, behind the same interface.</div>
-  <aside class="notes"><p>The recap line is for anyone who has not met vectors (AE-202 goes deeper). The three ways of ranking are visible. Ask which will score best, then press 1 to 3: one row of results each. Press 4: what the lab's vectors are. Learned vectors are embeddings, made by a trained model so that close meanings lie close (AE-202). The vectors are compared by cosine similarity. Lab 3.2 step 2.</p><p>Measured on the 30 questions. BM25 is short for Best Matching 25. BM25 is strong on names and numbers such as route ids; vectors catch word pieces that exact keywords miss; reciprocal rank fusion uses ranks, so a BM25 score and a cosine never share a scale. The course downloads no model, so its vectors are computed from the text. AE-304 (retrieval and knowledge engineering) builds, tunes and compares these with learned embeddings on larger sets; here you need only enough to judge the retriever you are given.</p><p>Sources: rank-bm25 repository.</p></aside>
+  <aside class="notes"><p>The recap line is for anyone who has not met vectors (AE-202 goes deeper). The three ways of ranking are visible. Ask which will score best, then press 1 to 3: one row of results each. Press 4: what the lab's vectors are. Learned vectors are embeddings, made by a trained model so that close meanings lie close (AE-202). The vectors are compared by cosine similarity. Lab 3.2 step 2.</p><p>Measured on the 30 questions. BM25 is strong on names and numbers such as route ids; vectors catch word pieces that exact keywords miss; reciprocal rank fusion uses ranks, so a BM25 score and a cosine never share a scale. The course downloads no model, so its vectors are computed from the text. AE-304 (retrieval and knowledge engineering) builds, tunes and compares these with learned embeddings on larger sets; here you need only enough to judge the retriever you are given.</p><p>Sources: rank-bm25 repository.</p></aside>
 </section>
 
 <section class="slide" id="by-language" data-label="By language" data-lo="LO4">
@@ -281,7 +281,7 @@ Claims are made within 14 days...</code></pre>
     <tr class="frag"><td>hit@k, hybrid</td><td>0.93</td><td>0.93</td><td>0.97</td><td>0.97</td></tr>
     <tr class="frag"><td>Input tokens of the passages</td><td>35</td><td>72</td><td>144</td><td>291</td></tr>
   </table>
-  <div class="callout tip mt-s frag"><b>Lab 3.3 hands the model four.</b> More add tokens to every question, and text that does not answer it.</div>
+  <div class="callout tip mt-s frag"><b>Lab 3.3 hands the model four.</b> More add tokens, and text that does not answer.</div>
   <aside class="notes"><p>Ask how many passages the model should get. Press 1: how often the source is among them. Press 2: what they cost. Press 3: the choice. Lab 3.2 step 4.</p><p>Measured on the 30 questions with the open tokenizer. The policy sections are short, so the token cost is small here; with page-long chunks the same choice costs ten times more. The rider's question and the instructions come on top of these tokens.</p></aside>
 </section>
 
@@ -316,7 +316,8 @@ Claims are made within 14 days...</code></pre>
     <span class="seg c-teal">User: PASSAGES: [P03.2] Refunds for delays. How to claim. Claims are made within 14 days... [P31.2] ... QUESTION: How many days do I have to claim a delay refund?</span>
   </div>
   <div class="legend"><span class="c-purple">Rules</span><span class="c-teal">Retrieved data and the question</span></div>
-  <aside class="notes"><p>Lab 3.3 step 1 builds this request. Section ids survive re-ranking and re-indexing, and a rider can open the section; "passage 2" means nothing tomorrow. The exact token NOT_IN_CORPUS makes declining machine-readable for Session 4.</p></aside>
+  <p class="small mt-s">NOT_IN_CORPUS: not in the <dfn>corpus</dfn>, the pages searched.</p>
+  <aside class="notes"><p>Lab 3.3 step 1 builds this request. The last line names the corpus, the pages searched. Section ids survive re-ranking and re-indexing, and a rider can open the section; "passage 2" means nothing tomorrow. The exact token NOT_IN_CORPUS makes declining machine-readable for Session 4.</p></aside>
 </section>
 
 <section class="slide" id="what-a-citation-proves" data-label="Check it" data-lo="LO4">
@@ -325,7 +326,7 @@ Claims are made within 14 days...</code></pre>
   <table class="t small">
     <tr><th>Check</th><th>Fails when</th></tr>
     <tr><td>cited</td><td class="frag">the answer cites nothing</td></tr>
-    <tr><td>exists</td><td class="frag">the cited section is not in the <dfn>corpus</dfn>, the pages searched (invented)</td></tr>
+    <tr><td>exists</td><td class="frag">the cited section is not in the corpus (invented)</td></tr>
     <tr><td>given</td><td class="frag">it was not among the passages sent</td></tr>
     <tr><td>in force</td><td class="frag">it is superseded</td></tr>
     <tr><td>supports</td><td class="frag">the needed fact is not in the answer and the cited passage</td></tr>
@@ -447,7 +448,7 @@ Claims are made within 14 days...</code></pre>
     <tr class="frag"><td>8</td><td>0.93</td><td>0.13</td></tr>
   </table>
   <div class="callout note mt frag"><b>Each threshold trades wrong answers against declined riders.</b> The reference assistant uses 7; at 8 it would decline two more answerable questions to catch four more unanswerable ones.</div>
-  <aside class="notes"><p>The model-only row is visible. Press 1 and 2: higher thresholds; before each, ask what will rise. Press 3: the reference choice. This is the measured abstention rate of Lab 3.4 step 3.</p><p>Ask the room which error is worse for a rider: a wrong answer about money, or "please ask a person". For fares and refunds most choose to decline more. Write the choice and its reason down: the capstone README asks for it. Rates are on 30 questions per group; one question is 0.03.</p></aside>
+  <aside class="notes"><p>The model-only row is visible. Press 1 and 2: higher thresholds; before each, ask what will rise. Press 3: the trade, and the reference choice. This is the measured abstention rate of Lab 3.4 step 3.</p><p>Ask the room which error is worse for a rider: a wrong answer about money, or "please ask a person". For fares and refunds most choose to decline more. Write the choice and its reason down: the capstone README asks for it. Rates are on 30 questions per group; one question is 0.03.</p></aside>
 </section>
 
 <section class="slide" id="what-rider-reads" data-label="The message" data-lo="LO4">

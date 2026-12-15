@@ -291,7 +291,7 @@
       "options": [
         "Pick the one whose top passage looks most relevant on five questions",
         "Compare hit@k and MRR on questions with known sections, per language",
-        "Pick the vector method, because embeddings capture the meaning of a question rather than only its words",
+        "Pick the vector method, because learned vectors capture the meaning of a question rather than only its words",
         "Pick the faster one, since both find something"
       ],
       "correct": [
@@ -301,7 +301,7 @@
       "misconceptions": [
         "Relies on a small hand check that hides misses by language",
         "",
-        "Assumes a method is better without measuring it on this corpus",
+        "Assumes a method is better without measuring it on these pages",
         "Treats \"found something\" as \"found the right section\""
       ],
       "lo": [
@@ -658,7 +658,7 @@
       "options": [
         "Escape the example's quotes, so str.format reads the field as plain text",
         "Catch the KeyError, and send the template to the model unrendered",
-        "Send each failed call again three times, then report the error to the rider",
+        "Call the model again up to three times, then report the error to the rider",
         "Double the example's braces, and add a test that renders the file"
       ],
       "correct": [
@@ -668,7 +668,7 @@
       "misconceptions": [
         "Reads the quotes in the error as the fault; the braces make the placeholder",
         "Sends a template with {today} still in it, so the model guesses the date",
-        "Treats a fault in the code as a passing one; every retry fails the same way",
+        "Treats a fault in the code as a passing one; every new attempt fails the same way",
         ""
       ],
       "lo": [

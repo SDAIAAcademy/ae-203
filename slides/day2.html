@@ -43,35 +43,35 @@
   <aside class="notes"><p>The rider's message and the fields the service needs are visible. Ask: what would the ticket service need to know to trust these fields? Press 1: a schema, the list of fields, types and allowed values. Press 2: why the service can trust them. Press 3: what a schema cannot say. Press 4: the gold label, which Lab 2.1 measures every reply against.</p><p>The rider wrote in Arabizi, with "ams" for yesterday and no date. The extraction must resolve "yesterday" from the day the message was received; that is why the system prompt carries the received date. Ask: which field would you least trust from a model? Most rooms say the date, and Lab 2.1 agrees.</p></aside>
 </section>
 
-<section class="slide" id="schema-in-code" data-label="The schema" data-lo="LO2">
-  <div class="kicker">The schema in code</div>
-  <h2>A typed class in code is the schema, the validator and the documentation</h2>
+<section class="slide" id="schema-in-code" data-label="The class" data-lo="LO2">
+  <div class="kicker">A typed class</div>
+  <h2>The rider's message, defined once in code</h2>
   <pre class="code s" data-file="Lab 2.1 · RiderMessage"><code class="language-python">class RiderMessage(BaseModel):
     route: str | None = Field(default=None, pattern=r"^(M[1-4]|B[0-9]{2})$")
     date: dt.date | None = None
     complaint_type: Literal["delay", "cancellation", "overcharge", "lost_item",
                             "accessibility", "staff", "cleanliness", "other"]
     refund_requested: bool</code></pre>
-  <div class="callout note mt frag"><b>One definition, three uses.</b> <code>model_json_schema()</code> goes to the model, <code>model_validate_json()</code> checks the reply, and code reads typed fields.</div>
+  <div class="callout note mt frag"><b>One definition, three uses: schema, validator, documentation.</b> <code>model_json_schema()</code> goes to the model, <code>model_validate_json()</code> checks the reply, and code reads typed fields.</div>
   <aside class="notes"><p>The class is visible: route, date, complaint type, refund flag. Ask: where else does this one definition get used? Press 1: three uses. The class is Lab 2.1 step 1.</p><p>Pydantic is the course's example; Instructor wraps the same idea around model calls, Outlines constrains decoding to a schema. Optional fields matter: a message that names no route must be allowed to say so, or the schema pushes the model to invent one.</p><p>Sources: Pydantic JSON Schema documentation.</p></aside>
 </section>
 
-<section class="slide" id="digit-trap" data-label="A pattern trap" data-lo="LO2">
-  <div class="kicker">A pattern trap</div>
+<section class="slide" id="digit-trap" data-label="Route patterns" data-lo="LO2">
+  <div class="kicker">Route patterns</div>
   <h2>Does a route pattern written with \d accept Arabic-Indic digits?</h2>
-  <div class="callout recap"><b>Recap.</b> A <dfn>regular expression</dfn> is a text pattern: <code>^</code> and <code>$</code> mark the ends, <code>[0-9]</code> one digit, <code>{2}</code> two of them.</div>
+  <div class="callout recap"><b>Recap.</b> A <dfn>regular expression</dfn> is a text pattern; <code>\d</code> and <code>[0-9]</code> both stand for a digit.</div>
   <table class="t small mt-s">
     <tr><th>Pattern</th><th>"B27"</th><th>"B٢٧"</th></tr>
-    <tr><td><code>^B\d{2}$</code></td><td>valid</td><td class="frag">valid</td></tr>
-    <tr><td><code>^B[0-9]{2}$</code></td><td>valid</td><td class="frag">rejected</td></tr>
+    <tr><td><code>^B\d{2}$</code></td><td>valid</td><td class="frag">valid: <code>\d</code> takes any digit</td></tr>
+    <tr><td><code>^B[0-9]{2}$</code></td><td>valid</td><td class="frag">rejected: only 0 to 9</td></tr>
   </table>
   <div class="callout warn mt frag"><b>The trip-status service knows only B27.</b> With <code>\d</code> the wrong value passes validation and fails later, far from its cause.</div>
-  <aside class="notes"><p>The recap line is for anyone who has not met regular expressions; the depth is in FN-104. Ask before press 1: does \d accept "B٢٧"? Press 1: yes. Ask about [0-9]. Press 2: rejected. Press 3: why the first is the dangerous one. Measured in Lab 2.1.</p><p>Run in the lab with Pydantic: its pattern engine counts every Unicode decimal digit as \d. Arabic riders write Arabic-Indic digits all the time (MSG-003 says "الحافلة ١٠"). The stricter pattern turns a silent failure into a repair the model can make.</p></aside>
+  <aside class="notes"><p>The recap line is for anyone who has not met regular expressions; the depth is in FN-104. Ask before press 1: does \d accept "B٢٧"? Press 1: yes, every script's digits. Ask about [0-9]. Press 2: rejected, only 0 to 9. Press 3: why the first is the dangerous one. Measured in Lab 2.1.</p><p>Run in the lab with Pydantic: its pattern engine counts every Unicode decimal digit as \d. Arabic riders write Arabic-Indic digits all the time (MSG-003 says "الحافلة ١٠"). The stricter pattern turns a silent failure into a repair the model can make.</p></aside>
 </section>
 
-<section class="slide" id="constrained-or-validate" data-label="Two ways" data-lo="LO2">
-  <div class="kicker">Two ways to valid output</div>
-  <h2>Stop invalid tokens as they are written, or check the reply and ask again</h2>
+<section class="slide" id="constrained-or-validate" data-label="Valid output" data-lo="LO2">
+  <div class="kicker">Valid output</div>
+  <h2>Making every reply fit the schema</h2>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4><dfn>Constrained decoding</dfn></h4><p class="small mb0">The model may only pick next tokens that keep the reply valid against the schema. Hosted APIs call it <dfn data-term="structured outputs|structured output">structured outputs</dfn>; <dfn>JSON mode</dfn> is weaker: valid JSON, any keys.</p></div>
     <div class="card c-coral frag"><h4>Validate and retry</h4><p class="small mb0">Ask, validate in your code, send the errors back. Works with every model, costs extra calls.</p></div>
@@ -165,7 +165,7 @@ Reply with the corrected JSON only.</code></pre>
 
 <section class="slide" id="repair-loop" data-label="The loop" data-lo="LO2">
   <div class="kicker">A cap on repairs</div>
-  <h2>Repair at most twice, then stop</h2>
+  <h2>Repair an invalid reply at most twice</h2>
   <div class="flow">
     <div class="step c-teal"><b>Ask</b>the extraction</div>
     <div class="arrow frag" data-frag="v">→</div>
@@ -221,7 +221,7 @@ Reply with the corrected JSON only.</code></pre>
     <div class="card c-coral frag"><h4>Field accuracy</h4><p class="small mb0">Share of fields equal to the gold label. Protects the rider from a wrong ticket.</p></div>
   </div>
   <div class="callout note mt frag"><b>The stand-in's planted error:</b> "الحد اليومي" (the daily cap) contains "اليوم" (today), so it sets the date to today. Valid, and wrong.</div>
-  <aside class="notes"><p>Press 1: the rate the service cares about. Press 2: the rate the rider cares about, measured against the gold labels. Ask before press 3: can a reply be valid and wrong? Press 3: the stand-in's example.</p><p>This is a real failure of the course's own stand-in rules, kept because it is the kind of error a model also makes: a word inside another word. Only gold labels show it. Day 4 turns these labels into golden cases.</p></aside>
+  <aside class="notes"><p>Press 1: the rate the service cares about. Press 2: the rate the rider cares about, measured against the gold labels. Ask before press 3: in a valid reply, which field would you expect to be wrong, and why? Press 3: the stand-in's example.</p><p>This is a real failure of the course's own stand-in rules, kept because it is the kind of error a model also makes: a word inside another word. Only gold labels show it. Day 4 turns these labels into golden cases.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO2">
@@ -249,7 +249,7 @@ Reply with the corrected JSON only.</code></pre>
 
 <section class="slide" id="tool-cycle" data-label="The cycle" data-lo="LO3">
   <div class="kicker">Who runs a tool</div>
-  <h2>The model asks; your code decides, runs and answers</h2>
+  <h2>From a tool's definition to its result, in four steps</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Define</b>name, description, typed parameters</div>
     <div class="arrow frag" data-frag="c">→</div>
@@ -264,9 +264,9 @@ Reply with the corrected JSON only.</code></pre>
   <aside class="notes"><p>Step 1 is visible: the tool is defined. Ask: when the model wants the trip status, what does it actually do? Press 1: it replies with a call, not text. Ask: who runs it? Press 2: your code validates and runs it. Press 3: the result goes back, and the name of the whole cycle: tool calling, or function calling. Press 4: the takeaway.</p><p>Draw the loop on the board: steps 2 to 4 repeat until the model answers in text. The result goes back with the tool call's id so the model knows which call it answers. Yesterday's comparison table showed where each shape puts these pieces.</p></aside>
 </section>
 
-<section class="slide" id="call-is-a-request" data-label="A request" data-lo="LO3">
+<section class="slide" id="call-is-a-request" data-label="The reply" data-lo="LO3">
   <div class="kicker">What comes back</div>
-  <h2>A tool call is a request with an id, a name and arguments as a JSON string</h2>
+  <h2>The model's reply: two tool calls in one message</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="The model's reply (Chat Completions)"><code>finish_reason: "tool_calls"
 tool_calls: [
@@ -315,7 +315,7 @@ tool_calls: [
 
 <section class="slide" id="malformed-call" data-label="Malformed call" data-lo="LO3">
   <div class="kicker">A malformed call</div>
-  <h2>A malformed call, a useful error, a correct second call</h2>
+  <h2>An Arabizi message and the model's first call</h2>
   <div class="trace s">
     <div class="ev user"><b>rider</b>el bas 21 ta2a5ar ams, lesh?</div>
     <div class="ev call"><b>call 1</b><code>get_trip_status(route="bas 21", date="2026-11-14")</code></div>
@@ -449,7 +449,7 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}</
       <div class="card c-purple flat frag"><h4>The model explains it</h4><p class="small mb0">In the rider's language, citing P03 (Day 3).</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The rule as code is visible (it is Lab 2.4's stretch). Ask: who should apply this rule, the model or the code? Press 1: code applies it. Press 2: the model explains it.</p><p>Of the ten cases, three were eligible (B27 and B21 at 25 minutes, B60 at 30). Note that the assistant still never approves a refund: P25 says staff decide; the flag only helps them. Mixing the two roles is how assistants end up promising money.</p></aside>
+  <aside class="notes"><p>The rule as code is visible (it is Lab 2.4's stretch). Ask: the model could apply this rule too; what would you lose? Press 1: code applies it. Press 2: the model explains it.</p><p>Of the ten cases, three were eligible (B27 and B21 at 25 minutes, B60 at 30). Note that the assistant still never approves a refund: P25 says staff decide; the flag only helps them. Mixing the two roles is how assistants end up promising money.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO3">

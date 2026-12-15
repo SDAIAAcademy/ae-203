@@ -30,9 +30,9 @@
   <h2>One command that says what still works, before anyone changes anything</h2>
   <div class="cols cols-2">
     <ul>
-      <li class="frag">Prompts, models and thresholds change every week; <b>trying a few messages by hand</b> misses what broke elsewhere.</li>
+      <li class="frag">Prompts, models and thresholds change weekly; <b>trying a few messages by hand</b> misses what broke elsewhere.</li>
       <li class="frag">A <dfn data-term="golden case">golden case</dfn> is <b>an input, the day it arrived, and what must be true</b> of the output; together they are the <dfn>evaluation set</dfn>.</li>
-      <li class="frag">Checked <b>by code</b>, so the run is the same for everyone and takes seconds.</li>
+      <li class="frag">Checked <b>by code</b>: the same for everyone, in seconds.</li>
       <li class="frag">Forty cases will not prove the assistant is good; they show quickly when it got <b>worse</b>, a <dfn>regression</dfn>.</li>
     </ul>
     <div class="card c-teal"><h4>In the case study</h4><p class="small mb0">The rider experience manager asks for one number per category before every release: extraction, tool use and grounded answers.</p></div>
@@ -122,14 +122,14 @@ ok = not out["abstained"] and e["cite"] in out["citations"] and e["answer_contai
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="when-model-grades" data-label="Model grading" data-lo="LO5">
+<section class="slide" id="when-model-grades" data-label="A reader" data-lo="LO5">
   <div class="kicker">When code cannot check</div>
   <h2>Some properties need a reader: is the answer <dfn data-term="faithful|faithfulness">faithful</dfn>, every claim supported by its passage?</h2>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4>Code can check</h4><p class="small mb0">The citation exists, the number appears, the JSON is valid, the answer abstained.</p></div>
     <div class="card c-coral frag"><h4>A reader is needed for</h4><p class="small mb0">An answer that adds "you also get a free day pass" to a passage that never said so.</p></div>
   </div>
-  <div class="callout warn mt frag">A <dfn data-term="model grader|grader|LLM-as-a-judge">model grader</dfn> (LLM-as-a-judge) is a model that judges replies, <b>with its own errors.</b> Measure it before trusting its numbers.</div>
+  <div class="callout warn mt frag">A <dfn data-term="model grader|grader|LLM-as-a-judge">model grader</dfn> (LLM-as-a-judge; LLM: large language model) is a model that judges replies, <b>with its own errors.</b> Measure it before trusting its numbers.</div>
   <aside class="notes"><p>The heading defines faithful. Press 1: what code can check. Press 2: what it cannot. Ask: who or what reads it, at 10,000 replies a day? Press 3: a model grader, and why it must be measured first.</p><p>The order of preference: code checks first, a model grader only for what code cannot see, and people for the labels that check the grader. Ask: who reads the grader's mistakes?</p></aside>
 </section>
 
@@ -160,10 +160,10 @@ and nothing else: {"verdict": "PASS" or "FAIL", "reason": "one sentence"}.</code
   <h2><dfn>Kappa</dfn> scores agreement with no credit for what chance alone would reach</h2>
   <div class="cols cols-2">
     <div class="card c-coral frag"><h4>A grader that always says PASS</h4><p class="small mb0">Agrees on the 18 faithful answers: agreement 0.60, kappa 0.</p></div>
-    <div class="card c-teal frag"><h4>The formula</h4><p class="small mb0">kappa = (p_o - p_e) / (1 - p_e), where p_e is the chance both say PASS plus the chance both say FAIL.</p></div>
+    <div class="card c-teal frag"><h4>The formula</h4><p class="small mb0">kappa = (p_o - p_e) / (1 - p_e): p_o is the share where grader and label agree, p_e the chance both say PASS plus the chance both say FAIL.</p></div>
   </div>
   <div class="callout note mt frag"><b>The transport authority's rule, set before the run:</b> trust the grader when agreement is at least 0.85 and kappa at least 0.6.</div>
-  <aside class="notes"><p>Ask: a grader that says PASS to everything, how good does it look against the 30 labels? Press 1: agreement 0.60, kappa 0. Press 2: the formula. Press 3: the team's rule. Lab 4.2 step 3.</p><p>Work the always-PASS example on the board: p_o = 18/30 = 0.6; the grader says PASS every time and the labels say PASS 60% of the time, so p_e = 0.6 × 1 + 0.4 × 0 = 0.6, and kappa = 0. The thresholds are a team decision, written before the run so nobody moves them after seeing the result.</p></aside>
+  <aside class="notes"><p>Ask: a grader that says PASS to everything; on what share of the 30 labels does it agree? Press 1: agreement 0.60, kappa 0. Press 2: the formula. Press 3: the team's rule. Lab 4.2 step 3.</p><p>Work the always-PASS example on the board: p_o = 18/30 = 0.6; the grader says PASS every time and the labels say PASS 60% of the time, so p_e = 0.6 × 1 + 0.4 × 0 = 0.6, and kappa = 0. The thresholds are a team decision, written before the run so nobody moves them after seeing the result.</p></aside>
 </section>
 
 <section class="slide" id="grader-results" data-label="Results" data-lo="LO5">
@@ -220,8 +220,9 @@ and nothing else: {"verdict": "PASS" or "FAIL", "reason": "one sentence"}.</code
 <section class="slide" id="score-variants" data-label="Score variants" data-lo="LO5 LO6">
   <div class="kicker">Scoring variants</div>
   <h2>Score every prompt variant on the same set: accuracy, parse rate, tokens</h2>
+  <p class="small">Instructions and no examples: a <dfn>zero-shot</dfn> prompt.</p>
   <div class="cols cols-3">
-    <div class="stat frag"><div class="big">0.81</div><div class="lbl">right desk, 36 messages, with a <dfn>zero-shot</dfn> prompt: instructions, no examples</div></div>
+    <div class="stat frag"><div class="big">0.81</div><div class="lbl">right desk, 36 messages, zero-shot</div></div>
     <div class="stat frag"><div class="big">0.92</div><div class="lbl">replies that parsed as the JSON asked for</div></div>
     <div class="stat frag"><div class="big">140</div><div class="lbl">input tokens per call</div></div>
   </div>
@@ -261,9 +262,9 @@ and nothing else: {"verdict": "PASS" or "FAIL", "reason": "one sentence"}.</code
   <aside class="notes"><p>Press 1: labels and exceptions. Press 2: languages, and nothing from the set; ask why. Press 3: the order, and the name of the lean, recency bias. Ask the room to guess the accuracy before press 4. Lab 4.3 step 3.</p><p>An example taken from the evaluation set lets the model copy the answer it is then tested on, and the score measures the prompt's memory. The lab's check refuses any overlap. Order matters because models lean towards what they saw last; ending on the general desk keeps that lean harmless here. The two remaining errors are messages the stand-in misreads, not routing mistakes: read them before adding more examples.</p></aside>
 </section>
 
-<section class="slide" id="two-traps" data-label="Two traps" data-lo="LO6">
-  <div class="kicker">Two traps</div>
-  <h2>Two example sets that go wrong in opposite ways</h2>
+<section class="slide" id="two-traps" data-label="Two sets" data-lo="LO6">
+  <div class="kicker">Two more sets</div>
+  <h2>Two other sets of eight examples</h2>
   <table class="t small">
     <tr><th>Set of 8</th><th>Accuracy</th><th>Parsed</th><th>What happened</th></tr>
     <tr><td>Six from OPS, one FOUND, one FARES</td><td class="frag" data-frag="t1">0.78</td><td class="frag" data-frag="t1">1.00</td><td class="frag" data-frag="t1">messages no example resembles go to OPS: <dfn>majority-label bias</dfn></td></tr>
@@ -339,7 +340,7 @@ def ask(req: Ask) -> Reply:
       <div class="card c-coral flat frag"><h4>Reply</h4><p class="small mb0">answer, kind, citations, abstained, flags, and the AI disclosure. Never the input.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The two endpoints are visible. Press 1: what a request may hold; ask what happens to an empty message. Press 2: what a reply holds, and never holds.</p><p>FastAPI with Pydantic models: the same validation participants used on model output on Day 2, now on the request. The health check never calls the model: a probe every few seconds would cost calls and count against the rate limit.</p></aside>
+  <aside class="notes"><p>The two endpoints are visible. Ask: what should happen to an empty message? Press 1: what a request may hold, and the answer. Press 2: what a reply holds, and never holds.</p><p>FastAPI with Pydantic models: the same validation participants used on model output on Day 2, now on the request. The health check never calls the model: a probe every few seconds would cost calls and count against the rate limit.</p></aside>
 </section>
 
 <section class="slide" id="record-replay" data-label="Record, replay" data-lo="LO7">
@@ -370,7 +371,7 @@ def ask(req: Ask) -> Reply:
 </section>
 
 <section class="slide" id="bad-body-status" data-label="Bad body" data-lo="LO7">
-  <div class="kicker">Typed at the door</div>
+  <div class="kicker">Bad requests</div>
   <h2>A bad body sent to a typed handler and to one written by hand: what status comes back?</h2>
   <table class="t small">
     <tr><th>Handler</th><th>Body sent</th><th>Status and reply</th></tr>

@@ -32,7 +32,7 @@
     <li class="frag">An API answers with a <dfn>status code</dfn>: 200 success, 4xx a fault in the request, 5xx on the server.</li>
   </ul>
   <p class="xsmall muted mt-s">More depth: FN-105, AE-202.</p>
-  <aside class="notes"><p>Two minutes. A refresher, not a lesson: read each line, take one example from the room, move on.</p><p>Press 1: tokens and the tokenizer. Ask first: how many tokens is "Was the Red Line late yesterday?" Then: 7 with the open Qwen3 tokenizer, another number with another model's. Press 2: the context window; the session's lab and Session 2 come back to it. Press 3: the prompt; Session 3 is about how to write and keep it. Press 4: status codes; Sessions 2 and 4 read them to decide what went wrong.</p><p>If the room looks unsure on a line, these lines are all this course needs; the depth is in FN-105 (tokens, the context window, how a model writes text) and AE-202 (how a tokenizer cuts text, Arabic in tokens). The pre-work covered HTTP, JSON and tokens.</p></aside>
+  <aside class="notes"><p>Two minutes. A refresher, not a lesson: read each line, take one example from the room, move on.</p><p>Press 1: tokens and the tokenizer. Press 2: the context window; the session's lab and Session 2 come back to it. Press 3: the prompt; Session 3 is about how to write and keep it. Press 4: status codes; Sessions 2 and 4 read them to decide what went wrong.</p><p>If the room looks unsure on a line, these lines are all this course needs; the depth is in FN-105 (tokens, the context window, how a model writes text) and AE-202 (how a tokenizer cuts text, Arabic in tokens). The pre-work covered HTTP, JSON and tokens.</p></aside>
 </section>
 
 <section class="slide" id="what-a-token-is" data-label="Tokens" data-lo="LO1">
@@ -72,17 +72,17 @@
   <pre class="code s frag" data-file="10,000 messages a day, two example price pairs"><code class="language-python">daily_cost(10_000, 487, 60, 0.10, 0.40)    # 0.73 a day
 daily_cost(10_000, 487, 60, 3.00, 15.00)   # 23.6 a day</code></pre>
   <div class="callout warn mt-s frag"><b>Example prices, not a provider's.</b> Take real ones from the pricing page on the day you decide.</div>
-  <aside class="notes"><p>The function is visible. Ask: at 10,000 messages a day, with the request of the last slide and a 60-token reply, how much a day? Press 1: two example price pairs, 0.73 and 23.6 a day. Press 2: these are numbers to compute with, not a provider's prices. The calculation is Lab 1.1 step 4.</p><p>The lab uses two example price pairs per million tokens to show that the price list changes the answer by more than an order of magnitude while the tokens stay the same. Free hosted models cost nothing in money but have request limits per minute and per day; the OpenRouter limits page states them. Cost per 1,000 requests, which the capstone reports, is the daily cost divided by ten here.</p><p>Sources: OpenRouter API rate limits page.</p></aside>
+  <aside class="notes"><p>The function is visible. Ask: at 10,000 messages a day, with the lab's average request (487 tokens: the mean rider message is about two tokens longer than the last slide's) and a 60-token reply, how much a day? Press 1: two example price pairs, 0.73 and 23.6 a day. Press 2: these are numbers to compute with, not a provider's prices. The calculation is Lab 1.1 step 4.</p><p>The lab uses two example price pairs per million tokens to show that the price list changes the answer by more than an order of magnitude while the tokens stay the same. Free hosted models cost nothing in money but have request limits per minute and per day; the OpenRouter limits page states them. Cost per 1,000 requests, which the capstone reports, is the daily cost divided by ten here.</p><p>Sources: OpenRouter API rate limits page.</p></aside>
 </section>
 
 <section class="slide" id="latency-parts" data-label="Latency" data-lo="LO1">
   <div class="kicker">Two clocks in every reply</div>
-  <h2><dfn>Latency</dfn> is the wait for the first token plus the writing time</h2>
+  <h2>Latency is the wait for the first token plus the writing time</h2>
   <div class="flow">
     <div class="step c-teal"><b>Send</b>the request crosses the network</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan frag" data-frag="read"><b>Read</b>the model processes the input: the <dfn>time to first token</dfn></div>
     <div class="arrow frag" data-frag="read">→</div>
+    <div class="step c-cyan frag" data-frag="read"><b>Read</b>the model processes the input: the <dfn>time to first token</dfn></div>
+    <div class="arrow frag" data-frag="write">→</div>
     <div class="step c-coral frag" data-frag="write"><b>Write</b>output tokens, one after another</div>
   </div>
   <div class="cols cols-2 mt">
@@ -169,7 +169,7 @@ daily_cost(10_000, 487, 60, 3.00, 15.00)   # 23.6 a day</code></pre>
 <section class="slide" id="cut-off-or-too-big" data-label="Cut off or too big" data-lo="LO1">
   <div class="kicker">Reading the metadata</div>
   <h2>Two short answers to the rider, two different faults in the metadata</h2>
-  <p class="small">Request A capped the reply at 150 tokens, its <dfn data-term="max output tokens|max tokens|output limit">max output tokens</dfn>.</p>
+  <p class="small">Each request sets its <dfn data-term="max output tokens|max tokens|output limit">max output tokens</dfn>, the most tokens the reply may have.</p>
   <div class="cols cols-2">
     <pre class="code s frag" data-file="Response A · status 200"><code>"finish_reason": "length",
 "usage": {"prompt_tokens": 1240,
@@ -274,7 +274,7 @@ usage = resp.usage</code></pre>
     <li class="frag">The <dfn data-term="system message|system prompt">system message</dfn> holds what is true for every rider: identity, rules, the date.</li>
     <li class="frag">The <dfn>user message</dfn> holds only what this rider wrote. Never paste rider text into the instructions.</li>
   </ul>
-  <aside class="notes"><p>The request is visible in two colours. Ask: which part may the rider change? Press 1: the system message (also called the system prompt), the authority's part. Press 2: the user message, the rider's part, and the rule that keeps them apart.</p><p>The separation is not a security boundary: a model can still follow instructions written in the user's text (prompt injection, Day 2); AE-207 (responsible and secure AI engineering) builds the checks and AE-308 the defences in depth. It is a clarity boundary: it keeps the authority's rules in one reviewed place and makes the rider's words data.</p></aside>
+  <aside class="notes"><p>The request is visible in two colours. Ask: what could go wrong if the rider's text were pasted into the instructions? Press 1: the system message (also called the system prompt), the authority's part. Press 2: the user message, the rider's part, and the rule that keeps them apart.</p><p>The separation is not a security boundary: a model can still follow instructions written in the user's text (prompt injection, Day 2); AE-207 (responsible and secure AI engineering) builds the checks and AE-308 the defences in depth. It is a clarity boundary: it keeps the authority's rules in one reviewed place and makes the rider's words data.</p></aside>
 </section>
 
 <section class="slide" id="audience-and-level" data-label="Audience" data-lo="LO1">
@@ -417,7 +417,7 @@ def test_declines_off_topic(system):
 
 <section class="slide" id="timeouts" data-label="Timeouts" data-lo="LO1 LO7">
   <div class="kicker">Never wait forever</div>
-  <h2>Every model call needs a <dfn>timeout</dfn>, a limit on how long to wait, shorter than the rider's patience</h2>
+  <h2>Every model call needs a timeout shorter than the rider's patience</h2>
   <ul class="bullets">
     <li class="frag">Without one, a call ties up a worker until the provider gives up, if ever.</li>
     <li class="frag">Set it from your latency budget: the reply should start within seconds.</li>
@@ -481,7 +481,7 @@ def test_declines_off_topic(system):
     <div class="ev final frag" data-frag="fb"><b>reply</b>[fallback] Route M1 is running 12 minutes late.</div>
   </div>
   <div class="callout warn mt frag"><b>A fallback is another model.</b> It must pass the same tests; record which model answered each request.</div>
-  <aside class="notes"><p>Three timeouts are visible. Ask: the retries are spent; what now? Press 1: the fallback answers. Press 2: what a fallback costs you in testing.</p><p>The trace is the lab's run on the simulated endpoint (Lab 1.4 step 3). llm.complete does the same with LLM_FALLBACKS for real providers on a 429 or 5xx. Ask: what does the evaluation set of Day 4 have to say about the fallback? It must be run on it too.</p></aside>
+  <aside class="notes"><p>Three timeouts are visible; the retries are spent. Press 1: the fallback answers. Ask before press 2: what does the evaluation set of Day 4 have to say about the fallback? Press 2: it must pass the same tests.</p><p>The trace is the lab's run on the simulated endpoint (Lab 1.4 step 3). llm.complete does the same with LLM_FALLBACKS for real providers on a 429 or 5xx.</p></aside>
 </section>
 
 <section class="slide" id="test-the-failures" data-label="Test failures" data-lo="LO1 LO7">

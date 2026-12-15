@@ -236,7 +236,7 @@ except NotImplementedError:
 # <details><summary>Answer</summary>The base URL, the key and the model name: configuration, not code.</details>
 #
 # 3. Why might a local model still answer differently?
-# <details><summary>Answer</summary>A different model, a different chat template and tool-call support: the protocol
+# <details><summary>Answer</summary>A different model, another way of turning messages into tokens, and other tool-call support: the protocol
 # is the same, the behaviour is not. Evaluate it (Day 4) before switching.</details>
 #
 # 4. A reply comes back with `finish_reason` "length" and `completion_tokens` equal to the `max_tokens` you sent. Was

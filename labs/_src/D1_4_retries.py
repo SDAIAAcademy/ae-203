@@ -256,7 +256,7 @@ except NotImplementedError:
 # 1. A call has a timeout of 10 s, 3 retries and waits of 1, 2 and 4 s. How long can the rider wait in the worst case?
 # <details><summary>Answer</summary>4 attempts of 10 s plus 7 s of waiting: 47 s, before any fallback.</details>
 #
-# 2. A request fails with 400 because the tool schema is invalid. Retry or fallback?
+# 2. A request fails with 400 because the tool definition is invalid. Retry or fallback?
 # <details><summary>Answer</summary>Neither: the request is wrong and will fail everywhere. Raise it and fix the
 # code.</details>
 #

@@ -222,4 +222,4 @@ except NotImplementedError:
 # <details><summary>Answer</summary>Yes: the same prompt can behave differently on another model. Day 4 makes this a
 # full evaluation run.</details>
 #
-# **Carry forward.** The two tests become cases of the evaluation set in Lab 4.1.
+# **Carry forward.** The two tests become test cases of the whole assistant in Lab 4.1.

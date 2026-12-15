@@ -220,5 +220,5 @@ except NotImplementedError:
 # <details><summary>Answer</summary>The questions real riders ask; collect declined questions in production and add
 # them to the set.</details>
 #
-# **Carry forward.** `assistant.Assistant.grounded` combines both signals at threshold 7; Day 4 measures it in the
-# evaluation set.
+# **Carry forward.** `assistant.Assistant.grounded` combines both signals at threshold 7; Day 4 measures it on
+# a set of test cases.

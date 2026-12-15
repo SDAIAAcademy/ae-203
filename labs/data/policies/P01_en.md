@@ -12,4 +12,4 @@ The network has three zones. Central, Old Souq and University stations are in zo
 
 ## P01.3 Paying
 
-Riders pay with a Darb card, a contactless bank card or the Darb app. Cash is accepted only at ticket machines, not on buses.
+Riders pay with a travel card, a contactless bank card or the travel app. Cash is accepted only at ticket machines, not on buses.

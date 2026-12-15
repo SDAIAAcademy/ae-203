@@ -12,7 +12,7 @@ uv run python evaluate.py --note "..." # the evaluation, logged to runs.jsonl
 uv run uvicorn service:app             # the service on http://127.0.0.1:8000
 ```
 
-Settings (environment): `LLM_PROVIDER`, `LLM_MODEL`, `WASIL_STATUS_TIMEOUT`, `WASIL_ABSTAIN_BELOW`, and others you
+Settings (environment): `LLM_PROVIDER`, `LLM_MODEL`, `ASSISTANT_STATUS_TIMEOUT`, `ASSISTANT_ABSTAIN_BELOW`, and others you
 add. Keys go in `.env`, which is never committed.
 
 ## What it does

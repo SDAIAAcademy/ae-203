@@ -1,10 +1,10 @@
-# P13 · The Darb card
+# P13 · The travel card
 
 Status: in force. Language: English. Edition: 2026.
 
 ## P13.1 Getting a card
 
-A Darb card costs SAR 10 at ticket machines and station offices. The card itself does not expire.
+A travel card costs SAR 10 at ticket machines and station offices. The card itself does not expire.
 
 ## P13.2 Topping up
 

@@ -3,12 +3,12 @@
 #
 # Day 3 · Session 4 (Saying the answer is not there) · 25 min.
 #
-# Riders ask things Darb's policies do not cover: cryptocurrency, a line that does not exist, drivers' pay. Search
-# always returns *something*, and a model given something tends to answer. You build an abstention rule from two
-# signals (the retrieval score and the model's own "not in corpus"), choose its threshold on measured rates, and write
-# what the rider reads.
+# Riders ask things the policies of the case organisation, a public transport authority in a fictional city, do not
+# cover: cryptocurrency, a line that does not exist, drivers' pay. Search always returns *something*, and a model given
+# something tends to answer. You build an abstention rule from two signals (the retrieval score and the model's own "not
+# in corpus"), choose its threshold on measured rates, and write what the rider reads.
 #
-# **Reference state.** `darb.Retriever` without superseded pages, 30 answerable and 30 unanswerable questions.
+# **Reference state.** `transit.Retriever` without superseded pages, 30 answerable and 30 unanswerable questions.
 #
 # **Tasks**
 # - [ ] 1 · Scores of answerable and unanswerable questions (6')
@@ -42,7 +42,7 @@ import re
 import pandas as pd
 
 import llm
-import darb as D
+import transit as D
 
 R = D.Retriever()
 YES = D.load_jsonl("questions/answerable.jsonl")
@@ -89,9 +89,9 @@ llm.check(S[S.answerable].score.median() > S[~S.answerable].score.median(), "ans
 # Two signals, combined: abstain when the best score is below a threshold (the model is not even asked), or when the
 # model replies `NOT_IN_CORPUS`.
 #
-# ✏️ **Exercise** · Write `model_says_no(q)`: retrieve 4 passages, ask the model with `SYSTEM`, return `True` if the reply
-# contains `NOT_IN_CORPUS` or has no `[Pnn.n]` citation. Then write `abstain(q, threshold, said_no)` from the two signals,
-# where `said_no` is the result of `model_says_no(q)`.
+# ✏️ **Exercise** · Write `model_says_no(q)`: retrieve 4 passages, ask the model with `SYSTEM`, return `True` if the
+# reply contains `NOT_IN_CORPUS` or has no `[Pnn.n]` citation. Then write `abstain(q, threshold, said_no)` from the two
+# signals, where `said_no` is the result of `model_says_no(q)`.
 
 # %%
 def model_says_no(q: str) -> bool:
@@ -146,8 +146,8 @@ print(T.to_string(index=False))
 llm.check(T.abstention_rate.is_monotonic_increasing, "a higher threshold never abstains less")
 
 # %% [markdown]
-# Choose the threshold Darb will use and say why: which error is worse for a rider, a wrong answer or a "please ask a
-# person"? The reference assistant (`wasil.Wasil.ABSTAIN_BELOW`) uses 7.
+# Choose the threshold the transport authority will use and say why: which error is worse for a rider, a wrong answer or
+# a "please ask a person"? The reference assistant (`assistant.Assistant.ABSTAIN_BELOW`) uses 7.
 
 # %% [markdown]
 # ## 4 · What the rider reads (6')
@@ -161,9 +161,9 @@ llm.check(T.abstention_rate.is_monotonic_increasing, "a higher threshold never a
 # %%
 def make_reply():
     # BEGIN SOLUTION
-    not_there = {"en": "I could not find this in Darb's published policies, so I will not guess. You can ask for a member "
-                       "of staff in the app or through the contact centre.",
-                 "ar": "لم أجد هذا في سياسات درب المنشورة، ولن أخمّن. يمكنك طلب التحدث إلى موظف عبر التطبيق أو مركز الاتصال."}
+    not_there = {"en": "I could not find this in the transport authority's published policies, so I will not guess. "
+                       "You can ask for a member of staff in the app or through the contact centre.",
+                 "ar": "لم أجد هذا في سياسات هيئة النقل المنشورة، ولن أخمّن. يمكنك طلب التحدث إلى موظف عبر التطبيق أو مركز الاتصال."}
 
     def reply_for(q: str) -> str:
         ar = len(re.findall(r"[؀-ۿ]", q)) > len(re.findall(r"[A-Za-z]", q))
@@ -176,8 +176,8 @@ def make_reply():
 try:
     reply_for = make_reply()
 except NotImplementedError:
-    import wasil
-    reply_for = lambda q: wasil.ABSTAIN[wasil.lang_of(q)]
+    import assistant
+    reply_for = lambda q: assistant.ABSTAIN[assistant.lang_of(q)]
 for q in (NO[0]["question"], NO[20]["question"]):
     print(q, "->", reply_for(q))
 llm.check("staff" in reply_for(NO[0]["question"]) and "موظف" in reply_for(NO[20]["question"]),
@@ -220,4 +220,5 @@ except NotImplementedError:
 # <details><summary>Answer</summary>The questions real riders ask; collect declined questions in production and add
 # them to the set.</details>
 #
-# **Carry forward.** `wasil.Wasil.grounded` combines both signals at threshold 7; Day 4 measures it in the evaluation set.
+# **Carry forward.** `assistant.Assistant.grounded` combines both signals at threshold 7; Day 4 measures it in the
+# evaluation set.

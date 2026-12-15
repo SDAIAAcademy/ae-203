@@ -1,6 +1,6 @@
 # Building Applications on Language Models: labs
 
-Hands-on notebooks for the SDAIA Academy course **AE-203 Building Applications on Language Models (بناء التطبيقات القائمة على النماذج اللغوية)**. Every lab builds a piece of **Wasil (واصل)**, the bilingual rider assistant of **Darb Transit Authority**, a fictional city transport authority with four metro lines, eight bus routes, a trip-status service, a ticket service and 120 policy pages in Arabic and English. Each lab starts from a supplied reference state, so none depends on another.
+Hands-on notebooks for the SDAIA Academy course **AE-203 Building Applications on Language Models (بناء التطبيقات القائمة على النماذج اللغوية)**. Every lab builds a piece of the bilingual rider assistant (المساعد الذكي للركاب) of the case organisation, a public transport authority in a fictional city (هيئة للنقل العام في مدينة خيالية), with four metro lines, eight bus routes, a trip-status service, a ticket service and 120 policy pages in Arabic and English. Each lab starts from a supplied reference state, so none depends on another.
 
 All labs use **free hosted models over an API**, or no model at all. Nothing downloads a model, and a laptop CPU or a Colab CPU runtime is enough.
 
@@ -34,9 +34,9 @@ uv run jupyter lab
 | `LLM_PROVIDER` | `openrouter` when a key is set, else `scripted` | `openrouter`, `local` (any OpenAI-compatible server) or `scripted` |
 | `LLM_MODEL` | `google/gemma-4-31b-it:free` | any free model with tool support from <https://openrouter.ai/models> |
 | `LLM_FALLBACKS` | `google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free` | tried in order on a 429 or a server error |
-| `LOCAL_BASE_URL`, `LOCAL_MODEL` | `http://127.0.0.1:8765/v1`, `wasil-stand-in` | Ollama, llama.cpp server, vLLM or LiteLLM serve the same protocol |
+| `LOCAL_BASE_URL`, `LOCAL_MODEL` | `http://127.0.0.1:8765/v1`, `stand-in` | Ollama, llama.cpp server, vLLM or LiteLLM serve the same protocol |
 | `LLM_CACHE` | `1` | `0` sends every request to the model |
-| `DARB_QUICK` | `0` | `1` shrinks samples to save free requests |
+| `AE203_QUICK` | `0` | `1` shrinks samples to save free requests |
 
 Free models change often. If the default disappears or is busy, pick another free model with tool support.
 
@@ -58,14 +58,14 @@ Free models change often. If the default disappears or is busy, pick another fre
 | 3 | Saying the answer is not there | [`D3_4_abstention.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb) | 60 |
 | 4 | A small evaluation set | [`D4_1_eval_set.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb) | about 100 |
 | 4 | One model grader, checked against labels | [`D4_2_grader.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb) | 30 |
-| 4 | Examples in the prompt, chosen with the evaluation set | [`D4_3_examples.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_examples.ipynb) | about 250 (about 130 with `DARB_QUICK=1`) |
+| 4 | Examples in the prompt, chosen with the evaluation set | [`D4_3_examples.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_examples.ipynb) | about 250 (about 130 with `AE203_QUICK=1`) |
 | 4 | Packaging the assistant as a service | [`D4_4_service.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb) | about 20, then none (replayed) |
 
 Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you fill them in; the cell after each one supplies a reference result, so the rest of the notebook still runs. Complete versions are in `solutions/`. Stretch cells are optional.
 
 The notebooks are generated from the percent-format sources in `_src/` by `_tools/py2nb.py` (`uv run python _tools/py2nb.py` from `labs/`), which also writes the solutions. Edit the sources, not the notebooks. Lab outputs go to `artifacts/` and model responses to `cache/`; delete both before running the course's `academy check`, which reports them as course files.
 
-## The case study: Darb Transit Authority
+## The case study: a city public transport authority
 
 Synthetic and deterministic (seed 203), dated around **Sunday 15 November 2026**, the labs' "today". No real person, organisation or personal data.
 
@@ -84,8 +84,8 @@ Synthetic and deterministic (seed 203), dated around **Sunday 15 November 2026**
 | Module | What it holds |
 |---|---|
 | `llm.py` | `complete()` (one Chat Completions call to any provider, cached, with fallbacks), `text()`, `count_tokens()`, `LEDGER` (calls and tokens), `serve_local()` (an OpenAI-compatible server on localhost), `SlowEndpoint` (planned delays, errors and Retry-After), the scripted stand-in model |
-| `darb.py` | the data loaders, `TripStatus` and `Tickets` (the two services), `pages()`, chunkers, `BM25`, `Vectors`, `rrf`, `Retriever`, `mask_pii()`, `instruction_like()` |
-| `wasil.py` | the reference assistant of Day 4 and the capstone: `RiderMessage`, `extract()`, `TOOLS`, `Wasil.answer()` |
+| `transit.py` | the data loaders, `TripStatus` and `Tickets` (the two services), `pages()`, chunkers, `BM25`, `Vectors`, `rrf`, `Retriever`, `mask_pii()`, `instruction_like()` |
+| `assistant.py` | the reference assistant of Day 4 and the capstone: `RiderMessage`, `extract()`, `TOOLS`, `Assistant.answer()` |
 | `prepare_data.py`, `policies_src.py` | the data generator and the policy texts |
 
 ## Capstone and answer key

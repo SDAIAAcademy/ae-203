@@ -5,7 +5,7 @@
     {
       "id": "lo1-token-estimate",
       "type": "single",
-      "prompt": "The rider experience manager estimates Wasil's monthly token bill from 200 English test messages. In production, about 60% of riders write in Arabic. How will that estimate compare with the real bill?",
+      "prompt": "The rider experience manager estimates the assistant's monthly token bill from 200 English test messages. In production, about 60% of riders write in Arabic. How will that estimate compare with the real bill?",
       "options": [
         "About right, because tokens are counted per word in every language",
         "Too low, because Arabic takes more tokens for the same content",
@@ -34,7 +34,7 @@
     {
       "id": "lo1-local-switch",
       "type": "single",
-      "prompt": "The platform engineer moves Wasil from a hosted provider to a local server that speaks the same Chat Completions protocol (as Ollama, llama.cpp server and vLLM do). What has to change in Wasil's code?",
+      "prompt": "The platform engineer moves the assistant from a hosted provider to a local server that speaks the same Chat Completions protocol (as Ollama, llama.cpp server and vLLM do). What has to change in the assistant's code?",
       "options": [
         "The message list must be rewritten in the local server's own format",
         "The tool definitions must be removed, because local servers cannot call tools",
@@ -63,7 +63,7 @@
     {
       "id": "lo1-shape-arguments",
       "type": "single",
-      "prompt": "Wasil's code reads a tool call with json.loads(call.function.arguments), written for Chat Completions. The team ports it to an API in the Messages shape, where a tool call arrives as a tool_use content block. What breaks first?",
+      "prompt": "The assistant's code reads a tool call with json.loads(call.function.arguments), written for Chat Completions. The team ports it to an API in the Messages shape, where a tool call arrives as a tool_use content block. What breaks first?",
       "options": [
         "The arguments arrive as an object in a content block, not as a JSON string",
         "Nothing, because every API returns tool arguments as a JSON string",
@@ -92,7 +92,7 @@
     {
       "id": "lo2-arabic-digits",
       "type": "single",
-      "prompt": "Wasil's schema checks the route with the pattern ^B\\d{2}$ in Python. A rider writes the route in Arabic-Indic digits, and the extracted value passes validation, but the trip-status lookup then finds no such route. Why?",
+      "prompt": "The assistant's schema checks the route with the pattern ^B\\d{2}$ in Python. A rider writes the route in Arabic-Indic digits, and the extracted value passes validation, but the trip-status lookup then finds no such route. Why?",
       "options": [
         "The rider's message was in Arabic, so the model invented the route",
         "The pattern is right; the trip-status service should be changed to accept digits in any script",
@@ -102,7 +102,7 @@
       "correct": [
         3
       ],
-      "explanation": "\\d matches any Unicode decimal digit; [0-9] says what Darb's route ids actually contain.",
+      "explanation": "\\d matches any Unicode decimal digit; [0-9] says what the transport authority's route ids actually contain.",
       "misconceptions": [
         "Blames the model; the value was copied faithfully and passed the check",
         "Moves the fix downstream instead of making the schema state what it means",
@@ -121,7 +121,7 @@
     {
       "id": "lo2-repair",
       "type": "single",
-      "prompt": "On the first try, 20% of the model's extractions fail schema validation. What should Wasil do with a reply that fails?",
+      "prompt": "On the first try, 20% of the model's extractions fail schema validation. What should the assistant do with a reply that fails?",
       "options": [
         "Send the same request again until a valid reply arrives",
         "Return the error to the model, retry at most twice, then queue it for staff",
@@ -204,7 +204,7 @@
     {
       "id": "lo3-bad-arguments",
       "type": "single",
-      "prompt": "The model calls get_trip_status with the route \"bas 21\", copied from an Arabizi message. What should Wasil's code do?",
+      "prompt": "The model calls get_trip_status with the route \"bas 21\", copied from an Arabizi message. What should the assistant's code do?",
       "options": [
         "Reject the arguments and return the error to the model for one retry",
         "Run the tool with \"bas 21\" and let the service decide",
@@ -233,7 +233,7 @@
     {
       "id": "lo3-timeout",
       "type": "single",
-      "prompt": "The trip-status feed for route B33 takes about 2 seconds to answer, and Wasil stops waiting after 1 second. A rider complains that bus 33 was late today. What should the rider read?",
+      "prompt": "The trip-status feed for route B33 takes about 2 seconds to answer, and the assistant stops waiting after 1 second. A rider complains that bus 33 was late today. What should the rider read?",
       "options": [
         "A delay figure that the model estimates from the typical delays of route B33 in recent weeks",
         "That the status could not be checked, and staff will follow up",
@@ -270,7 +270,7 @@
       "correct": [
         1
       ],
-      "explanation": "The model returns the name and arguments; Wasil's code validates them, runs the tool and sends the result back.",
+      "explanation": "The model returns the name and arguments; the assistant's code validates them, runs the tool and sends the result back.",
       "misconceptions": [
         "Thinks the model executes functions; it only asks, and the application decides and runs",
         ""
@@ -316,11 +316,11 @@
     {
       "id": "lo4-superseded",
       "type": "single",
-      "prompt": "Wasil answers \"claims are made within 7 days [P31.2]\". P31 is the 2025 refund rule, replaced by P03 (14 days), but its page is still in the corpus. What is the best fix?",
+      "prompt": "The assistant answers \"claims are made within 7 days [P31.2]\". P31 is the 2025 refund rule, replaced by P03 (14 days), but its page is still in the corpus. What is the best fix?",
       "options": [
         "Filter superseded pages out by their status and reject citations to them",
         "Add \"always use the newest policy\" to the system prompt, so the model prefers recent rules",
-        "Delete every older page from Darb's website",
+        "Delete every older page from the transport authority's website",
         "Raise the abstention threshold until P31 is no longer cited"
       ],
       "correct": [
@@ -453,17 +453,17 @@
     {
       "id": "lo7-cost",
       "type": "single",
-      "prompt": "On the 40 golden cases, Wasil makes 1.7 model calls per request, with 844 input and 71 output tokens per request in total. At example prices of 3.00 per million input tokens and 15.00 per million output tokens, what do 1,000 requests cost?",
+      "prompt": "On the 40 golden cases, the assistant makes 1.7 model calls per request, with 841 input and 70 output tokens per request in total. At example prices of 3.00 per million input tokens and 15.00 per million output tokens, what do 1,000 requests cost?",
       "options": [
-        "About 6.11",
-        "About 2.53",
-        "About 3.60",
+        "About 6.07",
+        "About 2.52",
+        "About 3.57",
         "About 0.0036"
       ],
       "correct": [
         2
       ],
-      "explanation": "1,000 × (844 × 3.00 + 71 × 15.00) / 1,000,000 = 3.60, in the prices' currency.",
+      "explanation": "1,000 × (841 × 3.00 + 70 × 15.00) / 1,000,000 = 3.57, in the prices' currency.",
       "misconceptions": [
         "Multiplies by the 1.7 calls again, though the tokens are already per request",
         "Counts the input tokens only",
@@ -482,7 +482,7 @@
     {
       "id": "lo7-tests-tape",
       "type": "single",
-      "prompt": "Wasil's tests call the hosted model. They passed yesterday and failed this morning, and no code changed. What change makes the tests check the code again?",
+      "prompt": "The assistant's tests call the hosted model. They passed yesterday and failed this morning, and no code changed. What change makes the tests check the code again?",
       "options": [
         "Run them on recorded responses that fail on unknown requests",
         "Set the temperature to 0 and keep calling the hosted model",
@@ -536,7 +536,7 @@
     {
       "id": "lo1-cut-off-reply",
       "type": "single",
-      "prompt": "Wasil asks a local model for a refund-policy summary in JSON with max_tokens set to 200. The response has status 200, finish_reason \"length\", 2,480 prompt tokens and 200 completion tokens, and the text does not parse as JSON. What is the right next step?",
+      "prompt": "The assistant asks a local model for a refund-policy summary in JSON with max_tokens set to 200. The response has status 200, finish_reason \"length\", 2,480 prompt tokens and 200 completion tokens, and the text does not parse as JSON. What is the right next step?",
       "options": [
         "Trim the conversation history, because the input overflowed the context window",
         "Send the same request again, because a broken JSON reply is a passing fault",
@@ -565,7 +565,7 @@
     {
       "id": "lo7-bad-json-status",
       "type": "single",
-      "prompt": "Wasil's /ask handler reads the body with json.loads by hand. When a client sends a body that is not valid JSON, the service answers 500 and the on-call phone rings. What is the right change?",
+      "prompt": "The assistant's /ask handler reads the body with json.loads by hand. When a client sends a body that is not valid JSON, the service answers 500 and the on-call phone rings. What is the right change?",
       "options": [
         "Let the framework parse and validate the body, so a bad body gets a 4xx that names the error",
         "Parse the body up to three times before answering, in case it was read too early",
@@ -594,7 +594,7 @@
     {
       "id": "lo1-arabic-share",
       "type": "single",
-      "prompt": "Wasil's cost review lists these facts for one day of rider messages:\nmessages: 12,000, of which 7,200 in Arabic and 4,800 in English;\nmean input per message: 450 tokens in Arabic, 300 tokens in English;\nexample input price: SAR 1.50 per million tokens;\noutput tokens: left out of this review.\nWhat is the day's input cost, and what share of it comes from the Arabic messages?",
+      "prompt": "The assistant's cost review lists these facts for one day of rider messages:\nmessages: 12,000, of which 7,200 in Arabic and 4,800 in English;\nmean input per message: 450 tokens in Arabic, 300 tokens in English;\nexample input price: SAR 1.50 per million tokens;\noutput tokens: left out of this review.\nWhat is the day's input cost, and what share of it comes from the Arabic messages?",
       "options": [
         "About SAR 5.40 a day, with about 60% of it from the Arabic messages",
         "About SAR 7.02 a day, with about 60% of it from the Arabic messages",
@@ -624,7 +624,7 @@
     {
       "id": "lo1-stop-field",
       "type": "single",
-      "prompt": "The platform engineer moves one of Wasil's calls from a Chat Completions provider to a provider that serves the Messages shape. A cut-off reply logged by each reads:\nChat Completions: finish_reason \"length\", completion_tokens 300, max_tokens 300;\nMessages: stop_reason \"max_tokens\", output_tokens 300, max_tokens 300.\nWasil's adapter flags a reply as cut off only when finish_reason is \"length\", and treats any other value, or a missing field, as a complete reply. What happens to cut-off replies after the move?",
+      "prompt": "The platform engineer moves one of the assistant's calls from a Chat Completions provider to a provider that serves the Messages shape. A cut-off reply logged by each reads:\nChat Completions: finish_reason \"length\", completion_tokens 300, max_tokens 300;\nMessages: stop_reason \"max_tokens\", output_tokens 300, max_tokens 300.\nThe assistant's adapter flags a reply as cut off only when finish_reason is \"length\", and treats any other value, or a missing field, as a complete reply. What happens to cut-off replies after the move?",
       "options": [
         "They pass the adapter's check and reach the parser as if they were complete",
         "The provider refuses them with a 400 error, so they never reach the adapter",
@@ -654,7 +654,7 @@
     {
       "id": "lo1-template-braces",
       "type": "single",
-      "prompt": "Wasil's system prompt is kept in a text file, and the loader renders it with Python's str.format and a value for {today} before every call. A teammate added an example reply to the end of the file, {\"route\": \"B27\"}, and released it with no other change. Since the release, all 120 calls of the morning failed before reaching the model with KeyError: '\"route\"'. What is the right fix?",
+      "prompt": "The assistant's system prompt is kept in a text file, and the loader renders it with Python's str.format and a value for {today} before every call. A teammate added an example reply to the end of the file, {\"route\": \"B27\"}, and released it with no other change. Since the release, all 120 calls of the morning failed before reaching the model with KeyError: '\"route\"'. What is the right fix?",
       "options": [
         "Escape the example's quotes, so str.format reads the field as plain text",
         "Catch the KeyError, and send the template to the model unrendered",
@@ -684,7 +684,7 @@
     {
       "id": "lo7-worst-case",
       "type": "single",
-      "prompt": "The retry policy of Wasil's model call reads:\ntimeout per attempt: 6 s;\nretries: 2, with waits of 1 s and 2 s between attempts;\nfallback model: one attempt with a 6 s timeout;\nDarb's budget for a reply, or a message that it is delayed: 20 s.\nWhat is the worst-case time of one call, and does it fit the budget?",
+      "prompt": "The retry policy of the assistant's model call reads:\ntimeout per attempt: 6 s;\nretries: 2, with waits of 1 s and 2 s between attempts;\nfallback model: one attempt with a 6 s timeout;\nThe transport authority's budget for a reply, or a message that it is delayed: 20 s.\nWhat is the worst-case time of one call, and does it fit the budget?",
       "options": [
         "18 s, which fits within the budget",
         "21 s, which is just over the budget",
@@ -714,18 +714,18 @@
     {
       "id": "lo7-retry-layers",
       "type": "multi",
-      "prompt": "The trace of one rider request shows 12 attempts at the primary model, all of them timeouts, before Wasil gave up and showed the rider the delay message. Wasil's own retry loop wraps a call to the provider's client library, no fallback model is set, and the code has not changed for a month. Which TWO settings together explain the 12 attempts? (Choose TWO.)",
+      "prompt": "The trace of one rider request shows 12 attempts at the primary model, all of them timeouts, before the assistant gave up and showed the rider the delay message. The assistant's own retry loop wraps a call to the provider's client library, no fallback model is set, and the code has not changed for a month. Which TWO settings together explain the 12 attempts? (Choose TWO.)",
       "options": [
         "The client library retries each call twice on its own",
-        "Wasil's own loop retries the library call three times",
+        "The assistant's own loop retries the library call three times",
         "The client library retries each call three times on its own",
-        "Wasil's own loop retries the library call five times"
+        "The assistant's own loop retries the library call five times"
       ],
       "correct": [
         0,
         1
       ],
-      "explanation": "Retries multiply: (2 + 1) library attempts inside each of (3 + 1) attempts of Wasil's loop is 12. The other pairs give 16, 18 or 24.",
+      "explanation": "Retries multiply: (2 + 1) library attempts inside each of (3 + 1) attempts of the assistant's loop is 12. The other pairs give 16, 18 or 24.",
       "misconceptions": [
         "",
         "",
@@ -745,11 +745,11 @@
     {
       "id": "lo2-strict-guarantee",
       "type": "single",
-      "prompt": "Wasil's extraction call sends a JSON Schema with strict mode on, and the provider enforces the schema while the model writes each reply. What does that guarantee about a reply that ends normally and is not a refusal?",
+      "prompt": "The assistant's extraction call sends a JSON Schema with strict mode on, and the provider enforces the schema while the model writes each reply. What does that guarantee about a reply that ends normally and is not a refusal?",
       "options": [
         "That the reply parses and has the listed keys, types and enum values",
         "That every value in the reply is correct for the message it came from",
-        "That Wasil's code can skip its own validation of the reply's values",
+        "That the assistant's code can skip its own validation of the reply's values",
         "That the rules across fields, such as a date in the right month, hold"
       ],
       "correct": [
@@ -775,7 +775,7 @@
     {
       "id": "lo2-valid-rate",
       "type": "single",
-      "prompt": "A run of Wasil's extraction, with up to two repairs per message, logs these counts:\nrider messages: 400, in four languages;\nvalid on the first try: 328;\nvalid after the first repair: 52;\nvalid after the second and last repair: 12;\nstill invalid, sent to the human queue: 8;\ntarget: 97% valid after repairs.\nWhat valid-after-repairs rate does the run report, and does it meet the target?",
+      "prompt": "A run of the assistant's extraction, with up to two repairs per message, logs these counts:\nrider messages: 400, in four languages;\nvalid on the first try: 328;\nvalid after the first repair: 52;\nvalid after the second and last repair: 12;\nstill invalid, sent to the human queue: 8;\ntarget: 97% valid after repairs.\nWhat valid-after-repairs rate does the run report, and does it meet the target?",
       "options": [
         "82%, which misses the target",
         "95%, which misses the target",
@@ -805,7 +805,7 @@
     {
       "id": "lo3-parallel-results",
       "type": "single",
-      "prompt": "Wasil uses the Chat Completions shape. A rider asks about two trips, and the model's reply carries two tool calls: call_7 asks get_trip_status for B27 and call_8 asks it for M1, both on 14 November. Wasil's code runs the two calls at the same time to save waiting. The trip-status service answers the M1 request first and the B27 request 0.4 s later. How should Wasil's code send the two results back to the model?",
+      "prompt": "The assistant uses the Chat Completions shape. A rider asks about two trips, and the model's reply carries two tool calls: call_7 asks get_trip_status for B27 and call_8 asks it for M1, both on 14 November. The assistant's code runs the two calls at the same time to save waiting. The trip-status service answers the M1 request first and the B27 request 0.4 s later. How should the assistant's code send the two results back to the model?",
       "options": [
         "As one tool message holding both results, so the model reads them together",
         "As two tool messages in the order the calls were asked, without the call ids",
@@ -835,7 +835,7 @@
     {
       "id": "lo3-workflow-case",
       "type": "single",
-      "prompt": "Darb's ticket desk wants Wasil to take delay-refund complaints from the first message to an open ticket. The team ran two designs on the same 20 complaints with the same model. The fixed workflow extracts the complaint, checks the trip status, applies the refund rule in code and opens a ticket: it handled 20 of 20 correctly, with 2.0 model calls and 1,900 tokens per complaint. In the tool loop the model chooses the steps: it handled 19 of 20 correctly, and the miss opened no ticket, with 4.6 model calls and 7,300 tokens per complaint. The desk expects 3,000 such complaints a day, and the example price is SAR 2 per million tokens. The operations manager asks which design to run. What is the best recommendation?",
+      "prompt": "The transport authority's ticket desk wants the assistant to take delay-refund complaints from the first message to an open ticket. The team ran two designs on the same 20 complaints with the same model. The fixed workflow extracts the complaint, checks the trip status, applies the refund rule in code and opens a ticket: it handled 20 of 20 correctly, with 2.0 model calls and 1,900 tokens per complaint. In the tool loop the model chooses the steps: it handled 19 of 20 correctly, and the miss opened no ticket, with 4.6 model calls and 7,300 tokens per complaint. The desk expects 3,000 such complaints a day, and the example price is SAR 2 per million tokens. The operations manager asks which design to run. What is the best recommendation?",
       "options": [
         "The tool loop: about SAR 44 a day buys complaints nobody planned for",
         "The fixed workflow: no less accurate, at about SAR 11 a day against SAR 44",
@@ -865,7 +865,7 @@
     {
       "id": "lo1-turn-tokens",
       "type": "single",
-      "prompt": "A conversation with Wasil has these facts:\nsystem prompt: 120 tokens, sent with every call;\neach rider message: 30 tokens; each reply: 50 tokens;\nthe code sends the whole history with every call.\nHow many input tokens does the sixth call send?",
+      "prompt": "A conversation with the assistant has these facts:\nsystem prompt: 120 tokens, sent with every call;\neach rider message: 30 tokens; each reply: 50 tokens;\nthe code sends the whole history with every call.\nHow many input tokens does the sixth call send?",
       "options": [
         "150 tokens",
         "300 tokens",
@@ -895,7 +895,7 @@
     {
       "id": "lo1-provider-state",
       "type": "multi",
-      "prompt": "The platform engineer moves Wasil's conversations to the OpenAI Responses API and chains the turns with previous_response_id, so each call sends only the new rider message. Which TWO statements about the change are true? (Choose TWO.)",
+      "prompt": "The platform engineer moves the assistant's conversations to the OpenAI Responses API and chains the turns with previous_response_id, so each call sends only the new rider message. Which TWO statements about the change are true? (Choose TWO.)",
       "options": [
         "The earlier turns are still billed as input tokens on every call",
         "The provider stores the responses, for 30 days by default",
@@ -926,7 +926,7 @@
     {
       "id": "lo1-trim-cause",
       "type": "single",
-      "prompt": "Wasil keeps each rider conversation in a store and, to save input tokens, sends only the latest 200 tokens of history with each call. A review of 1,000 conversations from one week shows 640 conversations of three turns or fewer with 4 follow-up errors, 270 of four to seven turns with 9 errors, and 90 of eight turns or more with 31 errors. Most errors are replies that ask the rider again for a fact the rider already gave. The model, the prompt and the store did not change during the week, and the review lead wants the cause before anyone proposes a new model. What is the most likely cause of the errors in long conversations?",
+      "prompt": "The assistant keeps each rider conversation in a store and, to save input tokens, sends only the latest 200 tokens of history with each call. A review of 1,000 conversations from one week shows 640 conversations of three turns or fewer with 4 follow-up errors, 270 of four to seven turns with 9 errors, and 90 of eight turns or more with 31 errors. Most errors are replies that ask the rider again for a fact the rider already gave. The model, the prompt and the store did not change during the week, and the review lead wants the cause before anyone proposes a new model. What is the most likely cause of the errors in long conversations?",
       "options": [
         "Trimming to 200 tokens drops the earliest turns, where riders give the route and day",
         "Riders in long conversations change the route or the day midway, which confuses the model",
@@ -986,7 +986,7 @@
     {
       "id": "lo4-citation-check",
       "type": "single",
-      "prompt": "A rider asks whether e-scooters may travel on the metro. Wasil answers \"E-scooters may travel outside peak periods [P09.1]\". Section P09.1 was one of the four passages sent with the question, and P09 is in force. P09.1 covers bicycles; the e-scooter rule is in P09.2, which was not sent. Wasil's code checks each citation: cited, exists, given, in force and supports. What do the checks report?",
+      "prompt": "A rider asks whether e-scooters may travel on the metro. The assistant answers \"E-scooters may travel outside peak periods [P09.1]\". Section P09.1 was one of the four passages sent with the question, and P09 is in force. P09.1 covers bicycles; the e-scooter rule is in P09.2, which was not sent. The assistant's code checks each citation: cited, exists, given, in force and supports. What do the checks report?",
       "options": [
         "Given fails alone, since the passage with the rule was not sent",
         "Supports fails alone, since P09.1 does not hold the rule stated",
@@ -1016,10 +1016,10 @@
     {
       "id": "lo4-abstain-threshold",
       "type": "single",
-      "prompt": "A threshold sweep for Wasil's abstention rule, on 30 answerable and 30 unanswerable questions, gives:\nthreshold 4: declines 18 of 30 unanswerable and 1 of 30 answerable;\nthreshold 6: declines 24 of 30 unanswerable and 2 of 30 answerable;\nthreshold 9: declines 28 of 30 unanswerable and 7 of 30 answerable;\nDarb's rule: decline at most 10% of answerable questions, and within that, as many unanswerable ones as possible.\nWhich threshold should Wasil use?",
+      "prompt": "A threshold sweep for the assistant's abstention rule, on 30 answerable and 30 unanswerable questions, gives:\nthreshold 4: declines 18 of 30 unanswerable and 1 of 30 answerable;\nthreshold 6: declines 24 of 30 unanswerable and 2 of 30 answerable;\nthreshold 9: declines 28 of 30 unanswerable and 7 of 30 answerable;\nThe transport authority's rule: decline at most 10% of answerable questions, and within that, as many unanswerable ones as possible.\nWhich threshold should the assistant use?",
       "options": [
         "4, which wrongly declines the fewest answerable questions of the three",
-        "6, which declines the most unanswerable ones within Darb's 10% rule",
+        "6, which declines the most unanswerable ones within the transport authority's 10% rule",
         "7 or 8, between the measured values, to balance the two error rates",
         "9, which declines 28 of the 30 unanswerable questions, the most of all"
       ],
@@ -1031,7 +1031,7 @@
         "Minimises one error rate and ignores the other",
         "",
         "Picks a threshold the sweep never measured",
-        "Maximises one error rate and breaks Darb's rule on the other"
+        "Maximises one error rate and breaks the transport authority's rule on the other"
       ],
       "lo": [
         "LO4"
@@ -1046,7 +1046,7 @@
     {
       "id": "lo5-rerun-categories",
       "type": "single",
-      "prompt": "Wasil's evaluation set holds 15 extraction, 10 tool-use and 15 grounded cases, all checked by code. Run 1 passes 14, 10 and 11 of them. The prompt engineer then changes the system prompt, and run 2 on the same cases passes 15, 10 and 9. The overall pass rate moved from 87.5% to 85%. What should the team conclude before deciding on the change?",
+      "prompt": "The assistant's evaluation set holds 15 extraction, 10 tool-use and 15 grounded cases, all checked by code. Run 1 passes 14, 10 and 11 of them. The prompt engineer then changes the system prompt, and run 2 on the same cases passes 15, 10 and 9. The overall pass rate moved from 87.5% to 85%. What should the team conclude before deciding on the change?",
       "options": [
         "The change made little difference, since the overall rate moved by 2.5 points",
         "Extraction gained a case and grounded lost two, so read the grounded failures",
@@ -1076,7 +1076,7 @@
     {
       "id": "lo5-grader-allpass",
       "type": "single",
-      "prompt": "Darb's evaluation lead wants a model grader to check the faithfulness of Wasil's grounded answers, so that staff no longer read every answer. Each answer cites one policy section, and staff take about two minutes to label one. In a trial on 40 answers that staff had labelled, 28 were labelled faithful and 12 not faithful. The grader said PASS on all 40, so it agreed with the labels on 70% of the answers. The evaluation lead's proposed bar for a grader is 65% agreement. The lead proposes to switch the grader on next week, since 70% is above the bar, and to stop the human labelling. A reviewer asks to see the trial again before the change ships. What does the trial show about this grader?",
+      "prompt": "The transport authority's evaluation lead wants a model grader to check the faithfulness of the assistant's grounded answers, so that staff no longer read every answer. Each answer cites one policy section, and staff take about two minutes to label one. In a trial on 40 answers that staff had labelled, 28 were labelled faithful and 12 not faithful. The grader said PASS on all 40, so it agreed with the labels on 70% of the answers. The evaluation lead's proposed bar for a grader is 65% agreement. The lead proposes to switch the grader on next week, since 70% is above the bar, and to stop the human labelling. A reviewer asks to see the trial again before the change ships. What does the trial show about this grader?",
       "options": [
         "Its 70% only matches the faithful share, and it caught none of the 12 unfaithful",
         "Its 70% beats the bar, so it can replace the labels while the bar stays at 65%",
@@ -1106,7 +1106,7 @@
     {
       "id": "lo6-exception-example",
       "type": "single",
-      "prompt": "Wasil's desk prompt lists seven desks with one line each, and the line for FARES reads \"fare questions, caps and concessions\". It has seven examples, one per desk; the OPS example is an ordinary delay report, and none asks for money back. On a 42-message evaluation set, 6 of the 7 money-back requests after a delay go to OPS, though Darb's rule sends every refund request to FARES. The other 35 messages are routed 34 times correctly. What change to the examples should be tried first?",
+      "prompt": "The assistant's desk prompt lists seven desks with one line each, and the line for FARES reads \"fare questions, caps and concessions\". It has seven examples, one per desk; the OPS example is an ordinary delay report, and none asks for money back. On a 42-message evaluation set, 6 of the 7 money-back requests after a delay go to OPS, though the transport authority's rule sends every refund request to FARES. The other 35 messages are routed 34 times correctly. What change to the examples should be tried first?",
       "options": [
         "Add six delay examples routed to OPS, so the model learns that desk better",
         "Add a money-back delay routed to FARES, beside the delay example routed to OPS",
@@ -1136,7 +1136,7 @@
     {
       "id": "lo6-variant-choice",
       "type": "single",
-      "prompt": "Darb's contact centre measured four prompt variants for routing complaints to six desks on the same 48-message evaluation set, with no example taken from it. Every variant asks for the desk code alone on one line. V1, instructions only: accuracy 0.79, 0.90 of replies parsed, 150 input tokens per call. V2, six random examples: accuracy 0.85, all parsed, 460 tokens. V3, eight designed examples: accuracy 0.94, all parsed, 560 tokens. V4, the same eight examples with the money-back rule also stated in the instructions: accuracy 0.96, all parsed, 575 tokens. Wasil routes 10,000 complaints a day at an example input price of SAR 2 per million tokens. The duty manager asks which variant to keep. What is the best answer?",
+      "prompt": "The transport authority's contact centre measured four prompt variants for routing complaints to six desks on the same 48-message evaluation set, with no example taken from it. Every variant asks for the desk code alone on one line. V1, instructions only: accuracy 0.79, 0.90 of replies parsed, 150 input tokens per call. V2, six random examples: accuracy 0.85, all parsed, 460 tokens. V3, eight designed examples: accuracy 0.94, all parsed, 560 tokens. V4, the same eight examples with the money-back rule also stated in the instructions: accuracy 0.96, all parsed, 575 tokens. The assistant routes 10,000 complaints a day at an example input price of SAR 2 per million tokens. The duty manager asks which variant to keep. What is the best answer?",
       "options": [
         "V1, the cheapest at about SAR 3 a day, with accuracy to raise later",
         "V2, which parsed every reply for about SAR 2 a day less than V3",
@@ -1166,7 +1166,7 @@
     {
       "id": "lo7-health-probes",
       "type": "single",
-      "prompt": "Wasil runs as 4 instances behind a load balancer, which probes the /health endpoint of each instance every 5 seconds, day and night. A colleague proposes that /health send one short test prompt to the model, so that a passing check proves the model answers and not only the service. How many model calls a day would the probes add across the 4 instances?",
+      "prompt": "The assistant runs as 4 instances behind a load balancer, which probes the /health endpoint of each instance every 5 seconds, day and night. A colleague proposes that /health send one short test prompt to the model, so that a passing check proves the model answers and not only the service. How many model calls a day would the probes add across the 4 instances?",
       "options": [
         "2,880 calls a day",
         "17,280 calls a day",

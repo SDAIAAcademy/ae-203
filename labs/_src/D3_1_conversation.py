@@ -3,12 +3,12 @@
 #
 # Day 3 · Session 1 (Conversations the model does not remember) · 25 min.
 #
-# A rider asks about a late bus, then asks "and on Thursday?". The model keeps nothing between two calls:
-# whatever it should know about the conversation, your code sends again. You resend the history, watch the input
-# tokens grow turn by turn, trim the history to a budget while keeping the facts that matter as state, and keep each
-# rider's conversation apart in a store keyed by conversation id.
+# A rider of the case organisation, a public transport authority in a fictional city, asks about a late bus, then asks
+# "and on Thursday?". The model keeps nothing between two calls: whatever it should know about the conversation, your
+# code sends again. You resend the history, watch the input tokens grow turn by turn, trim the history to a budget while
+# keeping the facts that matter as state, and keep each rider's conversation apart in a store keyed by conversation id.
 #
-# **Reference state.** `wasil.extract` (Lab 2.1's extraction, with its repairs) and the ten rider messages below.
+# **Reference state.** `assistant.extract` (Lab 2.1's extraction, with its repairs) and the ten rider messages below.
 #
 # **Tasks**
 # - [ ] 1 · One turn that sends the history again (6')
@@ -37,10 +37,10 @@ import copy
 import datetime as dt
 
 import llm
-import wasil
+import assistant
 
 TODAY = "2026-11-15"
-SYSTEM = ("You are Wasil, the rider assistant of Darb Transit Authority. Today is {today}. Answer the rider's latest "
+SYSTEM = ("You are the rider assistant of the transport authority. Today is {today}. Answer the rider's latest "
           "message, using the conversation so far.{facts}")
 print(llm.describe())
 
@@ -139,7 +139,7 @@ except NotImplementedError:
 # reply) whose tokens, counted with `llm.count_tokens`, fit within `budget`; drop older turns.
 #
 # Trimming drops the first message, and with it the bus. Keep what the conversation established as **state** instead:
-# a small dict your code updates from each rider message with `wasil.extract`, and sends as one line of the system
+# a small dict your code updates from each rider message with `assistant.extract`, and sends as one line of the system
 # prompt.
 
 # %%
@@ -158,7 +158,7 @@ def trim(history: list[dict], budget: int) -> list[dict]:
 
 def update_state(state: dict, text: str) -> dict:
     """The route and date the conversation has established so far: a new value replaces an old one."""
-    found, _, _ = wasil.extract(text, TODAY)
+    found, _, _ = assistant.extract(text, TODAY)
     new = dict(state)
     if found:
         new.update({k: str(v) for k, v in {"route": found.route, "date": found.date}.items() if v})
@@ -287,5 +287,5 @@ except NotImplementedError:
 # <details><summary>Answer</summary>No: the earlier turns are still read and billed as input. It saves sending them,
 # not paying for them.</details>
 #
-# **Carry forward.** Lab 3.2 searches Darb's policies. The reference assistant of Lab 4.4 answers one message at a
-# time; if your capstone assistant holds conversations, keep them with the store of step 4.
+# **Carry forward.** Lab 3.2 searches the transport authority's policies. The reference assistant of Lab 4.4 answers one
+# message at a time; if your capstone assistant holds conversations, keep them with the store of step 4.

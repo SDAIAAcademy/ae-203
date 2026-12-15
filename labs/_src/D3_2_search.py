@@ -3,12 +3,14 @@
 #
 # Day 3 · Session 2 (A provided retriever, measured before use) · 25 min.
 #
-# Wasil answers from Darb's policy pages, so it needs the right sections in front of the model. The retriever is
-# provided: keyword search (BM25), vector search, and the two fused. Before trusting it you measure it on thirty rider
-# questions, twenty in English and ten in Arabic, each with the section that answers it. No model call in this lab.
+# The rider assistant of the case organisation, a public transport authority in a fictional city, answers from its
+# policy pages, so it needs the right sections in front of the model. The retriever is provided: keyword search (BM25),
+# vector search, and the two fused. Before trusting it you measure it on thirty rider questions, twenty in English and
+# ten in Arabic, each with the section that answers it. No model call in this lab.
 #
-# **Reference state.** The 272 section chunks of `darb.chunk_by_section` (one chunk per policy section, with the page
-# title in front), the searches `darb.BM25`, `darb.Vectors` and `darb.rrf`, and `data/questions/answerable.jsonl`.
+# **Reference state.** The 272 section chunks of `transit.chunk_by_section` (one chunk per policy section, with the page
+# title in front), the searches `transit.BM25`, `transit.Vectors` and `transit.rrf`, and
+# `data/questions/answerable.jsonl`.
 #
 # **Tasks**
 # - [ ] 1 · An evaluation of search: hit at k and MRR (6')
@@ -38,7 +40,7 @@ from collections import Counter
 import pandas as pd
 
 import llm
-import darb as D
+import transit as D
 
 CHUNKS = D.chunk_by_section(D.pages())
 QS = D.load_jsonl("questions/answerable.jsonl")
@@ -48,8 +50,8 @@ print(len(CHUNKS), "chunks |", len(QS), "questions, e.g.", QS[0])
 # ## 1 · An evaluation of search: hit at k and MRR (6')
 #
 # A search is a function `search(question, k)` that returns `[(score, chunk), ...]`. A question is a hit at k when its
-# source section (`source`, such as `P01.1`) is among the top k results. The reciprocal rank is 1 / the rank of the first
-# right result (0 if absent); MRR is its mean.
+# source section (`source`, such as `P01.1`) is among the top k results. The reciprocal rank is 1 / the rank of the
+# first right result (0 if absent); MRR is its mean.
 #
 # ✏️ **Exercise** · Write `evaluate(search, questions)` that returns a dict with `hit@1`, `hit@5` and `mrr`, rounded to
 # two decimals.
@@ -132,7 +134,8 @@ except NotImplementedError:
 # ✏️ **Exercise** · Write `misses(search)` that returns one row per question whose source is not the top result: the
 # question's id and language, the source, and the top result's `ref`, `lang` and `status`. Then write `cause(row)`:
 # `"superseded page"` if the top result's status is `superseded`, `"other language"` if its language differs from the
-# question's, `"same page"` if its ref starts with the same page id as the source (`P03` in `P03.2`), else `"other page"`.
+# question's, `"same page"` if its ref starts with the same page id as the source (`P03` in `P03.2`), else `"other
+# page"`.
 
 # %%
 def misses(search) -> pd.DataFrame:
@@ -171,9 +174,9 @@ except NotImplementedError:
     print("misses or cause not written yet")
 
 # %% [markdown]
-# 🔍 **Look at** · each cause points to a different fix: a superseded page is fixed by filtering on status (the
-# provided `darb.Retriever` leaves superseded pages out), another language by a language filter, a section of the same
-# page by how the pages are split into chunks. None of them is fixed by a better prompt.
+# 🔍 **Look at** · each cause points to a different fix: a superseded page is fixed by filtering on status (the provided
+# `transit.Retriever` leaves superseded pages out), another language by a language filter, a section of the same page by
+# how the pages are split into chunks. None of them is fixed by a better prompt.
 
 # %% [markdown]
 # ## 4 · How many passages to hand the model (6')
@@ -207,7 +210,7 @@ except NotImplementedError:
     print("hit_and_tokens not written yet")
 
 # %% [markdown]
-# 🔍 **Look at** · where the hit rate stops rising. Lab 3.3 hands the model four passages from `darb.Retriever`: past
+# 🔍 **Look at** · where the hit rate stops rising. Lab 3.3 hands the model four passages from `transit.Retriever`: past
 # that point, more passages mostly add tokens, and give the model more text that does not answer the question.
 
 # %% [markdown]
@@ -248,5 +251,5 @@ except NotImplementedError:
 # <details><summary>Answer</summary>In the search: filter on the page's status before ranking, so the old page cannot
 # be handed to the model at all.</details>
 #
-# **Carry forward.** `darb.Retriever` is this hybrid over the current section chunks; Lab 3.3 hands its passages to the
-# model.
+# **Carry forward.** `transit.Retriever` is this hybrid over the current section chunks; Lab 3.3 hands its passages to
+# the model.

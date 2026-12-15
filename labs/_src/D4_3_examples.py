@@ -3,12 +3,13 @@
 #
 # Day 4 · Session 3 (Examples in the prompt, chosen with the evaluation set) · 25 min.
 #
-# Darb's contact centre sends each complaint to one of six desks, and Wasil proposes the desk. A message at the wrong
-# desk waits a day longer. You score the instructions alone on a 36-message evaluation set, then random examples,
-# a set you design, and two sets that go wrong, and you record which prompt variant to keep and why.
+# The contact centre of the case organisation, a public transport authority in a fictional city, sends each complaint to
+# one of six desks, and the rider assistant proposes the desk. A message at the wrong desk waits a day longer. You score
+# the instructions alone on a 36-message evaluation set, then random examples, a set you design, and two sets that go
+# wrong, and you record which prompt variant to keep and why.
 #
-# **Reference state.** `data/messages.jsonl` with gold labels, and Darb's desk rule `desk_of` below. Files you write go
-# to `artifacts/lab43/`.
+# **Reference state.** `data/messages.jsonl` with gold labels, and the transport authority's desk rule `desk_of` below.
+# Files you write go to `artifacts/lab43/`.
 #
 # **Tasks**
 # - [ ] 1 · Score a prompt variant: accuracy, parse rate, tokens (6')
@@ -41,7 +42,7 @@ from collections import Counter
 import pandas as pd
 
 import llm
-import darb as D
+import transit as D
 
 OUT = Path("artifacts/lab43")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -54,11 +55,12 @@ BY_TYPE = {"delay": "OPS", "cancellation": "OPS", "overcharge": "FARES", "lost_i
 
 
 def desk_of(gold: dict) -> str:
-    """Darb's rule. One exception the desk names do not tell: any request for money back goes to FARES."""
+    """The transport authority's rule. One exception the desk names do not tell: any request for money back goes
+    to FARES."""
     return "FARES" if gold["refund_requested"] else BY_TYPE[gold["complaint_type"]]
 
 
-SYSTEM = ("You route rider complaints for Darb Transit Authority to one desk.\nDesks:\n"
+SYSTEM = ("You route rider complaints for the transport authority to one desk.\nDesks:\n"
           + "\n".join(f"- {code}: {text}" for code, text in DESKS.items())
           + '\nReply with JSON: {"desk": "<code>"} and nothing else.')
 
@@ -84,8 +86,8 @@ print(len(POOL), "messages to choose examples from |", llm.describe())
 
 
 def route(text: str, examples: list[dict] = (), system: str = SYSTEM) -> tuple[str, int]:
-    """Wasil's proposed desk for one message: (reply text, input tokens). Each example is a rider message and the reply
-    it should get, sent as a user and an assistant turn before the real message."""
+    """The assistant's proposed desk for one message: (reply text, input tokens). Each example is a rider message and
+    the reply it should get, sent as a user and an assistant turn before the real message."""
     messages = [{"role": "system", "content": system}]
     for e in examples:
         messages += [{"role": "user", "content": e["text"]},

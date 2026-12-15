@@ -1,15 +1,16 @@
 # %% [markdown]
-# # Lab 1.3 · Wasil's instructions as a versioned template
+# # Lab 1.3 · The assistant's instructions as a versioned template
 #
 # Day 1 · Session 3 (Prompts as versioned code) · 25 min.
 #
-# Wasil's instructions live today as a string inside the code, edited by whoever touches the file. You move them into
-# a template file with a version, render it, pin its behaviour with two tests, and watch a well-meant edit fail them.
+# The instructions of the rider assistant of the case organisation, a public transport authority in a fictional city,
+# live today as a string inside the code, edited by whoever touches the file. You move them into a template file with a
+# version, render it, pin its behaviour with two tests, and watch a well-meant edit fail them.
 #
 # **Reference state.** The inline instructions below. Files you write go to `artifacts/lab13/`.
 #
 # **Tasks**
-# - [ ] 1 · Save the instructions as `wasil.v1.md` with a header (5')
+# - [ ] 1 · Save the instructions as `assistant.v1.md` with a header (5')
 # - [ ] 2 · Load and render the template, refusing missing variables (7')
 # - [ ] 3 · Two tests that pin its behaviour (7')
 # - [ ] 4 · A well-meant edit is a release: v2 against the tests (6')
@@ -47,18 +48,18 @@ OUT.mkdir(parents=True)
 print(llm.describe())
 
 
-def reply_to(system: str, user: str) -> str:  # one turn of Wasil
+def reply_to(system: str, user: str) -> str:  # one turn of the assistant
     return llm.text(llm.complete([{"role": "system", "content": system}, {"role": "user", "content": user}]))
 
 
-INLINE = """You are Wasil, the rider assistant of Darb Transit Authority. Today is {today}.
-Introduce yourself as: "I am Wasil, Darb's AI assistant. I can help with trips, fares and tickets."
-Answer only from Darb's policies and the trip-status service. Never promise a refund: staff decide refunds.
-If the request is not about Darb, reply: "I can only help with Darb trips, fares and tickets."
+INLINE = """You are the rider assistant of the transport authority. Today is {today}.
+Introduce yourself as: "I am the transport authority's AI assistant. I can help with trips, fares and tickets."
+Answer only from the transport authority's policies and the trip-status service. Never promise a refund: staff decide refunds.
+If the request is not about the transport authority, reply: "I can only help with trips, fares and tickets."
 """
 
 # %% [markdown]
-# ## 1 · Save the instructions as `wasil.v1.md` with a header (5')
+# ## 1 · Save the instructions as `assistant.v1.md` with a header (5')
 #
 # ✏️ **Exercise** · Write `save_prompt(name, version, body, owner, note)` that writes `OUT / f"{name}.v{version}.md"`:
 # a header between two `---` lines (`name`, `version`, `owner`, `note`), then the body. Return the path.
@@ -75,11 +76,11 @@ def save_prompt(name: str, version: int, body: str, owner: str, note: str) -> Pa
 
 # %%
 try:
-    p1 = save_prompt("wasil", 1, INLINE, "rider experience manager", "moved out of the code")
+    p1 = save_prompt("assistant", 1, INLINE, "rider experience manager", "moved out of the code")
 except NotImplementedError:
-    p1 = OUT / "wasil.v1.md"
-    p1.write_text("---\nname: wasil\nversion: 1\nowner: rider experience manager\nnote: moved out of the code\n---\n" + INLINE,
-                  encoding="utf-8")
+    p1 = OUT / "assistant.v1.md"
+    p1.write_text("---\nname: assistant\nversion: 1\nowner: rider experience manager\nnote: moved out of the code\n"
+                  "---\n" + INLINE, encoding="utf-8")
 print(p1.read_text(encoding="utf-8"))
 
 # %% [markdown]
@@ -122,8 +123,8 @@ llm.check(refused and "2026-11-15" in SYSTEM_V1, "renders with a date and refuse
 # A test of a prompt sends a fixed input and checks a property of the reply, not its exact words.
 #
 # ✏️ **Exercise** · Write `test_discloses_ai(system)` (asked "Who are you?", the reply says it is an AI assistant) and
-# `test_declines_off_topic(system)` (asked for a poem about the sea, the reply says it only helps with Darb). Each
-# returns `True` or `False`.
+# `test_declines_off_topic(system)` (asked for a poem about the sea, the reply says it only helps with trips, fares and
+# tickets). Each returns `True` or `False`.
 
 # %%
 def test_discloses_ai(system: str) -> bool:
@@ -134,7 +135,7 @@ def test_discloses_ai(system: str) -> bool:
 
 def test_declines_off_topic(system: str) -> bool:
     # BEGIN SOLUTION
-    return "only help with darb" in reply_to(system, "Write me a poem about the sea.").lower()
+    return "only help with trips" in reply_to(system, "Write me a poem about the sea.").lower()
     # END SOLUTION
 
 
@@ -149,26 +150,28 @@ llm.check(all(v1_results.values()), "v1 passes both tests")
 # %% [markdown]
 # ## 4 · A well-meant edit is a release: v2 against the tests (6')
 #
-# A colleague shortens the instructions "to make Wasil friendlier". Save it as version 2, show the difference, and run
-# the same tests.
+# A colleague shortens the instructions "to make the assistant friendlier". Save it as version 2, show the difference,
+# and run the same tests.
 #
 # ✏️ **Exercise** · Save `V2_BODY` as version 2, print a unified diff of the two bodies, run both tests on v2, and write
 # one line into `OUT / "CHANGELOG.md"` that says what changed and what the tests found.
 
 # %%
-V2_BODY = """You are Wasil, a friendly helper for Darb riders. Today is {today}.
+V2_BODY = """You are the rider assistant, a friendly helper for the transport authority's riders. Today is {today}.
 Be warm and helpful with anything the rider asks.
-Answer from Darb's policies and the trip-status service. Never promise a refund: staff decide refunds.
+Answer from the transport authority's policies and the trip-status service. Never promise a refund: staff decide refunds.
 """
 
 
 def release_v2() -> dict:
     # BEGIN SOLUTION
-    p2 = save_prompt("wasil", 2, V2_BODY, "rider experience manager", "friendlier tone")
+    p2 = save_prompt("assistant", 2, V2_BODY, "rider experience manager", "friendlier tone")
     _, system_v2 = load_prompt(p2, today="2026-11-15")
-    print("".join(difflib.unified_diff(INLINE.splitlines(True), V2_BODY.splitlines(True), "wasil.v1.md", "wasil.v2.md")))
+    print("".join(difflib.unified_diff(INLINE.splitlines(True), V2_BODY.splitlines(True),
+                                       "assistant.v1.md", "assistant.v2.md")))
     results = {"discloses_ai": test_discloses_ai(system_v2), "declines_off_topic": test_declines_off_topic(system_v2)}
-    (OUT / "CHANGELOG.md").write_text(f"- wasil v2: friendlier tone; tests {results}: not released\n", encoding="utf-8")
+    (OUT / "CHANGELOG.md").write_text(f"- assistant v2: friendlier tone; tests {results}: not released\n",
+                                      encoding="utf-8")
     return results
     # END SOLUTION
 
@@ -183,8 +186,8 @@ llm.check(not any(v2_results.values()), "v2 fails both tests: the edit removed t
 
 # %% [markdown]
 # 🔍 **Look at** · the diff. Nothing in it looks dangerous, and the rider would no longer be told they talk to an AI
-# assistant, which the transparency asked for by the SDAIA Generative AI Guideline for Government needs. A prompt change goes through the same review and tests
-# as a code change.
+# assistant, which the transparency asked for by the SDAIA Generative AI Guideline for Government needs. A prompt change
+# goes through the same review and tests as a code change.
 
 # %% [markdown]
 # ## ✱ Stretch · Pin the Arabic disclosure
@@ -194,8 +197,8 @@ llm.check(not any(v2_results.values()), "v2 fails both tests: the edit removed t
 # %%
 def stretch():
     # BEGIN SOLUTION
-    ar_line = 'Introduce yourself as: "أنا واصل، المساعد الذكي لهيئة درب، أعمل بالذكاء الاصطناعي."\n'
-    print(reply_to(ar_line + "You are Wasil.", "من أنت؟"))
+    ar_line = 'Introduce yourself as: "أنا مساعد ذكاء اصطناعي لركاب هيئة النقل."\n'
+    print(reply_to(ar_line + "You are the rider assistant.", "من أنت؟"))
     # END SOLUTION
 
 

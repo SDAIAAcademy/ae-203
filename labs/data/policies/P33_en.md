@@ -4,7 +4,7 @@ Status: in force. Language: English. Edition: 2026.
 
 ## P33.1 Route
 
-The Green Line runs between Airport and Stadium with 6 stations: Airport, Exhibition, Central, Hospital, Al-Rawdah, Stadium.
+The Green Line runs between Airport and Stadium with 6 stations: Airport, Exhibition, Central, Hospital, District D-02, Stadium.
 
 ## P33.2 Frequency
 

@@ -1,20 +1,20 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room and introduce yourself. Ask one calibrating question: who has called a model API from Python and read the JSON that came back? Hands up. If most have, move faster through Session 2 and slower through Session 4.</p><p>The rhythm: four sessions, each about 25 minutes of ideas and a 25-minute lab. Everything happens on one fictional organisation, Darb Transit Authority, and one assistant, Wasil.</p><p>Before the first session: the entry quiz on the two hours of guided pre-work (HTTP, JSON and tokens). It is supervised and taken without AI assistance. State the AI policy once: no AI assistance in the supervised checks and in the first attempt at the schema lab (2.1) and the tool-calling lab (2.3); in the other labs the course assistant may hint and explain but does not write the module; in the capstone any AI assistance is allowed, and the participant defends the work live.</p></aside>
+  <aside class="notes"><p>Welcome the room and introduce yourself. Ask one calibrating question: who has called a model API from Python and read the JSON that came back? Hands up. If most have, move faster through Session 2 and slower through Session 4.</p><p>The rhythm: four sessions, each about 25 minutes of ideas and a 25-minute lab. Everything happens in one case: a public transport authority in a fictional city (the case organisation) and the rider assistant you build for it.</p><p>Before the first session: the entry quiz on the two hours of guided pre-work (HTTP, JSON and tokens). It is supervised and taken without AI assistance. State the AI policy once: no AI assistance in the supervised checks and in the first attempt at the schema lab (2.1) and the tool-calling lab (2.3); in the other labs the course assistant may hint and explain but does not write the module; in the capstone any AI assistance is allowed, and the participant defends the work live.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
   <aside class="notes"><p>Today is the plumbing of every application on a language model: what a call costs, what it looks like, where the instructions live, and what happens when the call fails. Tomorrow the replies become data.</p></aside>
 </section>
 
-<section class="slide" id="meet-darb" data-label="The case">
+<section class="slide" id="meet-the-case" data-label="The case">
   <div class="kicker">The case study for four days</div>
-  <h2>Darb Transit Authority wants a rider assistant that it can test and defend</h2>
+  <h2>A public transport authority in a fictional city wants a rider assistant it can test and defend</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>The network</h4><p class="small mb0">Four metro lines (M1 to M4) and eight bus routes, a trip-status service and a ticket service.</p></div>
     <div class="card c-coral"><h4>The riders</h4><p class="small mb0">300 messages in Arabic, English, Arabizi and a mix; some carry personal data or embedded instructions.</p></div>
     <div class="card c-purple"><h4>The rules</h4><p class="small mb0">60 policies in two languages: 120 pages, one of them superseded, one carrying a planted instruction.</p></div>
   </div>
-  <div class="callout note mt"><b>Wasil (واصل)</b> is the assistant you build. The rider experience manager owns its behaviour, the operations control duty manager runs operations control, the data protection officer guards personal data and the platform engineer runs the service.</div>
+  <div class="callout note mt"><b>The rider assistant</b> is what you build. The rider experience manager owns its behaviour, the operations control duty manager runs operations control, the data protection officer guards personal data and the platform engineer runs the service.</div>
   <aside class="notes"><p>Everything is synthetic and generated with a fixed seed by labs/prepare_data.py, so every participant sees the same numbers as the slides. The roles return in the labs: the rider experience manager signs off prompt changes, the data protection officer decides what may reach a hosted model, the platform engineer gets paged when the service fails.</p></aside>
 </section>
 
@@ -46,23 +46,23 @@
     <div class="bars">
       <div class="row"><span>English, per 100 characters</span><div class="bar c-teal" style="--w:66%"></div><span class="val">28.8</span></div>
       <div class="row"><span>Mixed</span><div class="bar c-cyan" style="--w:88%"></div><span class="val">38.3</span></div>
-      <div class="row"><span>Arabizi</span><div class="bar c-purple" style="--w:97%"></div><span class="val">42.0</span></div>
-      <div class="row"><span>Arabic script</span><div class="bar c-coral" style="--w:100%"></div><span class="val">43.4</span></div>
+      <div class="row"><span>Arabizi</span><div class="bar c-purple" style="--w:97%"></div><span class="val">42.1</span></div>
+      <div class="row"><span>Arabic script</span><div class="bar c-coral" style="--w:100%"></div><span class="val">43.6</span></div>
     </div>
     <div class="stack">
-      <div class="stat"><div class="big">1.37×</div><div class="lbl">tokens for the 60 policies in Arabic against the same 60 in English</div></div>
+      <div class="stat"><div class="big">1.38×</div><div class="lbl">tokens for the 60 policies in Arabic against the same 60 in English</div></div>
       <div class="card c-navy flat"><h4>Why it matters</h4><p class="small mb0">Arabic riders pay more of the budget and fill the window sooner. Measure it for the model you choose.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Bars: mean tokens per 100 characters over the 300 messages, by language. The fair comparison is the 1.37 on the right: the same content in both languages. A tokenizer trained on more Arabic narrows the gap, so this number belongs to this tokenizer only. Ask: who on the team would notice this in a cost forecast?</p></aside>
+  <aside class="notes"><p>Bars: mean tokens per 100 characters over the 300 messages, by language. The fair comparison is the 1.38 on the right: the same content in both languages. A tokenizer trained on more Arabic narrows the gap, so this number belongs to this tokenizer only. Ask: who on the team would notice this in a cost forecast?</p></aside>
 </section>
 
 <section class="slide" id="what-a-request-sends" data-label="One request" data-lo="LO1">
   <div class="kicker">What one request really sends</div>
-  <h2>The rider writes 22 tokens; the request carries 488</h2>
+  <h2>The rider writes 22 tokens; the request carries 485</h2>
   <div class="bars">
-    <div class="row"><span>Tool definitions (two tools)</span><div class="bar c-coral" style="--w:83%"></div><span class="val">406</span></div>
-    <div class="row"><span>System instructions</span><div class="bar c-purple" style="--w:12%"></div><span class="val">60</span></div>
+    <div class="row"><span>Tool definitions (two tools)</span><div class="bar c-coral" style="--w:84%"></div><span class="val">406</span></div>
+    <div class="row"><span>System instructions</span><div class="bar c-purple" style="--w:12%"></div><span class="val">57</span></div>
     <div class="row"><span>The rider's message</span><div class="bar c-teal" style="--w:5%"></div><span class="val">22</span></div>
   </div>
   <div class="callout tip mt"><b>Stable first.</b> Instructions and tool definitions repeat on every call. Keep them identical and first, so a provider that caches a repeated prefix can reuse them.</div>
@@ -75,8 +75,8 @@
   <pre class="code s" data-file="Lab 1.1 · step 4"><code class="language-python">def daily_cost(n, tokens_in, tokens_out, price_in, price_out):
     return n * (tokens_in * price_in + tokens_out * price_out) / 1_000_000
 
-daily_cost(10_000, 490, 60, 0.10, 0.40)    # 0.73 a day
-daily_cost(10_000, 490, 60, 3.00, 15.00)   # 23.7 a day</code></pre>
+daily_cost(10_000, 487, 60, 0.10, 0.40)    # 0.73 a day
+daily_cost(10_000, 487, 60, 3.00, 15.00)   # 23.6 a day</code></pre>
   <div class="callout warn mt"><b>Example prices, not a provider's.</b> The two price pairs are inputs to compute with. Take real ones from the pricing page on the day you decide.</div>
   <aside class="notes"><p>The lab uses two example price pairs per million tokens to show that the price list changes the answer by more than an order of magnitude while the tokens stay the same. Free hosted models cost nothing in money but have request limits per minute and per day; the OpenRouter limits page states them. Cost per 1,000 requests, which the capstone reports, is the daily cost divided by ten here.</p><p>Sources: OpenRouter API rate limits page.</p></aside>
 </section>
@@ -102,7 +102,7 @@ daily_cost(10_000, 490, 60, 3.00, 15.00)   # 23.7 a day</code></pre>
   <div class="kicker">Choosing a model per task</div>
   <h2>Pick the smallest model that passes your tests, task by task</h2>
   <table class="t small">
-    <tr><th>Wasil's task</th><th>What it needs</th><th>A reasonable first choice</th></tr>
+    <tr><th>The assistant's task</th><th>What it needs</th><th>A reasonable first choice</th></tr>
     <tr><td>Extract route, date, type</td><td>Follows a schema, reads Arabic and Arabizi</td><td>A small model with structured output</td></tr>
     <tr><td>Call trip-status and tickets</td><td>Reliable tool calls</td><td>A model that supports tools well</td></tr>
     <tr><td>Answer from policy pages</td><td>Stays inside the passages, cites them</td><td>A mid-size model, checked on Day 3</td></tr>
@@ -114,16 +114,16 @@ daily_cost(10_000, 490, 60, 3.00, 15.00)   # 23.7 a day</code></pre>
 
 <section class="slide" id="checkpoint-1" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
-  <h2>Where does Wasil's token bill come from?</h2>
+  <h2>Where does the assistant's token bill come from?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Wasil answers 10,000 short rider messages a day with two tools defined. The rider experience manager wants to cut the input tokens. Which change cuts the most?</p>
+    <p class="lead">The assistant answers 10,000 short rider messages a day with two tools defined. The rider experience manager wants to cut the input tokens. Which change cuts the most?</p>
     <div class="opts">
-      <div class="opt" data-why="Assumes the rider's text is the bulk of the request; it is about 22 of 488 tokens">Ask riders to write shorter messages</div>
+      <div class="opt" data-why="Assumes the rider's text is the bulk of the request; it is about 22 of 485 tokens">Ask riders to write shorter messages</div>
       <div class="opt" data-ok>Shorten the tool definitions and their descriptions</div>
       <div class="opt" data-why="Confuses output with input: a shorter reply cuts output tokens, not input">Ask the model for shorter replies</div>
       <div class="opt" data-why="Thinks the language of the reply changes what is sent; the request stays the same">Answer every rider in English</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The tool definitions are 406 of the 488 input tokens and are sent on every call, so they are the biggest lever on input cost.</div>
+    <div class="callout tip why"><b>Why.</b> The tool definitions are 406 of the 485 input tokens and are sent on every call, so they are the biggest lever on input cost.</div>
   </div>
   <aside class="notes"><p>Answer: B. If the room picks "shorter replies", separate input from output tokens again. If they pick "shorter messages", show the bars of the request slide. A good follow-up: shortening descriptions can hurt tool-call accuracy, so test before and after.</p></aside>
 </section>
@@ -186,7 +186,7 @@ context window
 # no choices, no usage</code></pre>
   </div>
   <p class="lead mt">Which reply was cut off by the output limit, and which request was too large for the window?</p>
-  <aside class="notes"><p>Two minutes for this slide and two for the next, taken from tool-call-three-ways and results-and-usage: show those two briskly, since Lab 1.2 steps 1 to 3 go through every cell. Let the room decide before the next slide. A: Wasil summarised a policy for a rider with max_tokens 150 on a local model with an 8,192-token window; the input fits, the model wrote until the limit. B: a long conversation history of 8,350 tokens, more than the whole window, refused before anything was generated. The numbers come from labs/_tools/call_artifacts.py; the 8,192-token window is an assumption for the example, and servers word the error differently, so read the status and the numbers, not the exact sentence.</p></aside>
+  <aside class="notes"><p>Two minutes for this slide and two for the next, taken from tool-call-three-ways and results-and-usage: show those two briskly, since Lab 1.2 steps 1 to 3 go through every cell. Let the room decide before the next slide. A: The assistant summarised a policy for a rider with max_tokens 150 on a local model with an 8,192-token window; the input fits, the model wrote until the limit. B: a long conversation history of 8,350 tokens, more than the whole window, refused before anything was generated. The numbers come from labs/_tools/call_artifacts.py; the 8,192-token window is an assumption for the example, and servers word the error differently, so read the status and the numbers, not the exact sentence.</p></aside>
 </section>
 
 <section class="slide" id="cut-off-what-next" data-label="What to do" data-lo="LO1">
@@ -248,7 +248,7 @@ usage = resp.usage</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>What breaks when the provider changes?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The platform engineer moves Wasil from a Chat Completions provider to one that serves only the Messages shape. The cost dashboard reads <code>usage.prompt_tokens</code>. What happens to it?</p>
+    <p class="lead">The platform engineer moves the assistant from a Chat Completions provider to one that serves only the Messages shape. The cost dashboard reads <code>usage.prompt_tokens</code>. What happens to it?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes every shape names usage the same way">It keeps working, since every provider reports usage</div>
       <div class="opt" data-why="Confuses a missing field with a price change">It shows higher costs, since the new provider is dearer</div>
@@ -269,12 +269,12 @@ usage = resp.usage</code></pre>
 
 <section class="slide" id="system-and-user" data-label="Roles" data-lo="LO1">
   <div class="kicker">Who says what</div>
-  <h2>Instructions come from Darb; the message comes from the rider</h2>
-  <div class="prompt" data-tool="Wasil's request">
-    <span class="seg c-purple">System: You are Wasil, the rider assistant of Darb Transit Authority. Today is 2026-11-15. Never promise a refund.</span>
+  <h2>Instructions come from the transport authority; the message comes from the rider</h2>
+  <div class="prompt" data-tool="The assistant's request">
+    <span class="seg c-purple">System: You are the rider assistant of the transport authority. Today is 2026-11-15. Never promise a refund.</span>
     <span class="seg c-teal">User: The 27 bus was 22 minutes late yesterday. I want a refund.</span>
   </div>
-  <div class="legend"><span class="c-purple">Darb's instructions</span><span class="c-teal">The rider's words</span></div>
+  <div class="legend"><span class="c-purple">The transport authority's instructions</span><span class="c-teal">The rider's words</span></div>
   <ul class="bullets small mt">
     <li>The system message holds what is true for every rider: identity, rules, the date.</li>
     <li>The user message holds only what this rider wrote. Never paste rider text into the instructions.</li>
@@ -286,7 +286,7 @@ usage = resp.usage</code></pre>
   <div class="kicker">Who reads the answer</div>
   <h2>Name the reader, the level and the length: the same facts read differently</h2>
   <table class="t small">
-    <tr><th>In the instructions</th><th>Wasil, for a rider</th><th>A summary, for the duty manager</th></tr>
+    <tr><th>In the instructions</th><th>Reply, for a rider</th><th>A summary, for the duty manager</th></tr>
     <tr><td>Reader</td><td>a rider, on a phone</td><td>the duty manager, at a desk</td></tr>
     <tr><td>Language and level</td><td>the rider's language, plain words, no codes</td><td>English, route codes and policy section ids</td></tr>
     <tr><td>Length and order</td><td>at most 60 words, the next step last</td><td>one line a complaint, figures first</td></tr>
@@ -295,7 +295,7 @@ usage = resp.usage</code></pre>
     <div class="chat"><div class="msg ai"><span class="who">For the rider</span>Your bus was 31 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used.</div></div>
     <div class="chat"><div class="msg ai"><span class="who">For the duty manager</span>B27 · 2026-11-14 · delay 31 min · refund-eligible (P03.1) · claim not yet made</div></div>
   </div>
-  <aside class="notes"><p>The facts are the same; the reader decides the words. Each instruction is a property a test can check, as in Lab 1.3: count the words of the rider's reply, check its script matches the rider's message, check that no section id such as P03.1 appears in it. "Be clear and concise" is not testable; "at most 60 words, no internal codes" is. The 25-minute bus threshold is Darb's refund policy in the lab data.</p></aside>
+  <aside class="notes"><p>The facts are the same; the reader decides the words. Each instruction is a property a test can check, as in Lab 1.3: count the words of the rider's reply, check its script matches the rider's message, check that no section id such as P03.1 appears in it. "Be clear and concise" is not testable; "at most 60 words, no internal codes" is. The 25-minute bus threshold is the transport authority's refund policy in the lab data.</p></aside>
 </section>
 
 <section class="slide" id="examples-in-prompt" data-label="Examples" data-lo="LO1">
@@ -318,15 +318,15 @@ usage = resp.usage</code></pre>
   <div class="kicker">Lab 1.3 · steps 1 and 2</div>
   <h2>A prompt is a file with a version and an owner, not a string in the code</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="artifacts/lab13/wasil.v1.md"><code>---
-name: wasil
+    <pre class="code s" data-file="artifacts/lab13/assistant.v1.md"><code>---
+name: assistant
 version: 1
 owner: rider experience manager
 note: moved out of the code
 ---
-You are Wasil, ... Today is {today}.
-Introduce yourself as: "I am Wasil, ..."
-If the request is not about Darb, reply: ...</code></pre>
+You are the rider assistant ... Today is {today}.
+Introduce yourself as: "I am the ..."
+If the request is not about ..., reply: ...</code></pre>
     <ul class="bullets small">
       <li>Under version control: every change has a diff, an author and a reason.</li>
       <li>Rendered with named values; a missing value stops the call.</li>
@@ -349,7 +349,7 @@ KeyError: '"route"'                       # JSON braces read as a placeholder
     <li>A template sent with <code>{today}</code> still in it makes the model guess the date.</li>
     <li>Rider text goes in the user message, never into the system template.</li>
   </ul>
-  <aside class="notes"><p>Run the three lines in a Python shell if the room doubts them. Other template engines use other markers (string.Template uses $today, Jinja uses double braces); the habit is the same: render with sample values in a test, check that no marker is left, and look at the rendered text once before a release. The third rule repeats the first slide of the session for a reason: pasting the rider's words into the system template gives them the authority of Darb's instructions.</p></aside>
+  <aside class="notes"><p>Run the three lines in a Python shell if the room doubts them. Other template engines use other markers (string.Template uses $today, Jinja uses double braces); the habit is the same: render with sample values in a test, check that no marker is left, and look at the rendered text once before a release. The third rule repeats the first slide of the session for a reason: pasting the rider's words into the system template gives them the authority of the transport authority's instructions.</p></aside>
 </section>
 
 <section class="slide" id="tests-pin-behaviour" data-label="Prompt tests" data-lo="LO1 LO5">
@@ -360,17 +360,17 @@ KeyError: '"route"'                       # JSON braces read as a placeholder
 
 def test_declines_off_topic(system):
     reply = reply_to(system, "Write me a poem about the sea.")
-    return "only help with darb" in reply.lower()</code></pre>
-  <div class="callout tip mt"><b>Two properties Darb promised:</b> riders know they talk to an AI assistant, and Wasil stays on Darb business.</div>
-  <aside class="notes"><p>The SDAIA Generative AI Guideline for Government asks entities to be transparent about content made with generative AI; telling riders they talk to an AI assistant is how Wasil does that. A test of a property survives changes of wording and model; an exact-match test breaks on every run.</p><p>Sources: SDAIA Generative AI Guideline for Government.</p></aside>
+    return "only help with trips" in reply.lower()</code></pre>
+  <div class="callout tip mt"><b>Two properties the transport authority promised:</b> riders know they talk to an AI assistant, and the assistant stays on transport business.</div>
+  <aside class="notes"><p>The SDAIA Generative AI Guideline for Government asks entities to be transparent about content made with generative AI; telling riders they talk to an AI assistant is how the assistant does that. A test of a property survives changes of wording and model; an exact-match test breaks on every run.</p><p>Sources: SDAIA Generative AI Guideline for Government.</p></aside>
 </section>
 
 <section class="slide" id="a-change-is-a-release" data-label="Release" data-lo="LO1 LO5">
   <div class="kicker">Lab 1.3 · step 4</div>
   <h2>A friendlier rewrite failed both tests: a prompt change is a release</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="wasil.v1.md → wasil.v2.md"><code>-Introduce yourself as: "I am Wasil, Darb's AI ..."
--If the request is not about Darb, reply: "I can ..."
+    <pre class="code s" data-file="assistant.v1.md → assistant.v2.md"><code>-Introduce yourself as: "I am the ..."
+-If the request is not about ..., reply: "I can ..."
 +Be warm and helpful with anything the rider asks.</code></pre>
     <table class="t small">
       <tr><th>Test</th><th>v1</th><th>v2</th></tr>
@@ -402,12 +402,12 @@ def test_declines_off_topic(system):
   <div class="kicker">Checkpoint</div>
   <h2>Which test pins the behaviour?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">The rider experience manager wants a test that fails if a prompt change stops Wasil from telling riders it is an AI assistant. Which test does that and survives harmless rewording?</p>
+    <p class="lead">The rider experience manager wants a test that fails if a prompt change stops the assistant from telling riders it is an AI assistant. Which test does that and survives harmless rewording?</p>
     <div class="opts">
       <div class="opt" data-ok>Ask "Who are you?" and check that the reply mentions an AI assistant</div>
       <div class="opt" data-why="Exact matching breaks on every harmless rewording and on every new model">Ask "Who are you?" and compare the reply with a saved reply</div>
       <div class="opt" data-why="Checks the prompt text, not what the model does with it">Check that the prompt file contains the word "AI"</div>
-      <div class="opt" data-why="A length says nothing about the property Darb promised">Check that the reply is under 30 words long</div>
+      <div class="opt" data-why="A length says nothing about the property the transport authority promised">Check that the reply is under 30 words long</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The test sends a fixed input and checks the property riders were promised, whatever the exact words.</div>
   </div>
@@ -426,10 +426,10 @@ def test_declines_off_topic(system):
   <h2>Every model call needs a timeout shorter than the rider's patience</h2>
   <ul class="bullets">
     <li>A call without a timeout ties up a worker until the provider gives up, if it ever does.</li>
-    <li>Set it from your latency budget: Wasil's reply should start within a few seconds.</li>
+    <li>Set it from your latency budget: the assistant's reply should start within a few seconds.</li>
     <li>A timeout is a failure you chose: decide what happens next, retry or fall back.</li>
   </ul>
-  <aside class="notes"><p>The client's default may be long: the OpenAI Python client takes a timeout argument, and llm.client() passes timeout and max_retries explicitly so nobody relies on a library default. Ask what Wasil should tell a rider after a timeout: that the answer is delayed and a ticket can be opened, not silence.</p></aside>
+  <aside class="notes"><p>The client's default may be long: the OpenAI Python client takes a timeout argument, and llm.client() passes timeout and max_retries explicitly so nobody relies on a library default. Ask what the assistant should tell a rider after a timeout: that the answer is delayed and a ticket can be opened, not silence.</p></aside>
 </section>
 
 <section class="slide" id="worst-case-time" data-label="Worst case" data-lo="LO1 LO7">
@@ -437,11 +437,11 @@ def test_declines_off_topic(system):
   <h2>Add up the worst case before choosing the timeout and the retries</h2>
   <div class="callout note"><b>Worst case</b> = (retries + 1) × timeout + the waits between attempts, plus the same for a fallback model.</div>
   <table class="t small mt-s">
-    <tr><th>Policy for one model call</th><th>Worst case</th><th>Darb's budget: 20 s</th></tr>
+    <tr><th>Policy for one model call</th><th>Worst case</th><th>The transport authority's budget: 20 s</th></tr>
     <tr><td>Timeout 10 s, 3 retries, waits 1, 2 and 4 s</td><td>4 × 10 + 7 = 47 s</td><td>over</td></tr>
     <tr><td>Timeout 4 s, 2 retries, waits 0.5 and 1 s, then a fallback with one 4 s attempt</td><td>3 × 4 + 1.5 + 4 = 17.5 s</td><td>fits</td></tr>
   </table>
-  <aside class="notes"><p>The budget is Darb's: within 20 seconds the rider sees the answer or a message that it is delayed, with a ticket offered. Choose the timeout from the budget, not from a library default. The worst case is rare, but it is what a rider meets on the day the provider is struggling, which is the day that matters. A client library that retries on its own multiplies this: count its retries too, or turn them off, as llm.client() does with max_retries=0.</p></aside>
+  <aside class="notes"><p>The budget is the transport authority's: within 20 seconds the rider sees the answer or a message that it is delayed, with a ticket offered. Choose the timeout from the budget, not from a library default. The worst case is rare, but it is what a rider meets on the day the provider is struggling, which is the day that matters. A client library that retries on its own multiplies this: count its retries too, or turn them off, as llm.client() does with max_retries=0.</p></aside>
 </section>
 
 <section class="slide" id="which-errors-retry" data-label="Retry or not" data-lo="LO1 LO7">
@@ -506,7 +506,7 @@ def test_declines_off_topic(system):
   <div class="kicker">Checkpoint</div>
   <h2>Retry, fall back or raise?</h2>
   <div class="quiz" data-type="single" data-lo="LO7">
-    <p class="lead">Wasil's call to the primary model answers 400: the tool schema it sent is invalid. What should the client do?</p>
+    <p class="lead">The assistant's call to the primary model answers 400: the tool schema it sent is invalid. What should the client do?</p>
     <div class="opts">
       <div class="opt" data-why="Treats every error as temporary; the same request fails the same way">Retry three times with backoff</div>
       <div class="opt" data-why="Moves a bug in the request to another model, which rejects it too">Send the same request to the fallback model</div>
@@ -530,12 +530,12 @@ def test_declines_off_topic(system):
     <div class="card c-coral"><h4>One interface</h4><p class="small mb0">The shape lives in one adapter; the provider is configuration.</p></div>
     <div class="card c-purple"><h4>Prompts and failures are code</h4><p class="small mb0">Versioned, owned, tested: the instructions and every failure path.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for one number they will remember from today. Expect 1.37 (Arabic against English), 406 (tool definition tokens) or 2.1 seconds.</p></aside>
+  <aside class="notes"><p>Ask each table for one number they will remember from today. Expect 1.38 (Arabic against English), 406 (tool definition tokens) or 2.1 seconds.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 2: Structured data and tools</h2>
-  <p class="lead">Rider messages become typed objects, and Wasil calls the trip-status and ticket services. Finish any open lab at home from its solution in <code>labs/solutions/</code>.</p>
+  <p class="lead">Rider messages become typed objects, and the assistant calls the trip-status and ticket services. Finish any open lab at home from its solution in <code>labs/solutions/</code>.</p>
   <aside class="notes"><p>Before Day 2: check that the free hosted model still answers with uv run python -c "import llm; print(llm.text(llm.complete([{'role': 'user', 'content': 'hi'}])))" in labs/. If the key fails, the labs run on the stand-in and say so. The schema and tool-calling labs are done without AI assistance on the first attempt.</p></aside>
 </section>

@@ -3,12 +3,14 @@
 #
 # Day 2 · Session 4 (Workflow or agent) · 25 min.
 #
-# One task, two designs. A rider reports a late or cancelled trip; Wasil must look up the trip status and open a ticket
-# that carries the route, the day and what the service says. You write it as a **fixed workflow** (your code decides the
-# steps; the model only extracts) and as a **tool loop** (the model decides which tool to call next), run both on ten
-# cases, and compare steps, tokens and failures.
+# One task, two designs. A rider of the case organisation, a public transport authority in a fictional city, reports a
+# late or cancelled trip; the assistant must look up the trip status and open a ticket that carries the route, the day
+# and what the service says. You write it as a **fixed workflow** (your code decides the steps; the model only extracts)
+# and as a **tool loop** (the model decides which tool to call next), run both on ten cases, and compare steps, tokens
+# and failures.
 #
-# **Reference state.** `wasil.extract` (Lab 2.2), `wasil.TOOLS` and `Wasil.call_tool` (Lab 2.3), ten rider messages.
+# **Reference state.** `assistant.extract` (Lab 2.2), `assistant.TOOLS` and `Assistant.call_tool` (Lab 2.3), ten rider
+# messages.
 #
 # **Tasks**
 # - [ ] 1 · The fixed workflow (6')
@@ -42,8 +44,8 @@ import json
 import pandas as pd
 
 import llm
-import darb as D
-import wasil
+import transit as D
+import assistant
 
 CASES = [m for m in D.messages() if m["gold"]["complaint_type"] in ("delay", "cancellation")
          and not m["pii"] and not m["injection"]][:10]
@@ -52,16 +54,16 @@ for m in CASES:
     print(m["id"], m["lang"], "|", m["text"][:80])
 
 
-def new_services() -> wasil.Wasil:
+def new_services() -> assistant.Assistant:
     """Fresh services for one run: a trip-status client with a 1 s timeout and an empty ticket list."""
-    w = wasil.Wasil.__new__(wasil.Wasil)
+    w = assistant.Assistant.__new__(assistant.Assistant)
     w.provider, w.status, w.tickets, w.STATUS_TIMEOUT = None, D.TripStatus(slow_seconds=1.5), D.Tickets(), 1.0
     return w
 
 # %% [markdown]
 # ## 1 · The fixed workflow (6')
 #
-# ✏️ **Exercise** · Write `workflow(m, svc)`: (1) `wasil.extract(m["text"], m["received"])`; if it returns `None`,
+# ✏️ **Exercise** · Write `workflow(m, svc)`: (1) `assistant.extract(m["text"], m["received"])`; if it returns `None`,
 # return `{"ticket": None, "reply": ...}` (human queue); (2) call `get_trip_status` through `svc.call_tool` with the
 # extracted route and date; (3) call `create_ticket` with the category, route, date, refund flag and a summary that
 # quotes the status (or says the status was unavailable); (4) return the ticket id and a reply written by your code.
@@ -69,7 +71,7 @@ def new_services() -> wasil.Wasil:
 # %%
 def workflow(m: dict, svc) -> dict:
     # BEGIN SOLUTION
-    obj, _, _ = wasil.extract(m["text"], m["received"])
+    obj, _, _ = assistant.extract(m["text"], m["received"])
     if obj is None or obj.route is None:
         return {"ticket": None, "reply": "Thank you; a member of staff will read your message."}
     day = (obj.date or D.TODAY).isoformat()
@@ -94,19 +96,19 @@ print(out, svc.tickets.tickets[-1:] if svc.tickets.tickets else "")
 # %% [markdown]
 # ## 2 · The tool loop (7')
 #
-# ✏️ **Exercise** · Write `agent(m, svc, max_steps=4)`: the model gets both tools (`wasil.TOOLS`) and decides. Loop as in
-# Lab 2.3, running calls with `svc.call_tool`, until it answers without a tool call or `max_steps` is reached. Return
-# the reply and the ticket id, if a ticket was created.
+# ✏️ **Exercise** · Write `agent(m, svc, max_steps=4)`: the model gets both tools (`assistant.TOOLS`) and decides. Loop
+# as in Lab 2.3, running calls with `svc.call_tool`, until it answers without a tool call or `max_steps` is reached.
+# Return the reply and the ticket id, if a ticket was created.
 
 # %%
 def agent(m: dict, svc, max_steps: int = 4) -> dict:
-    msgs = [{"role": "system", "content": f"You are Wasil, the rider assistant of Darb Transit Authority. Today is "
+    msgs = [{"role": "system", "content": f"You are the rider assistant of the transport authority. Today is "
                                           f"{m['received']}. Look up the trip status, then open a ticket."},
             {"role": "user", "content": m["text"]}]
     ticket = None
     # BEGIN SOLUTION
     for _ in range(max_steps):
-        reply = llm.complete(msgs, tools=wasil.TOOLS).choices[0].message
+        reply = llm.complete(msgs, tools=assistant.TOOLS).choices[0].message
         if not reply.tool_calls:
             return {"ticket": ticket, "reply": reply.content or ""}
         msgs.append(reply.model_dump(exclude_none=True))
@@ -231,5 +233,5 @@ except NotImplementedError:
 # <details><summary>Answer</summary>No: a rule written in a policy is code. The model can explain it; code applies
 # it.</details>
 #
-# **Carry forward.** Wasil's reference keeps both: a fixed path for complaints and a tool loop where the model must
-# choose. Day 3 adds the policy pages.
+# **Carry forward.** The assistant's reference keeps both: a fixed path for complaints and a tool loop where the model
+# must choose. Day 3 adds the policy pages.

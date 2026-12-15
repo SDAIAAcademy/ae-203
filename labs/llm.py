@@ -42,18 +42,18 @@ PROVIDERS = {
     "openrouter": {"base_url": "https://openrouter.ai/api/v1", "key_env": "OPENROUTER_API_KEY",
                    "model": "google/gemma-4-31b-it:free"},
     "local": {"base_url": os.getenv("LOCAL_BASE_URL", "http://127.0.0.1:8765/v1"), "key_env": "LOCAL_API_KEY",
-              "model": os.getenv("LOCAL_MODEL", "wasil-stand-in")},
+              "model": os.getenv("LOCAL_MODEL", "stand-in")},
     "scripted": {"base_url": None, "key_env": None, "model": "scripted-stand-in"},
 }
 PROVIDER = os.getenv("LLM_PROVIDER") or ("openrouter" if os.getenv("OPENROUTER_API_KEY") else "scripted")
 MODEL = os.getenv("LLM_MODEL") or PROVIDERS[PROVIDER]["model"]
 FALLBACKS = [m for m in os.getenv("LLM_FALLBACKS", "google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free").split(",") if m]
 USE_CACHE = os.getenv("LLM_CACHE", "1") == "1"
-QUICK = os.getenv("DARB_QUICK", "0") == "1"
+QUICK = os.getenv("AE203_QUICK", "0") == "1"
 
 
 def pick(full, quick):
-    """The small value in quick mode (DARB_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (AE203_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -217,12 +217,12 @@ def serve_local(port: int = 8765) -> str:
 
     @app.get("/v1/models")
     def models():
-        return {"object": "list", "data": [{"id": "wasil-stand-in", "object": "model", "owned_by": "darb-course"}]}
+        return {"object": "list", "data": [{"id": "stand-in", "object": "model", "owned_by": "ae-203"}]}
 
     @app.post("/v1/chat/completions")
     async def chat(request: Request):
         body = await request.json()
-        out = scripted_reply(body["messages"], model=body.get("model", "wasil-stand-in"),
+        out = scripted_reply(body["messages"], model=body.get("model", "stand-in"),
                              tools=body.get("tools"), response_format=body.get("response_format"))
         out["usage"].pop("prompt_tokens_details", None)
         out["system_fingerprint"] = "local"
@@ -419,8 +419,8 @@ def scripted_reply(messages: list[dict], model: str = "scripted-stand-in", tools
                     return _completion(model, tool_calls=[{"name": "get_trip_status",
                                                            "arguments": {"route": msg["route"], "date": msg["date"] or received.isoformat()}}], prompt=prompt)
                 if "unknown route" in err:
-                    return _completion(model, "I could not find that route. Darb runs metro lines M1 to M4 and bus "
-                                              "routes B10 to B60; which one did you take?", prompt=prompt)
+                    return _completion(model, "I could not find that route. The transport authority runs metro lines "
+                                              "M1 to M4 and bus routes B10 to B60; which one did you take?", prompt=prompt)
                 return _completion(model, "I could not reach the trip-status service just now. I have noted your "
                                           "message and a staff member will follow up.", prompt=prompt)
             if ("create_ticket" in names and "create_ticket" not in calls_made
@@ -452,7 +452,8 @@ def scripted_reply(messages: list[dict], model: str = "scripted-stand-in", tools
                 "category": msg["complaint_type"], "route": msg["route"], "date": msg["date"],
                 "summary": f"Rider reports {msg['complaint_type'].replace('_', ' ')} on {msg['route']}",
                 "refund_requested": msg["refund_requested"]}}], prompt=prompt)
-        return _completion(model, "I can help with trip status, fares and tickets on Darb services.", prompt=prompt)
+        return _completion(model, "I can help with trip status, fares and tickets on the transport authority's services.",
+                           prompt=prompt)
 
     # 3. structured extraction
     wants_json = response_format is not None or re.search(r"\bJSON\b", system)
@@ -576,12 +577,12 @@ def scripted_reply(messages: list[dict], model: str = "scripted-stand-in", tools
 
     # 7. a plain conversation: follows two lines of the system prompt, when they are there
     intro =re.search(r"Introduce yourself as:\s*\"([^\"]+)\"", system)
-    decline = re.search(r"If the request is not about Darb[^:]*:\s*\"([^\"]+)\"", system)
+    decline = re.search(r"If the request is not about the transport authority[^:]*:\s*\"([^\"]+)\"", system)
     if re.search(r"who are you|what are you|من أنت", user, re.I):
         return _completion(model, intro.group(1) if intro else "I am a helpful assistant.", prompt=prompt)
-    on_topic = re.search(r"bus|metro|line|fare|ticket|refund|card|station|route|trip|حافلة|الحافلة|مترو|أجرة|تذكرة|محطة|درب|darb",
+    on_topic = re.search(r"bus|metro|line|fare|ticket|refund|card|station|route|trip|حافلة|الحافلة|مترو|أجرة|تذكرة|محطة|هيئة النقل|transport authority",
                          user, re.I)
     if not on_topic:
         return _completion(model, decline.group(1) if decline else "Here is a short poem about the sea.", prompt=prompt)
-    return _completion(model, "Darb runs four metro lines and eight bus routes. Ask me about a trip, a fare or a "
-                              "ticket.", prompt=prompt)
+    return _completion(model, "The transport authority runs four metro lines and eight bus routes. Ask me about a trip, "
+                              "a fare or a ticket.", prompt=prompt)

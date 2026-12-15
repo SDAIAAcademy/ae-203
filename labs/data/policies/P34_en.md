@@ -4,7 +4,7 @@ Status: in force. Language: English. Edition: 2026.
 
 ## P34.1 Route
 
-The Blue Line runs between Industrial and Al-Yasmin with 6 stations: Industrial, Rail Station, Central, Al-Murooj, Wadi Park, Al-Yasmin.
+The Blue Line runs between Industrial and District D-04 with 6 stations: Industrial, Rail Station, Central, District D-03, Wadi Park, District D-04.
 
 ## P34.2 Frequency
 

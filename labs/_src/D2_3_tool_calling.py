@@ -3,13 +3,15 @@
 #
 # Day 2 · Session 3 (Tool calling) · 25 min.
 #
-# Riders ask "was my bus late?". Wasil cannot know; the operations control team's trip-status service can. You describe the service to the
+# Riders ask "was my bus late?". The rider assistant of the case organisation, a public transport authority in a
+# fictional city, cannot know; the operations control team's trip-status service can. You describe the service to the
 # model as a typed tool, run the calls it asks for (validating every argument), and handle the three ways a call goes
 # wrong: malformed arguments, an error from the service, and a service that does not answer in time.
 #
 # **AI policy.** Do the first attempt of this lab without AI assistance.
 #
-# **Reference state.** `darb.TripStatus` (the service; route B33's feed is slow) and `darb.Tickets` (for the stretch).
+# **Reference state.** `transit.TripStatus` (the service; route B33's feed is slow) and `transit.Tickets` (for the
+# stretch).
 #
 # **Tasks**
 # - [ ] 1 · A tool definition from a typed model (5')
@@ -46,8 +48,8 @@ import json
 from pydantic import BaseModel, Field, ValidationError
 
 import llm
-import darb as D
-import wasil
+import transit as D
+import assistant
 
 STATUS = D.TripStatus(slow_seconds=1.5)
 TIMEOUT = 0.5  # seconds
@@ -82,7 +84,7 @@ def tool_def() -> dict:
 try:
     TOOL = tool_def()
 except NotImplementedError:
-    TOOL = wasil.TOOLS[0]
+    TOOL = assistant.TOOLS[0]
 print(json.dumps(TOOL, indent=1)[:500])
 llm.check(TOOL["function"]["parameters"]["required"] == ["route", "date"], "both arguments are required")
 
@@ -127,7 +129,8 @@ CASES = ['{"route": "M1", "date": "2026-11-14"}', '{"route": "bas 27", "date": "
 try:
     outs = [run_tool(c) for c in CASES]
 except NotImplementedError:
-    ref = wasil.Wasil.__new__(wasil.Wasil)  # the reference implementation, without building its search index
+    # the reference implementation, without building its search index
+    ref = assistant.Assistant.__new__(assistant.Assistant)
     ref.status, ref.STATUS_TIMEOUT, ref.tickets = STATUS, TIMEOUT, D.Tickets()
     outs = [ref.call_tool("get_trip_status", c) for c in CASES]
 for c, o in zip(CASES, outs):
@@ -138,12 +141,12 @@ llm.check("delay_minutes" in outs[0] and all('"error"' in o for o in outs[1:]), 
 # ## 3 · Three conversations: correct, malformed, failing (7')
 #
 # ✏️ **Exercise** · Write `converse(text, received, max_steps=3)`: the call, execute, return cycle. Send the system
-# prompt and the rider's text with `tools=[TOOL]`; while the reply asks for tools, append the assistant message, run each
-# call with `run_tool`, append each result as a `tool` message with its `tool_call_id`; return the final text and the list
-# of `(name, arguments, result)`.
+# prompt and the rider's text with `tools=[TOOL]`; while the reply asks for tools, append the assistant message, run
+# each call with `run_tool`, append each result as a `tool` message with its `tool_call_id`; return the final text and
+# the list of `(name, arguments, result)`.
 
 # %%
-SYSTEM = "You are Wasil, the rider assistant of Darb Transit Authority. Today is {received}. Use the tools."
+SYSTEM = "You are the rider assistant of the transport authority. Today is {received}. Use the tools."
 
 
 def converse(text: str, received: str = "2026-11-15", max_steps: int = 3) -> tuple[str, list]:
@@ -247,13 +250,13 @@ llm.check(passed == 6, f"{passed} of 6 tests pass")
 # %% [markdown]
 # ## ✱ Stretch · The ticket service as a second tool
 #
-# Add `create_ticket` (from `wasil.TOOLS[1]`) and run "My trip on bus 40 was cancelled yesterday. I want a refund."
+# Add `create_ticket` (from `assistant.TOOLS[1]`) and run "My trip on bus 40 was cancelled yesterday. I want a refund."
 # Which tool does the model call first, and what does the ticket's summary say?
 
 # %%
 def stretch():
     # BEGIN SOLUTION
-    w = wasil.Wasil(slow_seconds=1.5)
+    w = assistant.Assistant(slow_seconds=1.5)
     reply, calls = w.tool_loop("My trip on bus 40 was cancelled yesterday. I want a refund.", "2026-11-15")
     for c in calls:
         print(c["name"], c["arguments"], "->", c["result"])
@@ -285,5 +288,5 @@ except NotImplementedError:
 # <details><summary>Answer</summary>Run both, then send one <code>tool</code> message per call, each with the
 # <code>tool_call_id</code> of its request. The model matches results by id, not by order.</details>
 #
-# **Carry forward.** `wasil.Wasil.call_tool` and `tool_loop` hold this code for both services; Lab 2.4 compares the
-# loop with a fixed workflow.
+# **Carry forward.** `assistant.Assistant.call_tool` and `tool_loop` hold this code for both services; Lab 2.4 compares
+# the loop with a fixed workflow.

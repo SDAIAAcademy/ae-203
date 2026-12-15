@@ -1,6 +1,7 @@
-"""darb.py: the data and services of Darb Transit Authority, and reference versions of what the labs build.
+"""transit.py: the data and services of the case organisation, a public transport authority in a fictional city,
+and reference versions of what the labs build.
 
-    import darb as D
+    import transit as D
     msgs = D.messages()                         # 300 rider messages with gold labels
     D.TripStatus().get("M1", "2026-11-14")      # the synthetic trip-status service
     D.Tickets().create(...)                     # the synthetic ticket-creation service

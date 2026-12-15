@@ -1,4 +1,5 @@
-"""The policy corpus of Darb Transit Authority, as structured facts in English and Arabic.
+"""The policy corpus of the case organisation, a public transport authority in a fictional city, as structured
+facts in English and Arabic.
 
 prepare_data.py renders every policy into two Markdown pages (English and Arabic) in data/policies/.
 Each policy: id, title (en, ar), sections [(heading_en, heading_ar, text_en, text_ar)].
@@ -7,28 +8,28 @@ Everything here is fictional.
 
 LINES = [
     # id, colour en, colour ar, stations, headway peak, headway off-peak (minutes)
-    ("M1", "Red Line", "الخط الأحمر", ["Al-Nakheel", "University", "King Road", "Central", "Old Souq", "Corniche"], 4, 8),
-    ("M2", "Green Line", "الخط الأخضر", ["Airport", "Exhibition", "Central", "Hospital", "Al-Rawdah", "Stadium"], 5, 10),
-    ("M3", "Blue Line", "الخط الأزرق", ["Industrial", "Rail Station", "Central", "Al-Murooj", "Wadi Park", "Al-Yasmin"], 6, 12),
-    ("M4", "Orange Line", "الخط البرتقالي", ["Harbour", "Fish Market", "Old Souq", "Museum", "Al-Rawdah", "Hills"], 6, 12),
+    ("M1", "Red Line", "الخط الأحمر", ["District D-01", "University", "Road R-01", "Central", "Old Souq", "Corniche"], 4, 8),
+    ("M2", "Green Line", "الخط الأخضر", ["Airport", "Exhibition", "Central", "Hospital", "District D-02", "Stadium"], 5, 10),
+    ("M3", "Blue Line", "الخط الأزرق", ["Industrial", "Rail Station", "Central", "District D-03", "Wadi Park", "District D-04"], 6, 12),
+    ("M4", "Orange Line", "الخط البرتقالي", ["Harbour", "Fish Market", "Old Souq", "Museum", "District D-02", "Hills"], 6, 12),
 ]
 LINE_AR_STATIONS = {
-    "Al-Nakheel": "النخيل", "University": "الجامعة", "King Road": "طريق الملك", "Central": "المحطة المركزية",
+    "District D-01": "الحي D-01", "University": "الجامعة", "Road R-01": "الطريق R-01", "Central": "المحطة المركزية",
     "Old Souq": "السوق القديم", "Corniche": "الكورنيش", "Airport": "المطار", "Exhibition": "المعارض",
-    "Hospital": "المستشفى", "Al-Rawdah": "الروضة", "Stadium": "الملعب", "Industrial": "المدينة الصناعية",
-    "Rail Station": "محطة القطار", "Al-Murooj": "المروج", "Wadi Park": "منتزه الوادي", "Al-Yasmin": "الياسمين",
+    "Hospital": "المستشفى", "District D-02": "الحي D-02", "Stadium": "الملعب", "Industrial": "المدينة الصناعية",
+    "Rail Station": "محطة القطار", "District D-03": "الحي D-03", "Wadi Park": "منتزه الوادي", "District D-04": "الحي D-04",
     "Harbour": "الميناء", "Fish Market": "سوق السمك", "Museum": "المتحف", "Hills": "التلال",
 }
 BUSES = [
     # route, from, to, peak headway, off-peak headway, runs on Friday
-    ("B10", "Central", "Al-Yasmin", 10, 20, True),
+    ("B10", "Central", "District D-04", 10, 20, True),
     ("B12", "University", "Hospital", 12, 24, True),
     ("B21", "Rail Station", "Corniche", 15, 30, True),
     ("B27", "Old Souq", "Hills", 10, 20, True),
     ("B33", "Airport", "Industrial", 20, 40, False),
-    ("B40", "Al-Nakheel", "Stadium", 15, 30, True),
+    ("B40", "District D-01", "Stadium", 15, 30, True),
     ("B51", "Harbour", "Wadi Park", 20, 30, False),
-    ("B60", "Exhibition", "Al-Murooj", 30, 60, True),
+    ("B60", "Exhibition", "District D-03", 30, 60, True),
 ]
 
 # The hand-written policies. Amounts in SAR. Sections: (heading_en, heading_ar, text_en, text_ar).
@@ -41,8 +42,8 @@ CORE = [
          "The network has three zones. Central, Old Souq and University stations are in zone 1; Airport and Industrial are in zone 3.",
          "تنقسم الشبكة إلى ثلاث مناطق. تقع محطات المحطة المركزية والسوق القديم والجامعة في المنطقة 1، ويقع المطار والمدينة الصناعية في المنطقة 3."),
         ("Paying", "طرق الدفع",
-         "Riders pay with a Darb card, a contactless bank card or the Darb app. Cash is accepted only at ticket machines, not on buses.",
-         "يدفع الركاب ببطاقة درب أو ببطاقة مصرفية لا تلامسية أو بتطبيق درب. ولا يُقبل النقد إلا في أجهزة التذاكر، ولا يُقبل داخل الحافلات."),
+         "Riders pay with a travel card, a contactless bank card or the travel app. Cash is accepted only at ticket machines, not on buses.",
+         "يدفع الركاب ببطاقة التنقل أو ببطاقة مصرفية لا تلامسية أو بتطبيق التنقل. ولا يُقبل النقد إلا في أجهزة التذاكر، ولا يُقبل داخل الحافلات."),
     ]),
     ("P02", "Daily and weekly fare caps", "الحد الأعلى للأجرة اليومية والأسبوعية", [
         ("Daily cap", "الحد اليومي",
@@ -71,8 +72,8 @@ CORE = [
          "When a trip is cancelled and the next trip on the same route leaves more than 30 minutes later, the rider's fare for that journey is refunded in full.",
          "إذا أُلغيت رحلة وكانت الرحلة التالية على المسار نفسه بعد أكثر من 30 دقيقة، تُعاد أجرة الراكب عن تلك الرحلة كاملة."),
         ("Taxi costs", "تكلفة سيارات الأجرة",
-         "Darb does not refund taxi or ride-hailing costs.",
-         "لا تعوّض هيئة درب تكاليف سيارات الأجرة أو تطبيقات النقل."),
+         "The transport authority does not refund taxi or ride-hailing costs.",
+         "لا تعوّض هيئة النقل تكاليف سيارات الأجرة أو تطبيقات النقل."),
     ]),
     ("P05", "Concession fares", "الأجور المخفضة", [
         ("Students", "الطلاب",
@@ -150,10 +151,10 @@ CORE = [
          "Appeals are made within 21 days through a penalty-appeal ticket.",
          "يُقدَّم الاعتراض خلال 21 يومًا عبر بلاغ اعتراض على مخالفة."),
     ]),
-    ("P13", "The Darb card", "بطاقة درب", [
+    ("P13", "The travel card", "بطاقة التنقل", [
         ("Getting a card", "الحصول على البطاقة",
-         "A Darb card costs SAR 10 at ticket machines and station offices. The card itself does not expire.",
-         "تبلغ قيمة بطاقة درب 10 ريالات من أجهزة التذاكر ومكاتب المحطات، ولا تنتهي صلاحية البطاقة نفسها."),
+         "A travel card costs SAR 10 at ticket machines and station offices. The card itself does not expire.",
+         "تبلغ قيمة بطاقة التنقل 10 ريالات من أجهزة التذاكر ومكاتب المحطات، ولا تنتهي صلاحية البطاقة نفسها."),
         ("Topping up", "إعادة الشحن",
          "Cards can be topped up with SAR 10 to SAR 500 at machines or in the app.",
          "يمكن شحن البطاقة بمبلغ من 10 إلى 500 ريال من الأجهزة أو التطبيق."),
@@ -177,8 +178,8 @@ CORE = [
          "Complaints can be made through the app, the website, the rider assistant or the contact centre.",
          "يمكن تقديم الشكاوى عبر التطبيق أو الموقع الإلكتروني أو المساعد الذكي للركاب أو مركز الاتصال."),
         ("Response times", "مدة الرد",
-         "Darb acknowledges a complaint within 1 working day and answers within 10 working days.",
-         "تؤكد هيئة درب استلام الشكوى خلال يوم عمل واحد وترد عليها خلال 10 أيام عمل."),
+         "The transport authority acknowledges a complaint within 1 working day and answers within 10 working days.",
+         "تؤكد هيئة النقل استلام الشكوى خلال يوم عمل واحد وترد عليها خلال 10 أيام عمل."),
         ("Escalation", "التصعيد",
          "A rider who is not satisfied can ask for a review by the rider experience manager.",
          "يحق للراكب غير الراضي عن الرد طلب مراجعة من مدير تجربة الركاب."),
@@ -233,8 +234,8 @@ CORE = [
     ]),
     ("P22", "Park and ride", "مواقف اركن واركب", [
         ("Car parks", "المواقف",
-         "Park and ride car parks are at Al-Nakheel, Stadium and Al-Yasmin stations.",
-         "تتوفر مواقف اركن واركب في محطات النخيل والملعب والياسمين."),
+         "Park and ride car parks are at District D-01, Stadium and District D-04 stations.",
+         "تتوفر مواقف اركن واركب في محطات الحي D-01 والملعب والحي D-04."),
         ("Charges", "الرسوم",
          "Parking is free for riders who tap in on the same day; otherwise it costs SAR 20 a day.",
          "المواقف مجانية للركاب الذين يسجلون دخولهم في اليوم نفسه، وإلا فالرسوم 20 ريالًا يوميًا."),
@@ -248,9 +249,9 @@ CORE = [
          "قد تكون محطة الملعب للدخول فقط قبل المباراة وللخروج فقط بعدها."),
     ]),
     ("P24", "Privacy notice", "إشعار الخصوصية", [
-        ("What Darb collects", "ما تجمعه درب",
-         "Darb records card taps, ticket details and messages to the rider assistant to run the service and answer requests.",
-         "تسجل هيئة درب لمسات البطاقات وتفاصيل البلاغات والرسائل الموجهة إلى المساعد الذكي لتشغيل الخدمة والرد على الطلبات."),
+        ("What the transport authority collects", "ما تجمعه هيئة النقل",
+         "The transport authority records card taps, ticket details and messages to the rider assistant to run the service and answer requests.",
+         "تسجل هيئة النقل لمسات البطاقات وتفاصيل البلاغات والرسائل الموجهة إلى المساعد الذكي لتشغيل الخدمة والرد على الطلبات."),
         ("Retention", "مدة الاحتفاظ",
          "Messages to the rider assistant are kept for 90 days, with personal data masked.",
          "تُحفظ الرسائل الموجهة إلى المساعد الذكي لمدة 90 يومًا مع إخفاء البيانات الشخصية."),
@@ -260,11 +261,11 @@ CORE = [
     ]),
     ("P25", "The rider assistant", "المساعد الذكي للركاب", [
         ("What it is", "ما هو",
-         "Wasil is an AI assistant. It answers from Darb's published policies and live trip status, and it can open tickets.",
-         "واصل مساعد يعمل بالذكاء الاصطناعي، يجيب من سياسات درب المنشورة وحالة الرحلات المباشرة، ويمكنه فتح البلاغات."),
+         "The rider assistant is an AI assistant. It answers from the transport authority's published policies and live trip status, and it can open tickets.",
+         "يعمل المساعد الذكي للركاب بالذكاء الاصطناعي، ويجيب من سياسات هيئة النقل المنشورة وحالة الرحلات المباشرة، ويمكنه فتح البلاغات."),
         ("What it does not do", "ما لا يفعله",
-         "Wasil does not approve refunds or cancel penalties; a staff member decides every refund.",
-         "لا يوافق واصل على الاسترداد ولا يلغي المخالفات، ويقرر موظف مختص في كل طلب استرداد."),
+         "The rider assistant does not approve refunds or cancel penalties; a staff member decides every refund.",
+         "لا يوافق المساعد الذكي للركاب على الاسترداد ولا يلغي المخالفات، ويقرر موظف مختص في كل طلب استرداد."),
         ("Talking to a person", "التحدث إلى موظف",
          "Riders can ask for a person at any time; the contact centre answers within 5 minutes on average.",
          "يمكن للركاب طلب التحدث إلى موظف في أي وقت، ويرد مركز الاتصال خلال 5 دقائق في المتوسط."),
@@ -277,7 +278,7 @@ CORE = [
          "Groups of more than 30 must travel outside peak periods.",
          "يجب أن تسافر المجموعات التي يزيد عددها على 30 خارج أوقات الذروة."),
     ]),
-    ("P27", "The Darb app", "تطبيق درب", [
+    ("P27", "The travel app", "تطبيق التنقل", [
         ("Features", "المزايا",
          "The app shows live departures, plans journeys, tops up cards and opens tickets.",
          "يعرض التطبيق المغادرات المباشرة ويخطط الرحلات ويشحن البطاقات ويفتح البلاغات."),
@@ -324,6 +325,6 @@ SUPERSEDED = ("P31", "Refunds for delays (2025 edition, superseded by P03)", "ا
 
 # Parametric pages: one per metro line (P32 to P35), one per bus route (P36 to P43), and one per station
 # (P44 to P60). Their text is written by prepare_data.py from LINES and BUSES.
-STATION_PAGES = ["Central", "Old Souq", "University", "Airport", "Al-Nakheel", "Stadium", "Al-Yasmin", "Hospital",
-                 "Corniche", "Rail Station", "Industrial", "Harbour", "Museum", "Al-Rawdah", "Wadi Park", "King Road",
+STATION_PAGES = ["Central", "Old Souq", "University", "Airport", "District D-01", "Stadium", "District D-04", "Hospital",
+                 "Corniche", "Rail Station", "Industrial", "Harbour", "Museum", "District D-02", "Wadi Park", "Road R-01",
                  "Exhibition"]

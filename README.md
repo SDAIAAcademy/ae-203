@@ -40,14 +40,14 @@ Participants build a bilingual rider assistant for a fictional transit authority
 
 ## Case study
 
-**Darb Transit Authority** (هيئة درب للنقل العام) is a fictional city transport authority with four metro lines and eight bus routes, a trip-status service, a ticket service and 60 policies published in Arabic and English. Participants build **Wasil** (واصل), its rider assistant, one piece per lab: what a request costs, one client for hosted and local models, versioned instructions, retries, typed extraction from 300 rider messages, tool calls, conversations kept by the client, grounded answers with citations and abstention, an evaluation set with a validated grader, prompt examples chosen on that set, and a tested web service.
+The case organisation is a public transport authority in a fictional city (هيئة للنقل العام في مدينة خيالية), with four metro lines and eight bus routes, a trip-status service, a ticket service and 60 policies published in Arabic and English. Participants build its rider assistant (المساعد الذكي للركاب), one piece per lab: what a request costs, one client for hosted and local models, versioned instructions, retries, typed extraction from 300 rider messages, tool calls, conversations kept by the client, grounded answers with citations and abstention, an evaluation set with a validated grader, prompt examples chosen on that set, and a tested web service.
 
 All data is synthetic and generated with a fixed seed by `labs/prepare_data.py`: the messages carry fake names, phone numbers and identity numbers so that the reference assistant's checks have something to catch, one policy page is superseded, and one carries a planted instruction for "automated assistants". `labs/README.md` lists every file.
 
 ## How the course runs
 
 - **Pre-work:** two hours of guided study on HTTP, JSON and tokens, checked by an entry quiz at the start of Day 1.
-- **Teaching days:** four days of four sessions; every session ends in a 25-minute lab on the Darb case. Each lab starts from a supplied reference state and has a solution, so no lab depends on another.
+- **Teaching days:** four days of four sessions; every session ends in a 25-minute lab on the case. Each lab starts from a supplied reference state and has a solution, so no lab depends on another.
 - **Capstone day:** the defence of the capstone repository.
 - **Follow-up task (tracked):** the evaluation set extended to 80 cases and re-run after one change of model.
 
@@ -66,7 +66,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 |---|---|---|---|
 | 1.1 | Day 1 · Session 1 | Tokens and cost for 10,000 messages | [`D1_1_tokens_cost.ipynb`](labs/D1_1_tokens_cost.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_1_tokens_cost.ipynb) |
 | 1.2 | Day 1 · Session 2 | One request, three shapes, one client | [`D1_2_three_shapes.ipynb`](labs/D1_2_three_shapes.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_2_three_shapes.ipynb) |
-| 1.3 | Day 1 · Session 3 | Wasil's instructions as a versioned template | [`D1_3_prompt_versions.ipynb`](labs/D1_3_prompt_versions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_3_prompt_versions.ipynb) |
+| 1.3 | Day 1 · Session 3 | The assistant's instructions as a versioned template | [`D1_3_prompt_versions.ipynb`](labs/D1_3_prompt_versions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_3_prompt_versions.ipynb) |
 | 1.4 | Day 1 · Session 4 | Timeouts, retries and a fallback on one call | [`D1_4_retries.ipynb`](labs/D1_4_retries.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D1_4_retries.ipynb) |
 | 2.1 | Day 2 · Session 1 | Route, date and complaint type as a typed object | [`D2_1_schemas.ipynb`](labs/D2_1_schemas.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_1_schemas.ipynb) |
 | 2.2 | Day 2 · Session 2 | Repair, cap and a human queue | [`D2_2_repair_fallback.ipynb`](labs/D2_2_repair_fallback.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D2_2_repair_fallback.ipynb) |
@@ -79,7 +79,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 4.1 | Day 4 · Session 1 | Forty golden cases | [`D4_1_eval_set.ipynb`](labs/D4_1_eval_set.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb) |
 | 4.2 | Day 4 · Session 2 | A faithfulness grader against labels | [`D4_2_grader.ipynb`](labs/D4_2_grader.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb) |
 | 4.3 | Day 4 · Session 3 | Examples chosen with the evaluation set | [`D4_3_examples.ipynb`](labs/D4_3_examples.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_examples.ipynb) |
-| 4.4 | Day 4 · Session 4 | Wasil as a tested web service | [`D4_4_service.ipynb`](labs/D4_4_service.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb) |
+| 4.4 | Day 4 · Session 4 | The assistant as a tested web service | [`D4_4_service.ipynb`](labs/D4_4_service.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
@@ -88,7 +88,7 @@ An assistant for one of three supplied cases or an approved own case, submitted 
 
 **Submission:** a public GitHub repository with the service, its tests, an evaluation set of at least 40 cases with its run logs and commit history, and a README that reports results from two measured runs, cost per 1,000 requests and known limits. Then an eight-minute defence with four minutes of questions: the participant runs the evaluation, explains a failing case the assessor selects, and predicts the result of one new case the assessor adds.
 
-The three supplied cases, all on the Darb data, and the starter are in `labs/capstone/`. Rubric: working service and tests 25, structured output and tools 20, grounding and abstention 20, evaluation 20, prompt design and stated limits 15.
+The three supplied cases, all on the transport authority's data, and the starter are in `labs/capstone/`. Rubric: working service and tests 25, structured output and tools 20, grounding and abstention 20, evaluation 20, prompt design and stated limits 15.
 
 ## Prerequisites
 

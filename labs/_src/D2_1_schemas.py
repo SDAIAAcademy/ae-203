@@ -3,9 +3,10 @@
 #
 # Day 2 · Session 1 (Schemas for model output) · 25 min.
 #
-# Wasil must turn a rider's message into data the ticket service can use: which route, which day, what kind of
-# complaint, and whether the rider asks for a refund. You write the schema, ask for it, validate each reply, and measure
-# how often the model meets the schema on the first try.
+# The rider assistant of the case organisation, a public transport authority in a fictional city, must turn a rider's
+# message into data the ticket service can use: which route, which day, what kind of complaint, and whether the rider
+# asks for a refund. You write the schema, ask for it, validate each reply, and measure how often the model meets the
+# schema on the first try.
 #
 # **AI policy.** Do the first attempt of this lab without AI assistance.
 #
@@ -48,8 +49,8 @@ import pandas as pd
 from pydantic import BaseModel, Field, ValidationError
 
 import llm
-import darb as D
-import wasil
+import transit as D
+import assistant
 
 SAMPLE = D.messages()[: llm.pick(50, 20)]
 print(llm.describe(), "|", len(SAMPLE), "messages")
@@ -79,7 +80,7 @@ def make_schema():
 try:
     RiderMessage = make_schema()
 except NotImplementedError:
-    RiderMessage = wasil.RiderMessage
+    RiderMessage = assistant.RiderMessage
 print(json.dumps(RiderMessage.model_json_schema())[:300], "...")
 
 
@@ -165,7 +166,7 @@ llm.check(results[0][0] is not None and results[1][0] is None and results[2][0] 
 # %% [markdown]
 # ## 4 · Fifty messages: valid rate and field accuracy (7')
 #
-# Darb's target: **95% valid on the first try**. Below it, Lab 2.2's repair loop is needed.
+# The transport authority's target: **95% valid on the first try**. Below it, Lab 2.2's repair loop is needed.
 #
 # ✏️ **Exercise** · Write `run(sample)`: for each message, `ask`, `parse`, and record one row with the message id,
 # its language, whether the reply was valid, the error, and the number of fields equal to the gold label (out of 4).
@@ -228,7 +229,7 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why does `^B\d{2}$` accept `B٢٧`, and why does that matter for Darb?
+# 1. Why does `^B\d{2}$` accept `B٢٧`, and why does that matter for the transport authority?
 # <details><summary>Answer</summary>The pattern engine counts every Unicode digit as <code>\d</code>; the trip-status
 # service only knows <code>B27</code>, so the call fails later instead of at validation.</details>
 #
@@ -239,4 +240,4 @@ except NotImplementedError:
 # <details><summary>Answer</summary>Not every provider enforces it, and a schema cannot express every rule (a date
 # that is not in the future, a route that exists).</details>
 #
-# **Carry forward.** `wasil.RiderMessage` is the same schema; Lab 2.2 starts from it.
+# **Carry forward.** `assistant.RiderMessage` is the same schema; Lab 2.2 starts from it.

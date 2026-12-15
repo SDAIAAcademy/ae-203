@@ -43,7 +43,7 @@ import re
 import pandas as pd
 
 import llm
-import darb as D
+import transit as D
 
 LABELS = D.load_jsonl("eval/grader_labels.jsonl")
 print(llm.describe(), "|", len(LABELS), "labelled answers |", pd.Series([x["kind"] for x in LABELS]).value_counts().to_dict())
@@ -107,8 +107,9 @@ except NotImplementedError:
 # %% [markdown]
 # ## 3 · Agreement and kappa on 30 labels (6')
 #
-# Agreement is the share of answers where grader and label agree. Kappa corrects for the agreement two raters would reach
-# by chance: `(p_o - p_e) / (1 - p_e)`, where `p_e` is the chance that both say PASS plus the chance that both say FAIL.
+# Agreement is the share of answers where grader and label agree. Kappa corrects for the agreement two raters would
+# reach by chance: `(p_o - p_e) / (1 - p_e)`, where `p_e` is the chance that both say PASS plus the chance that both say
+# FAIL.
 #
 # ✏️ **Exercise** · Write `agreement(labels, verdicts)` that returns agreement, Cohen's kappa, and the confusion counts.
 # Leave unparsed verdicts out and report how many there were.

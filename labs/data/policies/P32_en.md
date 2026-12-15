@@ -4,7 +4,7 @@ Status: in force. Language: English. Edition: 2026.
 
 ## P32.1 Route
 
-The Red Line runs between Al-Nakheel and Corniche with 6 stations: Al-Nakheel, University, King Road, Central, Old Souq, Corniche.
+The Red Line runs between District D-01 and Corniche with 6 stations: District D-01, University, Road R-01, Central, Old Souq, Corniche.
 
 ## P32.2 Frequency
 

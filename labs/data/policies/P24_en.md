@@ -2,9 +2,9 @@
 
 Status: in force. Language: English. Edition: 2026.
 
-## P24.1 What Darb collects
+## P24.1 What the transport authority collects
 
-Darb records card taps, ticket details and messages to the rider assistant to run the service and answer requests.
+The transport authority records card taps, ticket details and messages to the rider assistant to run the service and answer requests.
 
 ## P24.2 Retention
 

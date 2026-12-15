@@ -1,14 +1,14 @@
 # %% [markdown]
-# # Lab 4.4 · Wasil as a tested web service
+# # Lab 4.4 · The assistant as a tested web service
 #
 # Day 4 · Session 4 (Packaging the assistant as a service) · 25 min.
 #
-# Darb's app team will call Wasil over HTTP. They need two endpoints, tests that pass without a network or a key, the
-# settings in one place, and a cost per 1,000 requests they can put in a budget. This is also the shape of your
-# capstone repository.
+# The app team of the case organisation, a public transport authority in a fictional city, will call the rider assistant
+# over HTTP. They need two endpoints, tests that pass without a network or a key, the settings in one place, and a cost
+# per 1,000 requests they can put in a budget. This is also the shape of your capstone repository.
 #
-# **Reference state.** `wasil.Wasil` with all its checks, FastAPI and its `TestClient` (installed with the labs), and
-# the 40 golden cases from Lab 4.1.
+# **Reference state.** `assistant.Assistant` with all its checks, FastAPI and its `TestClient` (installed with the
+# labs), and the 40 golden cases from Lab 4.1.
 #
 # **Tasks**
 # - [ ] 1 · The API: health and ask (6')
@@ -48,8 +48,8 @@ from fastapi.testclient import TestClient
 from pydantic import BaseModel, Field
 
 import llm
-import darb as D
-import wasil
+import transit as D
+import assistant
 
 OUT = Path("artifacts/lab44")
 shutil.rmtree(OUT, ignore_errors=True)
@@ -61,11 +61,11 @@ print(llm.describe())
 # ## 1 · The API: health and ask (6')
 #
 # Two endpoints are enough to start. `GET /health` says the service is up and which provider and model it uses, without
-# calling the model. `POST /ask` takes a rider's message and returns Wasil's answer, its kind, citations and flags; the
-# request and the response are typed, so a bad request is refused before it costs a call.
+# calling the model. `POST /ask` takes a rider's message and returns the assistant's answer, its kind, citations and
+# flags; the request and the response are typed, so a bad request is refused before it costs a call.
 #
 # ✏️ **Exercise** · Write `make_app(w)` that returns a FastAPI app with both endpoints. `Ask.text` has between 1 and
-# 2,000 characters. The response holds no personal data: return Wasil's answer, not the input.
+# 2,000 characters. The response holds no personal data: return the assistant's answer, not the input.
 
 # %%
 class Ask(BaseModel):
@@ -82,8 +82,8 @@ class Reply(BaseModel):
     disclosure: str
 
 
-def make_app(w: wasil.Wasil) -> FastAPI:
-    app = FastAPI(title="Wasil")
+def make_app(w: assistant.Assistant) -> FastAPI:
+    app = FastAPI(title="Rider assistant")
     # BEGIN SOLUTION
     @app.get("/health")
     def health() -> dict:
@@ -100,7 +100,7 @@ def make_app(w: wasil.Wasil) -> FastAPI:
 
 # %%
 try:
-    client = TestClient(make_app(wasil.Wasil()))
+    client = TestClient(make_app(assistant.Assistant()))
     print(client.get("/health").json())
     r = client.post("/ask", json={"text": "What is the daily fare cap for card payments?", "received": "2026-11-15"})
     print(r.status_code, r.json())
@@ -156,7 +156,7 @@ SUITE = [c for c in GOLDEN if c["category"] in ("tool_use", "grounded")][:12]
 try:
     rec = Recorder(TAPE, "record")
     llm.complete = rec
-    w = wasil.Wasil()
+    w = assistant.Assistant()
     RECORDED = [w.answer(c["input"], c["received"])["answer"] for c in SUITE]
     rec.save()
     print(len(rec.tape), "responses recorded for", len(SUITE), "cases")
@@ -187,7 +187,7 @@ def run_tests() -> dict:
     replay = Recorder(TAPE, "replay")
     llm.complete = replay
     try:
-        app = TestClient(make_app(wasil.Wasil()))
+        app = TestClient(make_app(assistant.Assistant()))
         # BEGIN SOLUTION
         results["health without the model"] = app.get("/health").status_code == 200
         got = [app.post("/ask", json={"text": c["input"], "received": c["received"]}).json()["answer"] for c in SUITE]
@@ -224,7 +224,7 @@ except (NotImplementedError, AttributeError):
 # %%
 try:
     llm.complete = Recorder(TAPE, "replay")  # a model call here would raise KeyError
-    bad = TestClient(make_app(wasil.Wasil())).post("/ask", content='{"text": "Was B27 late?"',
+    bad = TestClient(make_app(assistant.Assistant())).post("/ask", content='{"text": "Was B27 late?"',
                                                     headers={"Content-Type": "application/json"})
     first = bad.json()["detail"][0]
     print(bad.status_code, first["type"], "|", first["msg"])
@@ -242,9 +242,9 @@ finally:
 # threshold) belong in one place, read from the environment, with defaults that are safe. The cost per 1,000 requests
 # comes from **measured** token use on a realistic mix of requests, not from one example.
 #
-# ✏️ **Exercise** · Write `Settings.from_env()` and `cost_per_1000(prices)`: run the 40 golden cases through Wasil,
-# take the mean input and output tokens **per request** (a request may make several model calls) from `llm.LEDGER`, and
-# return the cost of 1,000 requests at each example price.
+# ✏️ **Exercise** · Write `Settings.from_env()` and `cost_per_1000(prices)`: run the 40 golden cases through the
+# assistant, take the mean input and output tokens **per request** (a request may make several model calls) from
+# `llm.LEDGER`, and return the cost of 1,000 requests at each example price.
 
 # %%
 EXAMPLE_PRICES = {"small open-weight model": (0.10, 0.40), "large frontier model": (3.00, 15.00)}  # per 1M tokens, examples
@@ -260,18 +260,18 @@ class Settings(BaseModel):
     def from_env(cls) -> "Settings":
         # BEGIN SOLUTION
         return cls(provider=os.getenv("LLM_PROVIDER", llm.PROVIDER), model=os.getenv("LLM_MODEL", llm.MODEL),
-                   status_timeout=float(os.getenv("WASIL_STATUS_TIMEOUT", "1.0")),
-                   abstain_below=float(os.getenv("WASIL_ABSTAIN_BELOW", "7.0")))
+                   status_timeout=float(os.getenv("ASSISTANT_STATUS_TIMEOUT", "1.0")),
+                   abstain_below=float(os.getenv("ASSISTANT_ABSTAIN_BELOW", "7.0")))
         # END SOLUTION
 
 
 def cost_per_1000(prices: dict) -> dict:
     # BEGIN SOLUTION
     llm.LEDGER.reset()
-    w = wasil.Wasil()
+    w = assistant.Assistant()
     for c in GOLDEN:
         if c["category"] == "extraction":
-            wasil.extract(c["input"], c["received"])
+            assistant.extract(c["input"], c["received"])
         else:
             w.answer(c["input"], c["received"])
     n = len(GOLDEN)
@@ -306,8 +306,8 @@ def stretch():
     # BEGIN SOLUTION
     import urllib.request
     (OUT / "service.py").write_text(
-        "import os, sys\nsys.path.insert(0, os.environ['LABS_DIR'])\nimport wasil\n"
-        "from fastapi import FastAPI\napp = FastAPI()\nw = wasil.Wasil()\n"
+        "import os, sys\nsys.path.insert(0, os.environ['LABS_DIR'])\nimport assistant\n"
+        "from fastapi import FastAPI\napp = FastAPI()\nw = assistant.Assistant()\n"
         "@app.get('/health')\ndef health():\n    return {'status': 'ok'}\n"
         "@app.post('/ask')\ndef ask(body: dict):\n    out = w.answer(body['text'])\n"
         "    return {'answer': out['answer'], 'citations': out['citations']}\n", encoding="utf-8")
@@ -352,7 +352,7 @@ except NotImplementedError:
 # <details><summary>Answer</summary>Requests differ: complaints make several calls, questions one; only a realistic
 # mix gives a number a budget can use.</details>
 #
-# 4. The app team's client sends `{"text": "Where is my card?", }` (a trailing comma). What should Wasil answer, and
+# 4. The app team's client sends `{"text": "Where is my card?", }` (a trailing comma). What should the assistant answer, and
 # what should the client do next?
 # <details><summary>Answer</summary>A 4xx status (FastAPI answers 422 with type <code>json_invalid</code>; 400 is the
 # general status for a malformed request), with a body that names the problem. The client fixes the request and does

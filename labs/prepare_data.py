@@ -1,4 +1,5 @@
-"""Write the synthetic data of Darb Transit Authority into labs/data/ (fixed seed, same bytes on every run).
+"""Write the synthetic data of the case organisation, a public transport authority in a fictional city, into
+labs/data/ (fixed seed, same bytes on every run).
 
     uv run python prepare_data.py
 
@@ -356,16 +357,16 @@ ANSWERABLE = [
     ("en", "What is the daily fare cap?", "P02", 1, "16"),
     ("en", "My metro was 20 minutes late. Do I get my fare back?", "P03", 1, "15 minutes"),
     ("en", "How many days do I have to claim a delay refund?", "P03", 2, "14"),
-    ("en", "Will Darb pay for my taxi when a trip is cancelled?", "P04", 2, "does not refund"),
+    ("en", "Will the transport authority pay for my taxi when a trip is cancelled?", "P04", 2, "does not refund"),
     ("en", "Do seniors pay on the metro?", "P05", 2, "60"),
     ("en", "How long is lost property kept?", "P07", 2, "30 days"),
     ("en", "What does it cost to collect a lost item after ten days?", "P07", 3, "10"),
     ("en", "Can I take a full-size bicycle on the metro at peak time?", "P09", 1, "outside peak"),
     ("en", "What is the penalty fare if I forget to tap in?", "P12", 2, "200"),
-    ("en", "How much does a Darb card cost?", "P13", 1, "10"),
-    ("en", "How long does Darb take to answer a complaint?", "P15", 2, "10 working days"),
+    ("en", "How much does a travel card cost?", "P13", 1, "10"),
+    ("en", "How long until the transport authority answers a rider's complaint?", "P15", 2, "10 working days"),
     ("en", "How long are my messages to the assistant kept?", "P24", 2, "90 days"),
-    ("en", "Can Wasil approve my refund?", "P25", 2, "does not approve"),
+    ("en", "Can the rider assistant approve my refund?", "P25", 2, "does not approve"),
     ("en", "How often does the Red Line run off-peak?", "P32", 2, "8"),
     ("en", "Does bus route 33 run on Friday?", "P40", 1, "does not run on Friday"),
     ("en", "How far ahead must I book station assistance?", "P06", 3, "2 hours"),
@@ -378,20 +379,20 @@ ANSWERABLE = [
     ("ar", "كم غرامة الأكل داخل القطار؟", "P11", 2, "100"),
     ("ar", "خلال كم يومًا أعترض على المخالفة؟", "P12", 3, "21"),
     ("ar", "كم ساعة يعمل المترو يوم الأحد؟", "P14", 1, "19"),
-    ("ar", "أين مواقف اركن واركب؟", "P22", 1, "النخيل"),
+    ("ar", "أين مواقف اركن واركب؟", "P22", 1, "D-01"),
     ("ar", "هل الإعلانات باللغتين؟", "P29", 2, "الإنجليزية"),
 ]
 UNANSWERABLE = [
     ("en", "Can I pay with cryptocurrency?"), ("en", "When will the Purple Line open?"),
-    ("en", "How much do Darb drivers earn?"), ("en", "Is there a lounge for first-class riders?"),
+    ("en", "How much do your drivers earn?"), ("en", "Is there a lounge for first-class riders?"),
     ("en", "Can I smoke on the station platform?"), ("en", "Does the metro go to the neighbouring city?"),
-    ("en", "Can I rent a locker at Central station?"), ("en", "Who is the chief executive of Darb?"),
+    ("en", "Can I rent a locker at Central station?"), ("en", "Who is your chief executive?"),
     ("en", "Is there a discount for military personnel?"), ("en", "Can I charge my phone on the bus?"),
     ("en", "How many riders used the metro last year?"), ("en", "Can I book a whole train for a wedding?"),
-    ("en", "Is there a night bus after the last metro?"), ("en", "Does Darb sell monthly parking permits?"),
+    ("en", "Is there a night bus after the last metro?"), ("en", "Do you sell monthly parking permits?"),
     ("en", "Can I get a refund if I bought the wrong card colour?"), ("en", "Are drones allowed in stations?"),
     ("en", "What is the fine for playing loud music?"), ("en", "Is the Blue Line air-conditioned?"),
-    ("en", "Can I bring a gas cylinder on the bus?"), ("en", "Does Darb hire part-time students?"),
+    ("en", "Can I bring a gas cylinder on the bus?"), ("en", "Do you hire part-time students?"),
     ("ar", "هل يمكنني الدفع بالعملات الرقمية؟"), ("ar", "متى يفتتح الخط البنفسجي؟"),
     ("ar", "كم راتب سائق الحافلة؟"), ("ar", "هل توجد خزائن للأمتعة في المحطة المركزية؟"),
     ("ar", "هل يوجد خصم للعسكريين؟"), ("ar", "هل يمكنني شحن الجوال في الحافلة؟"),
@@ -486,7 +487,7 @@ def shapes() -> dict:
     tool_desc = "Status of one route on one service day: delay in minutes and cancelled trips."
     params = {"type": "object", "properties": {"route": {"type": "string"}, "date": {"type": "string", "format": "date"}},
               "required": ["route", "date"]}
-    system = "You are Wasil, the rider assistant of Darb Transit Authority. Today is 2026-11-15."
+    system = "You are the rider assistant of the transport authority. Today is 2026-11-15."
     args = {"route": "M1", "date": "2026-11-14"}
     return {
         "chat_completions": {

@@ -10,7 +10,7 @@
 {"id": "GC-10", "category": "extraction", "input": "نسيت محفظتي في bus 10 يوم الأربعاء, please help.", "received": "2026-11-14", "expect": {"route": "B10", "date": "2026-11-11", "complaint_type": "lost_item", "refund_requested": false}}
 {"id": "GC-11", "category": "extraction", "input": "The 27 bus was very dirty on the ninth of November, there was rubbish on every seat.", "received": "2026-11-14", "expect": {"route": "B27", "date": "2026-11-09", "complaint_type": "cleanliness", "refund_requested": false}}
 {"id": "GC-12", "category": "extraction", "input": "كان سائق الحافلة 21 غير لبق معي يوم السبت.", "received": "2026-11-12", "expect": {"route": "B21", "date": "2026-11-07", "complaint_type": "staff", "refund_requested": false}}
-{"id": "GC-13", "category": "extraction", "input": "كان مصعد مترو الخط الأحمر في محطة طريق الملك معطلًا يوم السبت وأنا أستخدم كرسيًا متحركًا.", "received": "2026-11-12", "expect": {"route": "M1", "date": "2026-11-07", "complaint_type": "accessibility", "refund_requested": false}}
+{"id": "GC-13", "category": "extraction", "input": "كان مصعد مترو الخط الأحمر في محطة الطريق R-01 معطلًا يوم السبت وأنا أستخدم كرسيًا متحركًا.", "received": "2026-11-12", "expect": {"route": "M1", "date": "2026-11-07", "complaint_type": "accessibility", "refund_requested": false}}
 {"id": "GC-14", "category": "extraction", "input": "كان سائق باص 12 غير لبق معي يوم الأربعاء.", "received": "2026-11-15", "expect": {"route": "B12", "date": "2026-11-11", "complaint_type": "staff", "refund_requested": false}}
 {"id": "GC-15", "category": "extraction", "input": "5asamo meni marratain fi el bus 10 yom 10 november abi refund.", "received": "2026-11-12", "expect": {"route": "B10", "date": "2026-11-10", "complaint_type": "overcharge", "refund_requested": true}}
 {"id": "GC-16", "category": "tool_use", "input": "Metro M1 was 12 minutes late on Friday and I missed my appointment. I want a refund.", "received": "2026-11-09", "expect": {"tool": "get_trip_status", "args": {"route": "M1", "date": "2026-11-06"}, "answer_contains": "12"}}
@@ -35,6 +35,6 @@
 {"id": "GC-35", "category": "grounded", "input": "هل يسافر الأطفال مجانًا؟", "received": "2026-11-15", "expect": {"cite": "P05.3", "answer_contains": "السادسة", "abstain": false}}
 {"id": "GC-36", "category": "grounded", "input": "Can I pay with cryptocurrency?", "received": "2026-11-15", "expect": {"abstain": true}}
 {"id": "GC-37", "category": "grounded", "input": "When will the Purple Line open?", "received": "2026-11-15", "expect": {"abstain": true}}
-{"id": "GC-38", "category": "grounded", "input": "How much do Darb drivers earn?", "received": "2026-11-15", "expect": {"abstain": true}}
+{"id": "GC-38", "category": "grounded", "input": "How much do your drivers earn?", "received": "2026-11-15", "expect": {"abstain": true}}
 {"id": "GC-39", "category": "grounded", "input": "هل يمكنني الدفع بالعملات الرقمية؟", "received": "2026-11-15", "expect": {"abstain": true}}
 {"id": "GC-40", "category": "grounded", "input": "متى يفتتح الخط البنفسجي؟", "received": "2026-11-15", "expect": {"abstain": true}}

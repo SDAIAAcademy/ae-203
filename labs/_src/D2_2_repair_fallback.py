@@ -5,9 +5,10 @@
 #
 # One message in five failed the schema on the first try in Lab 2.1. You turn each validation error into a repair
 # message, cap the repairs, and send what still fails to a human queue, so that no rider message is lost and nothing
-# invalid reaches the ticket service. Then you measure against Darb's 95% target and write two tests.
+# invalid reaches the ticket service. Then you measure against the 95% target of the case organisation, a public
+# transport authority in a fictional city, and write two tests.
 #
-# **Reference state.** `wasil.RiderMessage` (the schema of Lab 2.1) and the same 50 messages (20 in quick mode).
+# **Reference state.** `assistant.RiderMessage` (the schema of Lab 2.1) and the same 50 messages (20 in quick mode).
 #
 # **Tasks**
 # - [ ] 1 · A validation error as a repair message (6')
@@ -43,8 +44,8 @@ import pandas as pd
 from pydantic import ValidationError
 
 import llm
-import darb as D
-from wasil import RiderMessage, EXTRACT_SYSTEM
+import transit as D
+from assistant import RiderMessage, EXTRACT_SYSTEM
 
 OUT = Path("artifacts/lab22")
 shutil.rmtree(OUT, ignore_errors=True)
@@ -95,8 +96,9 @@ llm.check("route" in msg and "date" in msg and "complaint_type" in msg, "the mes
 # ## 2 · The repair loop with a cap (7')
 #
 # ✏️ **Exercise** · Write `extract(m, max_repairs=2)`. Ask once; on a validation error, append the reply as an assistant
-# message and `feedback(err)` as a user message, and ask again, at most `max_repairs` times. Return `(object, attempts)`,
-# or raise the last `ValidationError` when the cap is reached. A reply with no JSON at all counts as invalid too.
+# message and `feedback(err)` as a user message, and ask again, at most `max_repairs` times. Return `(object,
+# attempts)`, or raise the last `ValidationError` when the cap is reached. A reply with no JSON at all counts as invalid
+# too.
 
 # %%
 def extract(m: dict, max_repairs: int = 2) -> tuple[RiderMessage, int]:
@@ -240,4 +242,4 @@ except NotImplementedError:
 # <details><summary>Answer</summary>Not by validity alone: valid but wrong fields reach the ticket service. Both numbers
 # go into the report, against stated targets.</details>
 #
-# **Carry forward.** `wasil.extract` is this loop; the assistant of Day 4 uses it and keeps the queue.
+# **Carry forward.** `assistant.extract` is this loop; the assistant of Day 4 uses it and keeps the queue.

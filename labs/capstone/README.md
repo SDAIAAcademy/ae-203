@@ -1,6 +1,6 @@
 # Capstone: an assistant you can defend
 
-You build one assistant on Darb's data, behind a tested web API. You measure it twice, and you defend it live. It is
+You build one assistant on the data of the case organisation, a public transport authority in a fictional city, behind a tested web API. You measure it twice, and you defend it live. It is
 the work of Labs 4.1 to 4.4, finished and extended to one of the three cases below. You can also bring a case of your
 own if the trainer approves it.
 
@@ -21,7 +21,7 @@ case the assessor picks, and you predict the result of one new case the assessor
 
 ## The three cases
 
-All three use the Darb data in `labs/data/` and the helpers in `labs/` (`llm.py`, `darb.py`, `wasil.py`).
+All three use the transport authority's data in `labs/data/` and the helpers in `labs/` (`llm.py`, `transit.py`, `assistant.py`).
 
 ### A · Fares and refunds assistant
 
@@ -63,7 +63,7 @@ bilingual notice from the network status of a day, for a person to approve.
 
 It has to involve structured output, at least one tool and grounded answers on a corpus you are allowed to use and
 publish. Bring a one-paragraph description and a sample of the data to the trainer by the end of Day 4. Never put
-personal or classified data in a public repository: use synthetic data the way Darb's data is synthetic.
+personal or classified data in a public repository: use synthetic data the way the transport authority's data is synthetic.
 
 ## The starter
 
@@ -84,7 +84,7 @@ uv run pytest capstone/starter/tests -q               # the tests
 uv run uvicorn service:app --app-dir capstone/starter # the service on http://127.0.0.1:8000
 ```
 
-To start your repository, copy `starter/` together with `llm.py`, `darb.py`, `wasil.py`, `pyproject.toml` and `data/`
+To start your repository, copy `starter/` together with `llm.py`, `transit.py`, `assistant.py`, `pyproject.toml` and `data/`
 into a new folder. The starter finds the helpers next to it or two folders up. Then replace the reference assistant
 with yours, one step at a time, and run the evaluation after each step.
 

@@ -8,7 +8,7 @@ Complaints can be made through the app, the website, the rider assistant or the 
 
 ## P15.2 Response times
 
-Darb acknowledges a complaint within 1 working day and answers within 10 working days.
+The transport authority acknowledges a complaint within 1 working day and answers within 10 working days.
 
 ## P15.3 Escalation
 

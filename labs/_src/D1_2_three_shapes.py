@@ -3,9 +3,10 @@
 #
 # Day 1 · Session 2 (Three API shapes, one interface) · 25 min.
 #
-# The same question to Wasil ("Was the Red Line late yesterday?", with one tool) is written for the three main API
-# shapes: Chat Completions, Responses and Messages. You read where each shape puts the same things, fill the
-# comparison table, then send one request to a hosted and to a local endpoint through one client.
+# The same question to the rider assistant of the case organisation, a public transport authority in a fictional city
+# ("Was the Red Line late yesterday?", with one tool) is written for the three main API shapes: Chat Completions,
+# Responses and Messages. You read where each shape puts the same things, fill the comparison table, then send one
+# request to a hosted and to a local endpoint through one client.
 #
 # **Reference state.** Recorded requests and responses in `data/reference/shapes.json` and the reference table in
 # `data/reference/comparison.json` (open it only to check yourself in step 3). The local endpoint is the course's
@@ -42,7 +43,7 @@ sys.path.insert(0, os.getcwd())
 import json
 import pandas as pd
 import llm
-import darb as D
+import transit as D
 
 SHAPES = json.loads((D.DATA / "reference" / "shapes.json").read_text(encoding="utf-8"))
 print(llm.describe())
@@ -165,8 +166,8 @@ llm.check(right == 21, f"{right} of 21 cells name the reference's field")
 # %%
 base = llm.serve_local(8765)
 print("local endpoint:", base)
-REQUEST = [{"role": "system", "content": "You are Wasil, the rider assistant of Darb Transit Authority. "
-                                         'Introduce yourself as: "I am Wasil, Darb\'s AI assistant."'},
+REQUEST = [{"role": "system", "content": "You are the rider assistant of the transport authority. "
+                                         'Introduce yourself as: "I am the transport authority\'s AI assistant."'},
            {"role": "user", "content": "Who are you?"}]
 
 
@@ -239,10 +240,10 @@ except NotImplementedError:
 # is the same, the behaviour is not. Evaluate it (Day 4) before switching.</details>
 #
 # 4. A reply comes back with `finish_reason` "length" and `completion_tokens` equal to the `max_tokens` you sent. Was
-# the input too long for the model?
-# <details><summary>Answer</summary>No: the model answered and stopped at your output limit, so the reply is cut off.
-# An input too long for the context window is refused with an error status (a 400 on the APIs that document it) and no reply at all. Raise the limit or ask for
-# a shorter answer, and never parse a cut-off reply as complete.</details>
+# the input too long for the model? <details><summary>Answer</summary>No: the model answered and stopped at your output
+# limit, so the reply is cut off. An input too long for the context window is refused with an error status (a 400 on the
+# APIs that document it) and no reply at all. Raise the limit or ask for a shorter answer, and never parse a cut-off
+# reply as complete.</details>
 #
 # **Carry forward.** Every later lab calls models through `llm.complete`, so switching provider is one setting in
 # `labs/.env`.

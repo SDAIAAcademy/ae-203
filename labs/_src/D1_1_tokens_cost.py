@@ -3,9 +3,10 @@
 #
 # Day 1 · Session 1 (Tokens, context and cost) · 25 min.
 #
-# Darb Transit Authority expects about 10,000 rider messages a day for Wasil, in Arabic, English, Arabizi and a mix.
-# Before choosing a model, count what a message costs in tokens, and turn that into a daily cost and a latency.
-# This lab needs no model call: the tokens are counted on your laptop with an open tokenizer.
+# The case organisation, a public transport authority in a fictional city, expects about 10,000 rider messages a day for
+# its rider assistant, in Arabic, English, Arabizi and a mix. Before choosing a model, count what a message costs in
+# tokens, and turn that into a daily cost and a latency. This lab needs no model call: the tokens are counted on your
+# laptop with an open tokenizer.
 #
 # **Reference state.** The 300 synthetic rider messages in `data/messages.jsonl` and the policy pages. Nothing else.
 #
@@ -36,7 +37,7 @@ sys.path.insert(0, os.getcwd())
 import json
 import pandas as pd
 import llm
-import darb as D
+import transit as D
 
 MSGS = D.messages()
 print(len(MSGS), "messages |", llm.count_tokens("Was the Red Line late yesterday?"), "tokens in a short question")
@@ -107,17 +108,18 @@ llm.check(ratio > 1, "the same content costs more tokens in Arabic")
 # %% [markdown]
 # ## 3 · What one request really sends (5')
 #
-# A request is never just the rider's message. Wasil also sends its instructions and its tool definitions, every time.
+# A request is never just the rider's message. The assistant also sends its instructions and its tool definitions, every
+# time.
 #
 # ✏️ **Exercise** · Write `request_tokens(message)` that returns a dict with the tokens of `SYSTEM`, of `TOOLS`
 # (as JSON), of the message, and their total.
 
 # %%
-from wasil import TOOLS
+from assistant import TOOLS
 
-SYSTEM = ("You are Wasil, the rider assistant of Darb Transit Authority. Today is 2026-11-15. Answer only from Darb's "
-          "policies and the trip-status service. Never promise a refund: staff decide refunds. Tell riders they are "
-          "talking to an AI assistant.")
+SYSTEM = ("You are the rider assistant of the transport authority. Today is 2026-11-15. Answer only from the "
+          "transport authority's policies and the trip-status service. Never promise a refund: staff decide refunds. "
+          "Tell riders they are talking to an AI assistant.")
 
 
 def request_tokens(message: str) -> dict:

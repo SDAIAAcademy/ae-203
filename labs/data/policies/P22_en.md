@@ -4,7 +4,7 @@ Status: in force. Language: English. Edition: 2026.
 
 ## P22.1 Car parks
 
-Park and ride car parks are at Al-Nakheel, Stadium and Al-Yasmin stations.
+Park and ride car parks are at District D-01, Stadium and District D-04 stations.
 
 ## P22.2 Charges
 

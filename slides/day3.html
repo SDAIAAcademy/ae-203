@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Ask the room: when Wasil answers "claims are made within 14 days", how would a rider check it? The answer today: a citation to section P03.2, checked by code before the rider sees it.</p></aside>
+  <aside class="notes"><p>Ask the room: when the rider assistant of the case organisation, a public transport authority in a fictional city, answers "claims are made within 14 days", how would a rider check it? The answer today: a citation to section P03.2, checked by code before the rider sees it.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
@@ -10,7 +10,7 @@
   <div class="kicker">Review of Day 2</div>
   <h2>Where does the refund rule belong?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">P03.1 says a bus journey 25 or more minutes late earns a refund. Wasil has the trip status from the tool. Who should decide that a ticket is marked refund-eligible?</p>
+    <p class="lead">P03.1 says a bus journey 25 or more minutes late earns a refund. The assistant has the trip status from the tool. Who should decide that a ticket is marked refund-eligible?</p>
     <div class="opts">
       <div class="opt" data-why="Treats a fixed written rule as a judgement call; the model may apply it differently each time">The model, from the policy text in its prompt</div>
       <div class="opt" data-why="Confuses eligibility with approval; staff approve refunds, eligibility is a fixed rule">The rider, by asking for a refund</div>
@@ -61,13 +61,13 @@
   <h2>Every turn sends every earlier turn again: the input grows each turn</h2>
   <table class="t small">
     <tr><th>Turn</th><th>1</th><th>2</th><th>3</th><th>5</th><th>10</th><th>Total, 10 turns</th></tr>
-    <tr><td>Input tokens</td><td>86</td><td>162</td><td>242</td><td>404</td><td>807</td><td>4,452</td></tr>
+    <tr><td>Input tokens</td><td>82</td><td>158</td><td>238</td><td>400</td><td>803</td><td>4,412</td></tr>
   </table>
   <div class="cols cols-2 mt-s">
-    <div class="stat"><div class="big">4,452</div><div class="lbl">input tokens for one 10-turn conversation</div></div>
-    <div class="stat"><div class="big">860</div><div class="lbl">for the same ten questions asked one at a time</div></div>
+    <div class="stat"><div class="big">4,412</div><div class="lbl">input tokens for one 10-turn conversation</div></div>
+    <div class="stat"><div class="big">820</div><div class="lbl">for the same ten questions asked one at a time</div></div>
   </div>
-  <aside class="notes"><p>Counted with the open tokenizer on the stand-in's requests. Turn n sends about n times turn 1, so the total grows with the square of the length. Two more effects of long histories: the conversation can outgrow the context window (the 400 of Day 1), and an early instruction gets buried among many turns. Ask: which of Wasil's conversations are long? Disputes, usually: the ones that matter most.</p></aside>
+  <aside class="notes"><p>Counted with the open tokenizer on the stand-in's requests. Turn n sends about n times turn 1, so the total grows with the square of the length. Two more effects of long histories: the conversation can outgrow the context window (the 400 of Day 1), and an early instruction gets buried among many turns. Ask: which of the assistant's conversations are long? Disputes, usually: the ones that matter most.</p></aside>
 </section>
 
 <section class="slide" id="provider-side-state" data-label="Provider state" data-lo="LO1">
@@ -94,7 +94,7 @@
       <div class="ev final"><b>trimmed + state</b>For B27 on 2026-11-12: ...</div>
     </div>
     <div class="stack">
-      <div class="stat"><div class="big">47%</div><div class="lbl">fewer input tokens over the ten turns: 2,373 against 4,452</div></div>
+      <div class="stat"><div class="big">47%</div><div class="lbl">fewer input tokens over the ten turns: 2,333 against 4,412</div></div>
       <div class="card c-teal flat"><h4>Whole turns only</h4><p class="small mb0">Never keep a reply without the message it answers.</p></div>
     </div>
   </div>
@@ -114,7 +114,7 @@
     <li>Two riders, two ids: each follow-up is answered from its own conversation.</li>
     <li>A stored conversation is a rider record: it needs an owner and a retention period.</li>
   </ul>
-  <aside class="notes"><p>The lab's store is a dictionary; a service uses a database or a cache keyed the same way, with the id sent by the app. The lab expires conversations untouched for 30 days as an example; the right period is Darb's decision under the Personal Data Protection Law, and AE-207 implements retention duties in code.</p><p>Sources: Personal Data Protection Law.</p></aside>
+  <aside class="notes"><p>The lab's store is a dictionary; a service uses a database or a cache keyed the same way, with the id sent by the app. The lab expires conversations untouched for 30 days as an example; the right period is the transport authority's decision under the Personal Data Protection Law, and AE-207 implements retention duties in code.</p><p>Sources: Personal Data Protection Law.</p></aside>
 </section>
 
 <section class="slide" id="test-follow-ups" data-label="Test turns" data-lo="LO1 LO5">
@@ -131,9 +131,9 @@
 
 <section class="slide" id="check-history" data-label="Checkpoint" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
-  <h2>Why did Wasil forget the bus?</h2>
+  <h2>Why did the assistant forget the bus?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">A rider writes "the 27 bus was late yesterday", then "and on Thursday?". Wasil's second reply asks which route. The code sends the system prompt and the latest message with each call. What is the fix?</p>
+    <p class="lead">A rider writes "the 27 bus was late yesterday", then "and on Thursday?". The assistant's second reply asks which route. The code sends the system prompt and the latest message with each call. What is the fix?</p>
     <div class="opts">
       <div class="opt" data-why="The model keeps nothing between calls, whatever its window size">Use a model with a larger context window</div>
       <div class="opt" data-ok>Send the earlier turns, or the facts they established, with each call</div>
@@ -197,7 +197,7 @@ Claims are made within 14 days...</code></pre>
     <tr><td>الحافلة ٢٧</td><td>الحافله 27</td><td>Arabic-Indic digits as Western digits</td></tr>
   </table>
   <div class="callout warn mt"><b>The query too.</b> A normalised index and a raw query still disagree.</div>
-  <aside class="notes"><p>darb.normalise does this for the provided searches. Normalisation is for matching only: the passage shown to the model and quoted to the rider keeps its original spelling. Stemming Arabic is harder (prefixes such as "ال" and "و"); the character vectors of the next slides soften that without a stemmer.</p></aside>
+  <aside class="notes"><p>transit.normalise does this for the provided searches. Normalisation is for matching only: the passage shown to the model and quoted to the rider keeps its original spelling. Stemming Arabic is harder (prefixes such as "ال" and "و"); the character vectors of the next slides soften that without a stemmer.</p></aside>
 </section>
 
 <section class="slide" id="measure-search" data-label="Measure" data-lo="LO4">
@@ -218,7 +218,7 @@ Claims are made within 14 days...</code></pre>
   <table class="t small">
     <tr><th>Search</th><th>How it ranks</th><th>hit@1</th><th>hit@5</th><th>MRR</th></tr>
     <tr><td>BM25</td><td>query words in the chunk: rare words count more, repeats less</td><td>0.90</td><td>0.97</td><td>0.92</td></tr>
-    <tr><td>Vectors</td><td>character 3- to 5-gram profiles, cosine similarity</td><td>0.90</td><td>0.97</td><td>0.93</td></tr>
+    <tr><td>Vectors</td><td>character 3- to 5-gram profiles, cosine similarity</td><td>0.93</td><td>0.97</td><td>0.95</td></tr>
     <tr><td>Hybrid</td><td>both rankings fused: each adds 1 / (60 + rank)</td><td>0.93</td><td>0.97</td><td>0.94</td></tr>
   </table>
   <div class="callout note mt-s"><b>The lab's vectors are a stand-in.</b> They match spelling ("استرداد" in "الاسترداد"), not meaning; learned embeddings match meaning, with the same interface.</div>
@@ -231,7 +231,7 @@ Claims are made within 14 days...</code></pre>
   <table class="t">
     <tr><th>hit@1</th><th>English (20)</th><th>Arabic (10)</th></tr>
     <tr><td>BM25</td><td>0.90</td><td>0.90</td></tr>
-    <tr><td>Vectors</td><td>0.85</td><td>1.00</td></tr>
+    <tr><td>Vectors</td><td>0.90</td><td>1.00</td></tr>
     <tr><td>Hybrid</td><td>0.95</td><td>0.90</td></tr>
   </table>
   <aside class="notes"><p>Vectors did best on Arabic, where prefixes defeat exact keyword matching; the hybrid did best on English. With ten Arabic questions, one question is 0.10: grow the Arabic set before deciding on this basis. That is a finding to report, not hide.</p></aside>
@@ -245,17 +245,17 @@ Claims are made within 14 days...</code></pre>
       <div class="ev user"><b>QA-05</b>My metro was 20 minutes late. Do I get my fare back?</div>
       <div class="ev error"><b>top</b>P32.3 "A trip from end to end takes 20 minutes."</div>
       <div class="ev user"><b>QA-23</b>تأخرت الحافلة 30 دقيقة، هل أسترد الأجرة؟</div>
-      <div class="ev error"><b>top</b>P38.2 "... كل 30 دقيقة خارج الذروة"</div>
+      <div class="ev error"><b>top</b>P42.2 "... كل 30 دقيقة خارج الذروة"</div>
     </div>
     <table class="t small">
       <tr><th>Cause of a miss</th><th>The fix lies in</th></tr>
       <tr><td>superseded page (one BM25 miss)</td><td>a filter on status</td></tr>
       <tr><td>other language</td><td>a filter on language</td></tr>
-      <tr><td>other section of the same page (two vector misses)</td><td>how pages are split</td></tr>
+      <tr><td>other section of the same page (one vector miss)</td><td>how pages are split</td></tr>
       <tr><td>other page (both hybrid misses)</td><td>the query or the search</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Both hybrid misses have one cause: a number in the question matched a timetable sentence. A number is a strong keyword and a weak signal of meaning. None of the fixes is a better prompt: the model never sees the right section. The provided darb.Retriever already filters out superseded pages. Rewriting queries and tuning the search are AE-304's topics; here, report the misses with the measurement.</p></aside>
+  <aside class="notes"><p>Both hybrid misses have one cause: a number in the question matched a timetable sentence. A number is a strong keyword and a weak signal of meaning. None of the fixes is a better prompt: the model never sees the right section. The provided transit.Retriever already filters out superseded pages. Rewriting queries and tuning the search are AE-304's topics; here, report the misses with the measurement.</p></aside>
 </section>
 
 <section class="slide" id="how-many-passages" data-label="How many" data-lo="LO4">
@@ -264,10 +264,10 @@ Claims are made within 14 days...</code></pre>
   <table class="t small">
     <tr><th>Passages (k)</th><th>1</th><th>2</th><th>4</th><th>8</th></tr>
     <tr><td>hit@k, hybrid</td><td>0.93</td><td>0.93</td><td>0.97</td><td>0.97</td></tr>
-    <tr><td>Input tokens of the passages</td><td>35</td><td>72</td><td>144</td><td>293</td></tr>
+    <tr><td>Input tokens of the passages</td><td>35</td><td>72</td><td>144</td><td>291</td></tr>
   </table>
   <div class="callout tip mt-s"><b>Lab 3.3 hands the model four.</b> Past that, more passages add tokens on every question and more text that does not answer it.</div>
-  <aside class="notes"><p>Measured on the 30 questions with the open tokenizer. Darb's sections are short, so the token cost is small here; with page-long chunks the same choice costs ten times more. The rider's question and the instructions come on top of these tokens.</p></aside>
+  <aside class="notes"><p>Measured on the 30 questions with the open tokenizer. The policy sections are short, so the token cost is small here; with page-long chunks the same choice costs ten times more. The rider's question and the instructions come on top of these tokens.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO4">
@@ -323,7 +323,7 @@ Claims are made within 14 days...</code></pre>
   <h2>The right section, cited correctly, and the answer still misses the question</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Rider</span>How many days do I have to claim a delay refund?</div>
-    <div class="msg ai bad"><span class="who">Wasil</span>The refund is credited to the same card or app within 5 working days. [P03.2]</div>
+    <div class="msg ai bad"><span class="who">Assistant</span>The refund is credited to the same card or app within 5 working days. [P03.2]</div>
   </div>
   <div class="callout warn mt"><b>cited, exists, given, in force: all true. Supports: false.</b> The passage says 14 days; the answer took the other sentence.</div>
   <aside class="notes"><p>The stand-in picked the sentence with most words in common with the question; real models make the same kind of slip. Without the supports check, this answer passes every citation test. That is why the lab's supports check looks at the answer and the passage together.</p></aside>
@@ -362,7 +362,7 @@ Claims are made within 14 days...</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>What does this answer fail?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Asked about delay refunds, Wasil answers "A metro journey delayed by 30 minutes or more earned a refund. [P31.1]". P31.1 exists, was among the passages, and contains that sentence. Which check fails?</p>
+    <p class="lead">Asked about delay refunds, the assistant answers "A metro journey delayed by 30 minutes or more earned a refund. [P31.1]". P31.1 exists, was among the passages, and contains that sentence. Which check fails?</p>
     <div class="opts">
       <div class="opt" data-ok>In force: P31 is superseded by P03</div>
       <div class="opt" data-why="Thinks any real section passes; the citation exists but its rule no longer applies">None: the citation is real and supports the answer</div>
@@ -386,8 +386,8 @@ Claims are made within 14 days...</code></pre>
   <h2>Search always returns something, and a model given something answers</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Rider</span>Can I pay with cryptocurrency?</div>
-    <div class="msg ai bad"><span class="who">Without a rule</span>Riders pay with a Darb card, a contactless bank card or the Darb app. [P01.3]</div>
-    <div class="msg ai good"><span class="who">With a rule</span>I could not find this in Darb's published policies, so I will not guess. You can ask for a member of staff...</div>
+    <div class="msg ai bad"><span class="who">Without a rule</span>Riders pay with a travel card, a contactless bank card or the travel app. [P01.3]</div>
+    <div class="msg ai good"><span class="who">With a rule</span>I could not find this in the transport authority's published policies, so I will not guess. You can ask for a member of staff...</div>
   </div>
   <aside class="notes"><p>The first answer is not even false, and it is not an answer: it implies "no" without the corpus saying so. Thirty such questions were written for the course, in both languages: a Purple Line that does not exist, drivers' pay, lockers at Central.</p></aside>
 </section>
@@ -399,12 +399,12 @@ Claims are made within 14 days...</code></pre>
     <table class="t small">
       <tr><th>Best BM25 score</th><th>Answerable</th><th>Unanswerable</th></tr>
       <tr><td>minimum</td><td>5.8</td><td>0.0</td></tr>
-      <tr><td>median</td><td>12.7</td><td>5.5</td></tr>
-      <tr><td>maximum</td><td>21.1</td><td>15.4</td></tr>
+      <tr><td>median</td><td>13.6</td><td>5.5</td></tr>
+      <tr><td>maximum</td><td>21.8</td><td>15.5</td></tr>
     </table>
     <div class="card c-coral flat"><h4>The top unanswerable</h4><p class="small mb0">"Is there a night bus after the last metro?" scores high because "bus", "last" and "metro" are everywhere in the corpus.</p></div>
   </div>
-  <aside class="notes"><p>A score threshold alone cannot separate the groups; that is why the rule combines it with the model's own NOT_IN_CORPUS. The Arabic version of the night-bus question scored 15.4, higher than most answerable questions.</p></aside>
+  <aside class="notes"><p>A score threshold alone cannot separate the groups; that is why the rule combines it with the model's own NOT_IN_CORPUS. The Arabic version of the night-bus question scored 15.5, higher than most answerable questions.</p></aside>
 </section>
 
 <section class="slide" id="two-signals" data-label="The rule" data-lo="LO4">
@@ -429,7 +429,7 @@ Claims are made within 14 days...</code></pre>
     <tr><td>5 to 7</td><td>0.80</td><td>0.07</td></tr>
     <tr><td>8</td><td>0.93</td><td>0.13</td></tr>
   </table>
-  <div class="callout note mt"><b>Wasil's reference uses 7.</b> At 8 it would decline two more answerable questions to catch four more unanswerable ones.</div>
+  <div class="callout note mt"><b>The reference assistant uses 7.</b> At 8 it would decline two more answerable questions to catch four more unanswerable ones.</div>
   <aside class="notes"><p>Ask the room which error is worse for a rider: a wrong answer about money, or "please ask a person". For fares and refunds most choose to decline more. Write the choice and its reason down: the capstone README asks for it. Rates are on 30 questions per group; one question is 0.03.</p></aside>
 </section>
 
@@ -437,11 +437,11 @@ Claims are made within 14 days...</code></pre>
   <div class="kicker">Lab 3.4 · step 4</div>
   <h2>An abstention says what is missing, does not guess, and offers a person</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>English</h4><p class="small mb0">I could not find this in Darb's published policies, so I will not guess. You can ask for a member of staff in the app or through the contact centre.</p></div>
-    <div class="card c-teal"><h4>العربية</h4><p class="small mb0" dir="rtl" lang="ar">لم أجد هذا في سياسات درب المنشورة، ولن أخمّن. يمكنك طلب التحدث إلى موظف عبر التطبيق أو مركز الاتصال.</p></div>
+    <div class="card c-teal"><h4>English</h4><p class="small mb0">I could not find this in the transport authority's published policies, so I will not guess. You can ask for a member of staff in the app or through the contact centre.</p></div>
+    <div class="card c-teal"><h4>العربية</h4><p class="small mb0" dir="rtl" lang="ar">لم أجد هذا في سياسات هيئة النقل المنشورة، ولن أخمّن. يمكنك طلب التحدث إلى موظف عبر التطبيق أو مركز الاتصال.</p></div>
   </div>
   <div class="callout note mt"><b>In the rider's language,</b> with the AI disclosure that opens every conversation.</div>
-  <aside class="notes"><p>Policy P25.3 of the corpus says riders can ask for a person at any time; the message points there. The service of Lab 4.4 sends the disclosure "You are talking to Wasil, Darb's AI assistant" with every reply, in line with the transparency the SDAIA Generative AI Guideline for Government asks for.</p><p>Sources: SDAIA Generative AI Guideline for Government.</p></aside>
+  <aside class="notes"><p>Policy P25.3 of the corpus says riders can ask for a person at any time; the message points there. The service of Lab 4.4 sends the disclosure "You are talking to the transport authority's AI assistant" with every reply, in line with the transparency the SDAIA Generative AI Guideline for Government asks for.</p><p>Sources: SDAIA Generative AI Guideline for Government.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO4">
@@ -478,6 +478,6 @@ Claims are made within 14 days...</code></pre>
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 4: Evaluate, choose and ship</h2>
-  <p class="lead">Forty golden cases, a grader checked against labels, examples chosen with them, and Wasil as a tested web service. The capstone starts from Day 4's reference assistant.</p>
+  <p class="lead">Forty golden cases, a grader checked against labels, examples chosen with them, and the assistant as a tested web service. The capstone starts from Day 4's reference assistant.</p>
   <aside class="notes"><p>Ask participants to read labs/capstone/README.md tonight and pick one of the three supplied cases, or bring an own case for approval tomorrow.</p></aside>
 </section>

@@ -1,7 +1,8 @@
-"""wasil.py: the reference assistant of Darb Transit Authority, the supplied starting state of Day 4 and the capstone.
+"""assistant.py: the reference rider assistant of the case organisation, a public transport authority in a
+fictional city: the supplied starting state of Day 4 and the capstone.
 
-    from wasil import Wasil
-    w = Wasil()
+    from assistant import Assistant
+    w = Assistant()
     w.answer("Was the Red Line late yesterday?", received="2026-11-15")
 
 It puts together what Days 1 to 3 build: input checks, structured extraction with repair and a human queue, tool
@@ -18,14 +19,15 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
-import darb as D
+import transit as D
 import llm
 
 Category = Literal["delay", "cancellation", "overcharge", "lost_item", "accessibility", "staff", "cleanliness", "other"]
-DISCLOSURE = {"en": "You are talking to Wasil, Darb's AI assistant.", "ar": "أنت تتحدث مع واصل، المساعد الذكي لهيئة درب."}
-ABSTAIN = {"en": "I could not find this in Darb's published policies, so I will not guess. You can ask for a member "
-                 "of staff in the app or through the contact centre.",
-           "ar": "لم أجد هذا في سياسات درب المنشورة، ولن أخمّن. يمكنك طلب التحدث إلى موظف عبر التطبيق أو مركز الاتصال."}
+DISCLOSURE = {"en": "You are talking to the transport authority's AI assistant.",
+              "ar": "أنت تتحدث مع مساعد ذكاء اصطناعي تابع لهيئة النقل."}
+ABSTAIN = {"en": "I could not find this in the transport authority's published policies, so I will not guess. "
+                 "You can ask for a member of staff in the app or through the contact centre.",
+           "ar": "لم أجد هذا في سياسات هيئة النقل المنشورة، ولن أخمّن. يمكنك طلب التحدث إلى موظف عبر التطبيق أو مركز الاتصال."}
 
 
 class RiderMessage(BaseModel):
@@ -87,7 +89,7 @@ def lang_of(text: str) -> str:
     return "ar" if len(re.findall(r"[؀-ۿ]", text)) > len(re.findall(r"[A-Za-z]", text)) else "en"
 
 
-class Wasil:
+class Assistant:
     STATUS_TIMEOUT = 1.0  # seconds before a trip-status call counts as failed
     ABSTAIN_BELOW = 7.0   # the best BM25 score under which the corpus is taken to hold no answer
 
@@ -129,7 +131,7 @@ class Wasil:
             return json.dumps({"error": str(e)})
 
     def tool_loop(self, text: str, received: str, max_steps: int = 4) -> tuple[str, list[dict]]:
-        msgs = [{"role": "system", "content": f"You are Wasil, the rider assistant of Darb Transit Authority. Today is "
+        msgs = [{"role": "system", "content": f"You are the rider assistant of the transport authority. Today is "
                                               f"{received}. Use the tools; never promise a refund."},
                 {"role": "user", "content": text}]
         calls = []

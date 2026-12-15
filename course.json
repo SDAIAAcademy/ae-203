@@ -74,8 +74,8 @@
     }
   ],
   "case_study": {
-    "name": "Darb Transit Authority",
-    "summary": "Darb Transit Authority is a fictional city transport authority with four metro lines and eight bus routes. Participants build Wasil, its bilingual rider assistant: token and cost estimates, one client for hosted and local models, versioned instructions, retries, typed extraction from 300 rider messages in Arabic, English and Arabizi, tool calls to a trip-status and a ticket service, conversations kept and trimmed by the client, grounded answers with citations and abstention over 120 policy pages, a 40-case evaluation set with a validated model grader, prompt examples chosen on an evaluation set, and a tested web service. All data is synthetic and generated with a fixed seed."
+    "name": "A city public transport authority",
+    "summary": "The case organisation is a public transport authority in a fictional city, with four metro lines and eight bus routes. Participants build its bilingual rider assistant: token and cost estimates, one client for hosted and local models, versioned instructions, retries, typed extraction from 300 rider messages in Arabic, English and Arabizi, tool calls to a trip-status and a ticket service, conversations kept and trimmed by the client, grounded answers with citations and abstention over 120 policy pages, a 40-case evaluation set with a validated model grader, prompt examples chosen on an evaluation set, and a tested web service. All data is synthetic and generated with a fixed seed."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -177,7 +177,7 @@
         {
           "title": "Prompts as versioned code",
           "outcomes": [
-            "Separate Darb's instructions from the rider's message, and name the reader, level and length",
+            "Separate the transport authority's instructions from the rider's message, and name the reader, level and length",
             "Keep a prompt as a versioned template with an owner, and test the rendered text",
             "Pin a prompt's behaviour with tests before a release"
           ],
@@ -187,7 +187,7 @@
           ],
           "lab": {
             "id": "1.3",
-            "title": "Wasil's instructions as a versioned template",
+            "title": "The assistant's instructions as a versioned template",
             "summary": "Move the assistant's instructions into a versioned template, write two tests that pin its behaviour, and watch a well-meant edit fail them.",
             "minutes": 25,
             "href": "D1_3_prompt_versions.ipynb",
@@ -710,7 +710,7 @@
           ],
           "lab": {
             "id": "4.4",
-            "title": "Wasil as a tested web service",
+            "title": "The assistant as a tested web service",
             "summary": "Wrap the assistant in a web API with a health check and run the tests against recorded model responses; report cost per 1,000 requests.",
             "minutes": 25,
             "href": "D4_4_service.ipynb",

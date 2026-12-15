@@ -3,12 +3,13 @@
 #
 # Day 3 · Session 3 (Answers with citations) · 25 min.
 #
-# Wasil answers a policy question from retrieved passages and cites the section it used, such as `[P03.1]`. A
-# citation is only worth something if it is checked, so you write the checker: does the cited section exist, was it
-# among the passages, is it in force, and does it contain the fact the answer needs?
+# The rider assistant of the case organisation, a public transport authority in a fictional city, answers a policy
+# question from retrieved passages and cites the section it used, such as `[P03.1]`. A citation is only worth something
+# if it is checked, so you write the checker: does the cited section exist, was it among the passages, is it in force,
+# and does it contain the fact the answer needs?
 #
-# **Reference state.** `darb.Retriever` (the hybrid search of Lab 3.2) over all section chunks, including the superseded
-# page P31, and the 30 answerable questions with their source section.
+# **Reference state.** `transit.Retriever` (the hybrid search of Lab 3.2) over all section chunks, including the
+# superseded page P31, and the 30 answerable questions with their source section.
 #
 # **Tasks**
 # - [ ] 1 · Passages with identifiers in the prompt (6')
@@ -42,7 +43,7 @@ import re
 import pandas as pd
 
 import llm
-import darb as D
+import transit as D
 
 ALL = D.Retriever(include_superseded=True)
 SECTIONS = {c["ref"] + "_" + c["lang"]: c for c in D.chunk_by_section(D.pages())}
@@ -55,8 +56,8 @@ SYSTEM = ("Answer the rider's question only from the passages. Cite the passage 
 # %% [markdown]
 # ## 1 · Passages with identifiers in the prompt (6')
 #
-# ✏️ **Exercise** · Write `build_messages(question, hits)` that returns the two messages: `SYSTEM`, and a user message with
-# `PASSAGES:` followed by one line per hit, `[ref] text`, then a blank line and `QUESTION: ` with the question.
+# ✏️ **Exercise** · Write `build_messages(question, hits)` that returns the two messages: `SYSTEM`, and a user message
+# with `PASSAGES:` followed by one line per hit, `[ref] text`, then a blank line and `QUESTION: ` with the question.
 
 # %%
 def build_messages(question: str, hits: list) -> list[dict]:
@@ -105,10 +106,10 @@ print(q, "\n->", text, cites)
 #
 # This is the automatic check LO4 asks for.
 #
-# ✏️ **Exercise** · Write `check(text, cites, hits, must_contain)` that returns a dict of booleans: `cited` (at least one
-# citation), `exists` (every cited ref is a section of the corpus), `given` (every cited ref was among the passages),
-# `in_force` (no cited section is superseded) and `supports` (`must_contain` appears in the answer and in the text of a
-# cited passage).
+# ✏️ **Exercise** · Write `check(text, cites, hits, must_contain)` that returns a dict of booleans: `cited` (at least
+# one citation), `exists` (every cited ref is a section of the corpus), `given` (every cited ref was among the
+# passages), `in_force` (no cited section is superseded) and `supports` (`must_contain` appears in the answer and in the
+# text of a cited passage).
 
 # %%
 def check(text: str, cites: list[str], hits: list, must_contain: str) -> dict:
@@ -136,9 +137,9 @@ llm.check(ok, "an invented section is caught")
 # %% [markdown]
 # ## 4 · Thirty questions, and the superseded page (6')
 #
-# ✏️ **Exercise** · Write `run(retriever)`: for each question, `answer` and `check` (with the question's `must_contain`),
-# and also record whether the cited section is the question's `source`. Return a DataFrame. Run it on `ALL`, then on a
-# retriever that leaves superseded pages out, and compare.
+# ✏️ **Exercise** · Write `run(retriever)`: for each question, `answer` and `check` (with the question's
+# `must_contain`), and also record whether the cited section is the question's `source`. Return a DataFrame. Run it on
+# `ALL`, then on a retriever that leaves superseded pages out, and compare.
 
 # %%
 def run(retriever) -> pd.DataFrame:
@@ -174,8 +175,8 @@ print(llm.LEDGER)
 # %% [markdown]
 # ## ✱ Stretch · Answer Arabic questions in Arabic
 #
-# Add "Answer in the language of the question." to the system prompt and check that the ten Arabic answers contain Arabic
-# letters.
+# Add "Answer in the language of the question." to the system prompt and check that the ten Arabic answers contain
+# Arabic letters.
 
 # %%
 def stretch():
@@ -210,4 +211,4 @@ except NotImplementedError:
 # <details><summary>Answer</summary>They survive re-ranking and re-indexing, and a rider or a member of staff can open
 # the section.</details>
 #
-# **Carry forward.** `wasil.Wasil.grounded` does this, with superseded pages left out and the citations checked.
+# **Carry forward.** `assistant.Assistant.grounded` does this, with superseded pages left out and the citations checked.

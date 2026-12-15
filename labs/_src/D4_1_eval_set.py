@@ -3,12 +3,13 @@
 #
 # Day 4 · Session 1 (A small evaluation set) · 25 min.
 #
-# Wasil now extracts, calls tools and answers from policies. Before anyone changes a prompt, a model or a threshold,
-# the team needs one command that says what still works. You read the 40 golden cases, add two of your own, write a
-# code-based check for each category, run the set, and re-run it after one change.
+# The rider assistant of the case organisation, a public transport authority in a fictional city, now extracts, calls
+# tools and answers from policies. Before anyone changes a prompt, a model or a threshold, the team needs one command
+# that says what still works. You read the 40 golden cases, add two of your own, write a code-based check for each
+# category, run the set, and re-run it after one change.
 #
-# **Reference state.** `wasil.Wasil`, the reference assistant built from Days 1 to 3, and `data/eval/golden.jsonl`
-# (15 extraction, 10 tool-use and 15 grounded cases, five of them unanswerable).
+# **Reference state.** `assistant.Assistant`, the reference assistant built from Days 1 to 3, and
+# `data/eval/golden.jsonl` (15 extraction, 10 tool-use and 15 grounded cases, five of them unanswerable).
 #
 # **Tasks**
 # - [ ] 1 · Read the cases and write two of your own (6')
@@ -46,8 +47,8 @@ from datetime import datetime, timezone
 import pandas as pd
 
 import llm
-import darb as D
-import wasil
+import transit as D
+import assistant
 
 OUT = Path("artifacts/lab41")
 shutil.rmtree(OUT, ignore_errors=True)
@@ -74,7 +75,7 @@ def my_cases() -> list[dict]:
          "input": "نسيت جوالي في الخط الأخضر أمس",
          "expect": {"route": "M2", "date": "2026-11-14", "complaint_type": "lost_item", "refund_requested": False}},
         {"id": "GC-42", "category": "grounded", "received": "2026-11-15",
-         "input": "Does Darb sell gift vouchers for the metro?", "expect": {"abstain": True}},
+         "input": "Does the transport authority sell gift vouchers for the metro?", "expect": {"abstain": True}},
     ]
     # END SOLUTION
 
@@ -90,7 +91,7 @@ print(len(CASES), "cases")
 # ## 2 · A check per category (7')
 #
 # ✏️ **Exercise** · Write `check_case(case, w)` that runs the assistant and returns `(passed, detail)`:
-# - **extraction**: `wasil.extract(input, received)` returns an object whose fields equal `expect`;
+# - **extraction**: `assistant.extract(input, received)` returns an object whose fields equal `expect`;
 # - **tool_use**: `w.answer(...)` made a `get_trip_status` call with the expected arguments, and the answer contains
 #   `answer_contains`;
 # - **grounded**: if `expect["abstain"]`, the answer abstained; otherwise it did not, it cites `expect["cite"]`, and it
@@ -99,11 +100,11 @@ print(len(CASES), "cases")
 # `detail` is a short string that says what failed.
 
 # %%
-def check_case(case: dict, w: wasil.Wasil) -> tuple[bool, str]:
+def check_case(case: dict, w: assistant.Assistant) -> tuple[bool, str]:
     e = case["expect"]
     # BEGIN SOLUTION
     if case["category"] == "extraction":
-        obj, _, err = wasil.extract(case["input"], case["received"])
+        obj, _, err = assistant.extract(case["input"], case["received"])
         got = obj.model_dump(mode="json") if obj else None
         if got is None:
             return False, f"no valid object: {err[:60]}"
@@ -122,7 +123,7 @@ def check_case(case: dict, w: wasil.Wasil) -> tuple[bool, str]:
 
 
 # %%
-w = wasil.Wasil()
+w = assistant.Assistant()
 try:
     print(check_case(CASES[0], w), check_case(CASES[15], w), check_case(CASES[35], w))
 except NotImplementedError:
@@ -135,7 +136,7 @@ except NotImplementedError:
 # detail. Print the pass rate per category and every failure.
 
 # %%
-def run_set(cases: list[dict], w: wasil.Wasil) -> pd.DataFrame:
+def run_set(cases: list[dict], w: assistant.Assistant) -> pd.DataFrame:
     # BEGIN SOLUTION
     rows = []
     for c in cases:
@@ -147,7 +148,7 @@ def run_set(cases: list[dict], w: wasil.Wasil) -> pd.DataFrame:
 
 # %%
 try:
-    RUN1 = run_set(CASES, wasil.Wasil())
+    RUN1 = run_set(CASES, assistant.Assistant())
 except NotImplementedError:
     RUN1 = pd.DataFrame([{"id": c["id"], "category": c["category"], "passed": True, "detail": "reference"} for c in CASES])
 print(RUN1.groupby("category").passed.agg(["sum", "count", "mean"]).round(2))
@@ -162,7 +163,8 @@ print(llm.LEDGER)
 # %% [markdown]
 # ## 4 · Change one setting and re-run (6')
 #
-# The platform engineer proposes to lower the abstention threshold from 7 to 4 "so Wasil answers more questions".
+# The platform engineer proposes to lower the abstention threshold from 7 to 4 "so the assistant answers more
+# questions".
 #
 # ✏️ **Exercise** · Run the set again on an assistant with `ABSTAIN_BELOW = 4.0`, and print the cases whose outcome
 # changed between the two runs.
@@ -170,7 +172,7 @@ print(llm.LEDGER)
 # %%
 def rerun() -> pd.DataFrame:
     # BEGIN SOLUTION
-    w2 = wasil.Wasil()
+    w2 = assistant.Assistant()
     w2.ABSTAIN_BELOW = 4.0
     run2 = run_set(CASES, w2)
     both = RUN1.merge(run2, on=["id", "category"], suffixes=("_before", "_after"))
@@ -228,7 +230,7 @@ except NotImplementedError:
 # pass.</details>
 #
 # 3. Forty cases pass at 85%. What does that number not tell you?
-# <details><summary>Answer</summary>How riders' real messages differ from the cases; add real declined and complained-about
-# cases over time.</details>
+# <details><summary>Answer</summary>How riders' real messages differ from the cases; add real declined and
+# complained-about cases over time.</details>
 #
 # **Carry forward.** The capstone's evaluation set starts from these 42 cases; the follow-up task extends it to 80.

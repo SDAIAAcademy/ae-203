@@ -8,4 +8,4 @@ When a trip is cancelled and the next trip on the same route leaves more than 30
 
 ## P04.2 Taxi costs
 
-Darb does not refund taxi or ride-hailing costs.
+The transport authority does not refund taxi or ride-hailing costs.

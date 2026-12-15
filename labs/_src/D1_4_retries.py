@@ -46,8 +46,9 @@ print(SlowEndpoint([0.1])("Was the Red Line late?", timeout=1.0))
 # double from `base_delay`: `base_delay`, `2 * base_delay`, `4 * base_delay`, ...
 #
 # ✏️ **Exercise** · Write `worst_case(timeout, retries, base_delay, fallback=None)` that returns the worst-case seconds.
-# `fallback` is another `(timeout, retries, base_delay)` policy, or `None`. Then compare two policies against Darb's
-# budget: a reply, or a message that the reply is delayed, within 20 seconds.
+# `fallback` is another `(timeout, retries, base_delay)` policy, or `None`. Then compare two policies against the budget
+# of the case organisation, a public transport authority in a fictional city: a reply, or a message that the reply is
+# delayed, within 20 seconds.
 
 # %%
 def worst_case(timeout: float, retries: int, base_delay: float, fallback: tuple | None = None) -> float:
@@ -128,8 +129,8 @@ llm.check(waits == [0.05, 0.3], "the first wait is the backoff, the second the s
 # %% [markdown]
 # ## 3 · A fallback model when the primary keeps failing (6')
 #
-# ✏️ **Exercise** · Write `call_with_fallback(primary, fallback, prompt, ...)`: try the primary with retries; if it still
-# fails with a retryable error or a timeout, try the fallback with the same retries. A 400 is raised at once.
+# ✏️ **Exercise** · Write `call_with_fallback(primary, fallback, prompt, ...)`: try the primary with retries; if it
+# still fails with a retryable error or a timeout, try the fallback with the same retries. A 400 is raised at once.
 
 # %%
 def call_with_fallback(primary, fallback, prompt: str, timeout: float = 0.5, retries: int = 2,

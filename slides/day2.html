@@ -3,14 +3,14 @@
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda">
-  <aside class="notes"><p>Two sessions on structured output, two on tools. By the end of the day Wasil turns a rider's message into a ticket with the trip status in it.</p></aside>
+  <aside class="notes"><p>Two sessions on structured output, two on tools. By the end of the day the rider assistant of the case organisation, a public transport authority in a fictional city, turns a rider's message into a ticket with the trip status in it.</p></aside>
 </section>
 
 <section class="slide" id="review-day1" data-lo="LO1">
   <div class="kicker">Review of Day 1</div>
-  <h2>What changes when Wasil moves to a local server?</h2>
+  <h2>What changes when the assistant moves to a local server?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The data protection officer rules that messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in Wasil's code?</p>
+    <p class="lead">The data protection officer rules that messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes every provider needs its own code; a compatible server needs only configuration">Rewrite the calls for the local server's own API</div>
       <div class="opt" data-why="Confuses the protocol with the tokenizer; counting does not change how calls are made">Replace the token counter before anything else</div>
@@ -31,7 +31,7 @@
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Rider</span>el bas 27 ta2a5ar ams, abi refund</div>
-      <div class="msg ai"><span class="who">Wasil reads</span>{"route": "B27", "date": "2026-11-14", "complaint_type": "delay", "refund_requested": true}</div>
+      <div class="msg ai"><span class="who">The assistant reads</span>{"route": "B27", "date": "2026-11-14", "complaint_type": "delay", "refund_requested": true}</div>
     </div>
     <ul class="bullets small">
       <li>Every field has a type and a list of allowed values.</li>
@@ -105,7 +105,7 @@
 
 <section class="slide" id="first-try-results" data-label="First try" data-lo="LO2">
   <div class="kicker">Lab 2.1 · step 4, 50 messages, scripted stand-in</div>
-  <h2>Valid on the first try: 80%, below Darb's 95% target</h2>
+  <h2>Valid on the first try: 80%, below the transport authority's 95% target</h2>
   <div class="cols cols-2">
     <div class="bars">
       <div class="row"><span>Mixed (4)</span><div class="bar c-teal" style="--w:100%"></div><span class="val">100%</span></div>
@@ -224,7 +224,7 @@ Reply with the corrected JSON only.</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>What should happen after the cap?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">A message still fails validation after two repairs. The operations control duty manager asks what Wasil should do with it.</p>
+    <p class="lead">A message still fails validation after two repairs. The operations control duty manager asks what the assistant should do with it.</p>
     <div class="opts">
       <div class="opt" data-why="Assumes more attempts converge; failures after two repairs rarely do, and each costs a call">Keep repairing until the reply validates</div>
       <div class="opt" data-why="Lets unvalidated data into the service, the failure the schema exists to stop">Send the last reply to the ticket service anyway</div>
@@ -237,7 +237,7 @@ Reply with the corrected JSON only.</code></pre>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>The lab starts from wasil.RiderMessage, so anyone who did not finish 2.1 is not blocked. Typical problems: appending the error without the invalid reply, off-by-one in the cap (three repairs instead of two), and catching every exception so a network error lands in the human queue.</p></aside>
+  <aside class="notes"><p>The lab starts from assistant.RiderMessage, so anyone who did not finish 2.1 is not blocked. Typical problems: appending the error without the invalid reply, off-by-one in the cap (three repairs instead of two), and catching every exception so a network error lands in the human queue.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -291,14 +291,14 @@ tool_calls: [
                    "cancelled trips and the reason. Use it whenever a rider asks "
                    "whether a trip was late or cancelled.",
     "parameters": StatusArgs.model_json_schema()}}</code></pre>
-  <aside class="notes"><p>The same Pydantic model that validates the arguments generates the parameters: one definition, no drift. Descriptions are tokens on every call (406 tokens for Wasil's two tools on Day 1), so make every word earn its place.</p></aside>
+  <aside class="notes"><p>The same Pydantic model that validates the arguments generates the parameters: one definition, no drift. Descriptions are tokens on every call (406 tokens for the assistant's two tools on Day 1), so make every word earn its place.</p></aside>
 </section>
 
 <section class="slide" id="validate-arguments" data-label="Validate" data-lo="LO3">
   <div class="kicker">Lab 2.3 · step 2</div>
   <h2>Every outcome becomes a JSON string the model can act on</h2>
   <table class="t small">
-    <tr><th>The model sent</th><th>Wasil returns</th></tr>
+    <tr><th>The model sent</th><th>The assistant returns</th></tr>
     <tr><td><code>{"route": "M1", "date": "2026-11-14"}</code></td><td>the status</td></tr>
     <tr><td><code>{"route": "bas 27", ...}</code></td><td><code>invalid arguments: route: String should match pattern ...</code></td></tr>
     <tr><td><code>{"route": "M1", "date": </code></td><td><code>arguments are not valid JSON ...</code></td></tr>
@@ -327,11 +327,11 @@ tool_calls: [
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Rider</span>Was bus 99 late yesterday?</div>
-      <div class="msg ai good"><span class="who">Wasil</span>I could not find that route. Darb runs metro lines M1 to M4 and bus routes B10 to B60; which one did you take?</div>
+      <div class="msg ai good"><span class="who">Assistant</span>I could not find that route. The transport authority runs metro lines M1 to M4 and bus routes B10 to B60; which one did you take?</div>
     </div>
     <div class="chat">
       <div class="msg user"><span class="who">Rider</span>Was bus 33 late yesterday?</div>
-      <div class="msg ai good"><span class="who">Wasil</span>I could not reach the trip-status service just now. I have noted your message and a staff member will follow up.</div>
+      <div class="msg ai good"><span class="who">Assistant</span>I could not reach the trip-status service just now. I have noted your message and a staff member will follow up.</div>
     </div>
   </div>
   <aside class="notes"><p>B33's feed is slow by design (1.5 seconds against a 0.5-second timeout in the lab). The call runs in a thread with a timeout so the conversation never hangs. An exception would end the conversation with nothing for the rider; a tool result lets the model explain.</p></aside>
@@ -357,14 +357,14 @@ tool_calls: [
     <li>Validation and error handling stay exactly where they are: in the server's code.</li>
   </ul>
   <div class="callout note mt"><b>Concept level here.</b> The next course in the track, AE-302, builds an MCP server.</div>
-  <aside class="notes"><p>Keep this to two minutes; the course covers MCP at concept level. AE-302 (agentic systems engineering) builds a server and designs tool sets. Example: Darb could serve trip-status and tickets once, for Wasil and for staff tools alike. The protocol changes how definitions are discovered and how calls travel, not what a good tool looks like.</p><p>Sources: Model Context Protocol site.</p></aside>
+  <aside class="notes"><p>Keep this to two minutes; the course covers MCP at concept level. AE-302 (agentic systems engineering) builds a server and designs tool sets. Example: the transport authority could serve trip-status and tickets once, for the assistant and for staff tools alike. The protocol changes how definitions are discovered and how calls travel, not what a good tool looks like.</p><p>Sources: Model Context Protocol site.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>What should the tool return?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">The model calls <code>get_trip_status(route="bas 27", date="2026-11-14")</code>. What should Wasil's code send back to the model?</p>
+    <p class="lead">The model calls <code>get_trip_status(route="bas 27", date="2026-11-14")</code>. What should the assistant's code send back to the model?</p>
     <div class="opts">
       <div class="opt" data-why="Lets an unvalidated value reach the service, which fails with a less useful message">Pass the call to the service and return what it says</div>
       <div class="opt" data-ok>An error saying the route must match M1 to M4 or B and two digits</div>
@@ -391,13 +391,13 @@ tool_calls: [
     <div class="card c-coral"><h4>Tool loop</h4><p class="small mb0">The model gets both tools and chooses what to call and when to stop, within a step budget.</p></div>
   </div>
   <div class="callout note mt"><b>The question is not which is modern.</b> It is whether the steps depend on what the tools return.</div>
-  <aside class="notes"><p>Many production "agents" are workflows with one or two model steps, and that is a feature. Ask the room for a Darb task whose steps cannot be written in advance: a rider whose message mixes a lost item and a delay on two routes might be one.</p></aside>
+  <aside class="notes"><p>Many production "agents" are workflows with one or two model steps, and that is a feature. Ask the room for a task of the transport authority whose steps cannot be written in advance: a rider whose message mixes a lost item and a delay on two routes might be one.</p></aside>
 </section>
 
 <section class="slide" id="workflow-code" data-label="Workflow" data-lo="LO3">
   <div class="kicker">Lab 2.4 · step 1</div>
   <h2>The workflow is ordinary code with one model call in it</h2>
-  <pre class="code s" data-file="Lab 2.4 · workflow()"><code class="language-python">obj, _, _ = wasil.extract(m["text"], m["received"])        # model
+  <pre class="code s" data-file="Lab 2.4 · workflow()"><code class="language-python">obj, _, _ = assistant.extract(m["text"], m["received"])        # model
 if obj is None:
     return {"ticket": None, "reply": "a member of staff will read it"}
 status = svc.call_tool("get_trip_status", {...})              # code
@@ -416,7 +416,7 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}</
     <div class="ev call"><b>model 2</b><code>create_ticket(category="delay", route="M3", ...)</code></div>
     <div class="ev final"><b>model 3</b>On 2026-11-10, M3 ran 12 minutes late (vehicle breakdown). I opened ticket DT-1001.</div>
   </div>
-  <aside class="notes"><p>Each model call resends the instructions, both tool definitions and the growing conversation, which is why the tokens grow faster than the calls. Point at the final text: the model wrote it, so whatever checks Wasil's reply must read it, not only the tool results.</p></aside>
+  <aside class="notes"><p>Each model call resends the instructions, both tool definitions and the growing conversation, which is why the tokens grow faster than the calls. Point at the final text: the model wrote it, so whatever checks the assistant's reply must read it, not only the tool results.</p></aside>
 </section>
 
 <section class="slide" id="compare-designs" data-label="Compare" data-lo="LO3">
@@ -425,7 +425,7 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}</
   <table class="t">
     <tr><th></th><th>Workflow</th><th>Tool loop</th></tr>
     <tr><td>Model calls</td><td>14</td><td>33</td></tr>
-    <tr><td>Tokens</td><td>5,974</td><td>24,569</td></tr>
+    <tr><td>Tokens</td><td>5,974</td><td>24,437</td></tr>
     <tr><td>Right tickets (of 10)</td><td>10</td><td>10</td></tr>
   </table>
   <aside class="notes"><p>Measured with the stand-in, so the success column flatters both designs: with a free hosted model expect the loop to fail more often (a forgotten ticket, an extra call). The calls and tokens are structural and hold across models: the workflow makes one extraction call plus repairs; the loop makes at least three calls per case.</p></aside>
@@ -442,14 +442,14 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}</
       <div class="card c-purple flat"><h4>The model explains it</h4><p class="small mb0">In the rider's language, citing P03 (Day 3).</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Of the ten cases, three were eligible (B27 and B21 at 25 minutes, B60 at 30). Note that Wasil still never approves a refund: P25 says staff decide; the flag only helps them. Mixing the two roles is how assistants end up promising money.</p></aside>
+  <aside class="notes"><p>Of the ten cases, three were eligible (B27 and B21 at 25 minutes, B60 at 30). Note that the assistant still never approves a refund: P25 says staff decide; the flag only helps them. Mixing the two roles is how assistants end up promising money.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
   <h2>Workflow or tool loop?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Every delay complaint needs the same three steps: read the message, look up the status, open a ticket. Ten test cases give the same right tickets both ways. Which design should Wasil use?</p>
+    <p class="lead">Every delay complaint needs the same three steps: read the message, look up the status, open a ticket. Ten test cases give the same right tickets both ways. Which design should the assistant use?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes model-driven means better; here it adds calls and nothing else">The tool loop, because it is more flexible</div>
       <div class="opt" data-why="Ignores the measured cost: the loop used four times the tokens for the same result">Either, since both got ten of ten</div>
@@ -479,6 +479,6 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}</
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 3: Grounded answers</h2>
-  <p class="lead">Wasil answers from Darb's 120 policy pages, cites them, and says when the answer is not there. Finish open labs from <code>labs/solutions/</code>.</p>
+  <p class="lead">The assistant answers from the transport authority's 120 policy pages, cites them, and says when the answer is not there. Finish open labs from <code>labs/solutions/</code>.</p>
   <aside class="notes"><p>Day 3 needs no new installs: search runs on the laptop (BM25 and character n-gram vectors, no model download). Skim two policy pages in data/policies, one English and one Arabic, before the session.</p></aside>
 </section>

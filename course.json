@@ -86,6 +86,7 @@
     "assessment": 1,
     "capstone": 6
   },
+  "terms": ["Arabizi", "language model", "token", "tokenizer", "context window", "prompt", "status code", "tool", "time to first token", "API shape", "finish reason|stop reason", "max output tokens|max tokens|output limit", "stand-in", "gateway", "system message|system prompt", "user message", "few-shot", "prompt template|template", "rendering|render|rendered", "retry", "fallback", "exponential backoff|backoff", "schema", "gold label", "regular expression", "constrained decoding", "structured outputs|structured output", "JSON mode", "temperature", "prompt injection", "tool calling|function calling", "Model Context Protocol|MCP", "workflow", "tool loop", "agent", "stateless", "hallucination", "grounded|grounding", "retrieval-augmented generation|RAG", "chunk", "hit@k|hit@1|hit@5", "MRR|mean reciprocal rank", "vector", "BM25", "hybrid search|hybrid", "corpus", "indirect prompt injection", "abstention|abstain|abstained", "golden case", "evaluation set", "regression", "faithful|faithfulness", "model grader|grader|LLM-as-a-judge", "kappa", "zero-shot", "recency bias", "majority-label bias", "tape"],
   "unit": "day",
   "days": [
     {

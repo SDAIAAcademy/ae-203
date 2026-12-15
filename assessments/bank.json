@@ -67,7 +67,7 @@
       "options": [
         "The arguments arrive as an object in a content block, not as a JSON string",
         "Nothing, because every API returns tool arguments as a JSON string",
-        "The system prompt is ignored, because the Messages shape has no system instructions",
+        "The instructions are ignored, because the Messages shape has no place for them",
         "Token usage is no longer reported, so the cost ledger stops counting every call"
       ],
       "correct": [
@@ -77,7 +77,7 @@
       "misconceptions": [
         "",
         "Generalises one API's convention to all of them",
-        "Confuses where the system prompt goes with whether it exists",
+        "Confuses where the instructions go with whether they exist",
         "Usage is reported in every shape, under different field names"
       ],
       "lo": [
@@ -321,7 +321,7 @@
         "Filter superseded pages out by their status and reject citations to them",
         "Add \"always use the newest policy\" to the system prompt, so the model prefers recent rules",
         "Delete every older page from the transport authority's website",
-        "Raise the abstention threshold until P31 is no longer cited"
+        "Raise the search score a passage needs until P31 is no longer cited"
       ],
       "correct": [
         0
@@ -658,7 +658,7 @@
       "options": [
         "Escape the example's quotes, so str.format reads the field as plain text",
         "Catch the KeyError, and send the template to the model unrendered",
-        "Retry each failed call three times, then report the error to the rider",
+        "Send each failed call again three times, then report the error to the rider",
         "Double the example's braces, and add a test that renders the file"
       ],
       "correct": [

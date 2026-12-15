@@ -35,11 +35,12 @@
     </div>
     <ul class="bullets small">
       <li class="frag">A <dfn>schema</dfn> lists the fields, the type of each and the values allowed.</li>
-      <li class="frag">The service downstream trusts the fields because code checked them.</li>
+      <li class="frag">The service trusts the fields because code checked them.</li>
       <li class="frag">The service checks what no schema can say: does route B27 exist?</li>
+      <li class="frag">Each test message comes with a <dfn>gold label</dfn>: the right fields, fixed by a person.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The rider's message and the fields the service needs are visible. Ask: what would the ticket service need to know to trust these fields? Press 1: a schema, the list of fields, types and allowed values. Press 2: why the service can trust them. Press 3: what a schema cannot say.</p><p>The rider wrote in Arabizi, with "ams" for yesterday and no date. The extraction must resolve "yesterday" from the day the message was received; that is why the system prompt carries the received date. Ask: which field would you least trust from a model? Most rooms say the date, and Lab 2.1 agrees.</p></aside>
+  <aside class="notes"><p>The rider's message and the fields the service needs are visible. Ask: what would the ticket service need to know to trust these fields? Press 1: a schema, the list of fields, types and allowed values. Press 2: why the service can trust them. Press 3: what a schema cannot say. Press 4: the gold label, which Lab 2.1 measures every reply against.</p><p>The rider wrote in Arabizi, with "ams" for yesterday and no date. The extraction must resolve "yesterday" from the day the message was received; that is why the system prompt carries the received date. Ask: which field would you least trust from a model? Most rooms say the date, and Lab 2.1 agrees.</p></aside>
 </section>
 
 <section class="slide" id="schema-in-code" data-label="The schema" data-lo="LO2">
@@ -100,7 +101,7 @@
     <span class="seg c-teal">User: the rider's message, unchanged</span>
   </div>
   <div class="legend"><span class="c-purple">Fixed instructions</span><span class="c-teal">Data</span></div>
-  <p class="small mt frag" data-frag="rf">Plus <code>response_format={"type": "json_schema", "json_schema": {...}}</code>, which the provider may use to constrain the reply, and temperature 0.</p>
+  <p class="small mt frag" data-frag="rf">Plus <code>response_format={"type": "json_schema", "json_schema": {...}}</code>, which the provider may enforce, and temperature 0.</p>
   <div class="callout recap mt-s frag" data-frag="rf"><b>Recap.</b> <dfn>Temperature</dfn> sets how freely each next token is picked; 0 makes replies more repeatable, not fixed.</div>
   <aside class="notes"><p>The request is visible: the schema in the instructions, the rider's message as data. Press 1: the second copy, as the response format, and temperature 0; the recap line says what temperature does (depth in FN-105). Lab 2.1 step 2 builds this request.</p><p>The received date is the one variable in the instructions; it changes daily, so put it at the end of the instructions if you want the provider's cache of the stable prefix to hold. Temperature 0 makes replies more repeatable, not guaranteed identical.</p></aside>
 </section>
@@ -217,10 +218,10 @@ Reply with the corrected JSON only.</code></pre>
   <h2>Valid means the shape is right; accuracy means the content is</h2>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4>Valid-output rate</h4><p class="small mb0">Share of replies that pass the schema, after repairs. Protects the service from crashes.</p></div>
-    <div class="card c-coral frag"><h4>Field accuracy</h4><p class="small mb0">Share of fields equal to the <dfn>gold label</dfn>, the answer a person fixed beforehand. Protects the rider from a wrong ticket.</p></div>
+    <div class="card c-coral frag"><h4>Field accuracy</h4><p class="small mb0">Share of fields equal to the gold label. Protects the rider from a wrong ticket.</p></div>
   </div>
   <div class="callout note mt frag"><b>The stand-in's planted error:</b> "الحد اليومي" (the daily cap) contains "اليوم" (today), so it sets the date to today. Valid, and wrong.</div>
-  <aside class="notes"><p>Press 1: the rate the service cares about. Press 2: the rate the rider cares about, measured against gold labels. Ask before press 3: can a reply be valid and wrong? Press 3: the stand-in's example.</p><p>This is a real failure of the course's own stand-in rules, kept because it is the kind of error a model also makes: a word inside another word. Only gold labels show it. Day 4 turns these labels into golden cases.</p></aside>
+  <aside class="notes"><p>Press 1: the rate the service cares about. Press 2: the rate the rider cares about, measured against the gold labels. Ask before press 3: can a reply be valid and wrong? Press 3: the stand-in's example.</p><p>This is a real failure of the course's own stand-in rules, kept because it is the kind of error a model also makes: a word inside another word. Only gold labels show it. Day 4 turns these labels into golden cases.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO2">
@@ -357,7 +358,7 @@ tool_calls: [
   <div class="kicker">The same tools, served</div>
   <h2>A <dfn data-term="Model Context Protocol|MCP">Model Context Protocol</dfn> (MCP) server serves tools to any client that speaks it</h2>
   <ul class="bullets">
-    <li class="frag">An MCP server lists its tools with their schemas; a client discovers them and sends calls.</li>
+    <li class="frag">An MCP server lists its tools and schemas; clients discover them and send calls.</li>
     <li class="frag">Validation and error handling stay in the server's code.</li>
   </ul>
   <p class="xsmall muted mt">Concept level here; AE-302 builds an MCP server.</p>

@@ -31,10 +31,11 @@
   <h2>8 minutes to present, 4 to answer</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>1 · The problem</h4><p class="small mb0">Who, what, why now. One slide.</p></div>
-    <div class="card c-cyan"><h4>2 · What you built</h4><p class="small mb0">Design, decisions, trade-offs. Then the live demo.</p></div>
-    <div class="card c-coral"><h4>3 · What you measured</h4><p class="small mb0">Baseline, improvement, failures found, what comes next.</p></div>
+    <div class="card c-cyan frag"><h4>2 · What you built</h4><p class="small mb0">Design, decisions, trade-offs. Then the live demo.</p></div>
+    <div class="card c-coral frag"><h4>3 · What you measured</h4><p class="small mb0">Baseline, improvement, failures found, what comes next.</p></div>
   </div>
-  <div class="callout note mt"><b>Peer feedback.</b> After each talk, everyone writes one strength, one question and one suggestion.</div>
+  <div class="callout note mt frag"><b>Peer feedback.</b> After each talk, everyone writes one strength, one question and one suggestion.</div>
+  <aside class="notes"><p>The problem part is visible. Press 1 and 2: what you built, then what you measured; ask the room which part most talks run short on (the measurements). Press 3: what the audience writes during each talk.</p></aside>
 </section>
 
 <section class="slide" id="cases" data-label="The cases">
@@ -53,13 +54,13 @@
   <h2>Run it, explain a failure, predict a new case</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Run</b>the evaluation, live, from a clean clone</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Explain</b>a failing case the assessor picks: model, retrieval, rule or label?</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Predict</b>the result of one new case the assessor adds, then run it</div>
+    <div class="arrow frag" data-frag="ex">→</div>
+    <div class="step c-cyan frag" data-frag="ex"><b>2 · Explain</b>a failing case the assessor picks: model, retrieval, rule or label?</div>
+    <div class="arrow frag" data-frag="pr">→</div>
+    <div class="step c-coral frag" data-frag="pr"><b>3 · Predict</b>the result of one new case the assessor adds, then run it</div>
   </div>
-  <div class="callout note mt"><b>The README is the evidence:</b> two measured runs, cost per 1,000 requests and known limits, with the run log and the commits behind them.</div>
-  <aside class="notes"><p>Prepare one new case per case study before the day: an Arabizi lost-item message for B, a cancelled trip on a planned-closure day for C, a refund question on a concession fare for A. A wrong prediction explained well scores better than a right one by luck. The defence is 20% of the course grade; the repository rubric is 60%.</p></aside>
+  <div class="callout note mt frag"><b>The README is the evidence:</b> two measured runs, cost per 1,000 requests and known limits, with the run log and the commits behind them.</div>
+  <aside class="notes"><p>Step 1 is visible. Press 1: explain a failure; ask the four places a failure can come from. Press 2: predict a new case. Press 3: what the README must hold.</p><p>Prepare one new case per case study before the day: an Arabizi lost-item message for B, a cancelled trip on a planned-closure day for C, a refund question on a concession fare for A. A wrong prediction explained well scores better than a right one by luck. The defence is 20% of the course grade; the repository rubric is 60%.</p></aside>
 </section>
 
 <section class="slide order" id="running-order" data-label="Running order">
@@ -102,10 +103,10 @@
   <h2>What the presentations showed</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several projects got right.</p></div>
-    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most projects would fix next.</p></div>
-    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+    <div class="card c-coral frag"><h4>Common gaps</h4><p class="small mb0">What most projects would fix next.</p></div>
+    <div class="card c-purple frag"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
   </div>
-  <aside class="notes">Fill these in from your scoring notes during the last break. Name projects for strengths; keep gaps anonymous.</aside>
+  <aside class="notes">Fill these in from your scoring notes during the last break. Name projects for strengths; keep gaps anonymous. Press 1 and 2 bring the gaps and the surprise in when you reach them.</aside>
 </section>
 
 <section class="slide" id="what-next" data-label="After the course">
@@ -113,10 +114,10 @@
   <h2>Keep going</h2>
   <ul class="bullets">
     <li><b>Your project stays yours:</b> keep it reproducible and add the next improvement you named today</li>
-    <li><b>The follow-up task:</b> extend your evaluation set to 80 cases and run it again after one change of model</li>
-    <li><b>Next Academy courses:</b> AE-303 Evaluation-Driven Development for Language Model Applications, AE-304 Retrieval and Knowledge Engineering, or AE-302 Agentic Systems Engineering</li>
+    <li class="frag"><b>The follow-up task:</b> extend your evaluation set to 80 cases and run it again after one change of model</li>
+    <li class="frag"><b>Next Academy courses:</b> AE-303 Evaluation-Driven Development for Language Model Applications, AE-304 Retrieval and Knowledge Engineering, or AE-302 Agentic Systems Engineering</li>
   </ul>
-  <aside class="notes"><p>The follow-up task is tracked: participants submit the second run log with the 80 cases. Point those who liked Day 4 to AE-303, Day 3 to AE-304, and the workflow-or-agent lab to AE-302.</p></aside>
+  <aside class="notes"><p>Press 1: the follow-up task. Press 2: the next courses.</p><p>The follow-up task is tracked: participants submit the second run log with the 80 cases. Point those who liked Day 4 to AE-303, Day 3 to AE-304, and the workflow-or-agent lab to AE-302.</p></aside>
 </section>
 
 <section class="slide dark" id="thanks" data-label="Thank you">

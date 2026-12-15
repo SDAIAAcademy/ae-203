@@ -1,5 +1,18 @@
 # Changes
 
+## 2027.5.0 (2026-12-15)
+
+Pacing and terms: the slides now introduce the standard terms where the course teaches or first needs them, and reveal results after the room has predicted them. No lab, data, solution, capstone brief, checkpoint key or practice question changed.
+
+- Added: `course-assumes` (day 1, session 1), a five-line recap of what the course assumes (language model and token, tokenizer, context window, prompt, status code), each line a fragment; `what-a-token-is` is now the course's own question on Arabic token cost, not a recall slide.
+- Added: `why-retrieve` (day 3, session 2), split from `grounding-pipeline`: where an answer should come from, with a one-line recap of hallucination, and the terms corpus, grounded and retrieval-augmented generation (RAG).
+- Terms: 62 terms are introduced on the slide that teaches or first needs them (`<dfn>`), among them few-shot, zero-shot, prompt template, max output tokens, finish reason, schema, constrained decoding, structured outputs, JSON mode, tool calling, prompt injection, stateless, grounded, abstention, golden case, evaluation set, model grader (LLM-as-a-judge), faithfulness, recency bias and majority-label bias. One-line recap callouts for regular expressions and temperature (day 2) and for vectors and embeddings (day 3).
+- Headings: result-first headings on predict-then-reveal slides became questions, with the result in the last fragment; every kicker names the idea instead of a lab step (the lab step moved to the speaker notes).
+- Fragments: slides with three or more points, a flow, a comparison or a result to predict reveal in speaking order; every edited slide's notes say what each press shows and the question to ask before it.
+- Pointers to other courses moved to small text or the speaker notes (FN-105, AE-202, AE-207, AE-302, AE-304, AE-308); the day 1 agenda no longer says "recalled from FN-105".
+- Day 1 `checkpoint-4`: "tool schema" became "tool definition" in the stem and in option C (key unchanged); `digit-trap`'s column headings now render (they were code on the dark header).
+- Words on slides: day 1 2,635 to 2,595, day 2 2,168 to 2,185, day 3 2,265 to 2,297, day 4 2,218 to 2,200.
+
 ## 2027.4.0 (2026-12-15)
 
 - Bank: `lo1-audience-register`, an exam-style practice question on instructions written for a named reader, with the language, length and codes a test can check (day 1, session 3, `audience-and-level`).

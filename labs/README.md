@@ -16,7 +16,7 @@ All labs use **free hosted models over an API**, or no model at all. Nothing dow
 **2b · Local**
 ```bash
 git clone https://github.com/SDAIAAcademy/ae-203
-cd llm-applications/labs
+cd ae-203/labs
 cp .env.example .env           # then paste your key into .env
 uv sync                        # creates the environment from pyproject.toml (uv.lock pins every version)
 uv run python prepare_data.py  # optional: rewrites data/ (committed; the same bytes every time)

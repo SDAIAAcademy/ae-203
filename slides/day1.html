@@ -22,39 +22,20 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="what-a-token-is" data-label="Tokens" data-lo="LO1">
-  <div class="kicker">The unit of everything</div>
-  <h2>A model reads and writes tokens, and you pay per token</h2>
+  <div class="kicker">Recall FN-105 · AE-202 goes deeper</div>
+  <h2>You pay per token, and the same policy costs more tokens in Arabic</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>A <b>token</b> is a piece of text from the model's vocabulary: a word, part of a word, a digit, a space.</li>
-      <li>Input tokens (what you send) and output tokens (what it writes) are counted and usually priced apart.</li>
-      <li>The <b>context window</b> is the most tokens one call can hold, input and output together.</li>
-      <li>Each model family has its own tokenizer, so the same text has a different count on each.</li>
+    <ul class="bullets small">
+      <li>Input and output tokens are counted and usually priced apart; the context window holds both.</li>
+      <li>Each model family has its own tokenizer: "Was the Red Line late yesterday?" is 7 tokens with the open Qwen3 tokenizer.</li>
+      <li>Lab 1.1 measures what this course needs: the tokens of each part of a request, and what Arabic costs.</li>
     </ul>
-    <div class="trace s">
-      <div class="ev user"><b>text</b>Was the Red Line late yesterday?</div>
-      <div class="ev result"><b>tokens</b>7 with the open Qwen3 tokenizer</div>
-    </div>
-  </div>
-  <aside class="notes"><p>The count of 7 comes from the first cell of Lab 1.1, with the open tokenizer file of the Qwen3 family (a few megabytes, no model weights). Stress that a tokenizer is model-specific: the lab compares texts with one tokenizer; the bill comes from the usage field of each real response.</p></aside>
-</section>
-
-<section class="slide" id="arabic-token-tax" data-label="Arabic" data-lo="LO1">
-  <div class="kicker">Measured in Lab 1.1</div>
-  <h2>The same policy costs more tokens in Arabic than in English</h2>
-  <div class="cols cols-2">
-    <div class="bars">
-      <div class="row"><span>English, per 100 characters</span><div class="bar c-teal" style="--w:66%"></div><span class="val">28.8</span></div>
-      <div class="row"><span>Mixed</span><div class="bar c-cyan" style="--w:88%"></div><span class="val">38.3</span></div>
-      <div class="row"><span>Arabizi</span><div class="bar c-purple" style="--w:97%"></div><span class="val">42.1</span></div>
-      <div class="row"><span>Arabic script</span><div class="bar c-coral" style="--w:100%"></div><span class="val">43.6</span></div>
-    </div>
     <div class="stack">
-      <div class="stat"><div class="big">1.38×</div><div class="lbl">tokens for the 60 policies in Arabic against the same 60 in English</div></div>
-      <div class="card c-navy flat"><h4>Why it matters</h4><p class="small mb0">Arabic riders pay more of the budget and fill the window sooner. Measure it for the model you choose.</p></div>
+      <div class="stat"><div class="big">1.38×</div><div class="lbl">tokens for the 60 policies in Arabic against the same 60 in English (Lab 1.1)</div></div>
+      <div class="card c-navy flat"><h4>Why it matters</h4><p class="small mb0">Arabic riders use more of the budget and fill the window sooner. Measure it for the model you choose.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Bars: mean tokens per 100 characters over the 300 messages, by language. The fair comparison is the 1.38 on the right: the same content in both languages. A tokenizer trained on more Arabic narrows the gap, so this number belongs to this tokenizer only. Ask: who on the team would notice this in a cost forecast?</p></aside>
+  <aside class="notes"><p>A recall slide. FN-105 (How Machine Learning and Language Models Work) introduced tokens and the context window; AE-202 (Deep Learning and Generative AI Fundamentals, Day 3, "Tokens, including Arabic") teaches how a tokenizer cuts text, why Arabic costs more and how normalisation folds spelling variants. This course uses two facts: the count drives the cost and the window, and Arabic costs more. Per 100 characters, Lab 1.1 measures 28.8 tokens in English, 38.3 in mixed messages, 42.1 in Arabizi and 43.6 in Arabic script; the fair comparison is the 1.38, the same 60 policies in both languages, and it belongs to this tokenizer only. The bill comes from the usage field of each real response.</p></aside>
 </section>
 
 <section class="slide" id="what-a-request-sends" data-label="One request" data-lo="LO1">

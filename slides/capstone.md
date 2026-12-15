@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -112,7 +112,7 @@ Rehearse once, record a backup, try the demo on this screen.
 
 - **Your project stays yours:** keep it reproducible and add the next improvement you named today
 - **The follow-up task:** extend your evaluation set to 80 cases and run it again after one change of model
-- **Next Academy courses:** AE-303 Evaluation-Driven Development for Language Model Applications, AE-304 Retrieval and Knowledge Engineering, or AE-302 Agentic Systems Engineering
+- **Next Academy courses:** AE-303 Evaluation-Driven Development for Language Model Applications, AE-304 Retrieval and Knowledge Engineering for Language Model Systems, or AE-302 Agentic Systems Engineering: Loops, Context and Harnesses
 
 #### [capstone#thanks] Thank you
 

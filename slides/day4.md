@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -51,20 +51,22 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Report pass rates per category
 - Re-run the set after a change and compare
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#why-eval-set] One command that says what still works, before anyone changes anything
 
-*A small evaluation set*
+*Knowing what still works*
 
-- Prompts, models and thresholds change every week; **trying a few messages by hand** misses what broke elsewhere.
-- A golden case is **an input, the day it arrived, and what must be true** of the output.
-- Checked **by code**, so the run is the same for everyone and takes seconds.
-- Forty cases will not prove the assistant is good; they show quickly when it got **worse**.
+- Prompts, models and thresholds change weekly; **trying a few messages by hand** misses what broke elsewhere.
+- A golden case is **an input, the day it arrived, and what must be true** of the output; together they are the evaluation set.
+- Checked **by code**: the same for everyone, in seconds.
+- Forty cases will not prove the assistant is good; they show quickly when it got **worse**, a regression.
 
 - **In the case study.** The rider experience manager asks for one number per category before every release: extraction, tool use and grounded answers.
 
 #### [day4#golden-cases] Forty cases across the three things the assistant does
 
-*Lab 4.1 · step 1*
+*Golden cases*
 
 | Category | Cases | What must be true |
 | --- | --- | --- |
@@ -80,7 +82,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 #### [day4#check-per-category] A check per category, each returning pass and a reason
 
-*Lab 4.1 · step 2*
+*Checks by code*
 
 ```python
 # file: Lab 4.1 · check_case()
@@ -96,9 +98,9 @@ ok = not out["abstained"] and e["cite"] in out["citations"] and e["answer_contai
 
 > **The reason matters as much as the verdict:** it says where to look first.
 
-#### [day4#run-results] The run: extraction and tools pass, grounded answers fail 5 of 16
+#### [day4#run-results] The first run: which category fails, and why?
 
-*Lab 4.1 · step 3*
+*The first run*
 
 | Category | Passed |
 | --- | --- |
@@ -112,7 +114,7 @@ ok = not out["abstained"] and e["cite"] in out["citations"] and e["answer_contai
 
 #### [day4#change-rerun] Change one setting, run the whole set again
 
-*Lab 4.1 · step 4*
+*Re-run after a change*
 
 **0.69 → 0.62** grounded pass rate when the abstention threshold drops from 7 to 4
 
@@ -155,18 +157,20 @@ Write code-based checks for 40 golden cases, run them against the assistant, rep
 - Measure agreement and kappa against labels
 - Decide when a model grader can be trusted
 
-#### [day4#when-model-grades] Some properties need a reader: is every claim in the answer supported by its passage?
+Course map: Day 4 of 4, session 2 of 4
 
-*One model grader*
+#### [day4#when-model-grades] Some properties need a reader: is the answer faithful, every claim supported by its passage?
+
+*When code cannot check*
 
 - **Code can check.** The citation exists, the number appears, the JSON is valid, the answer abstained.
 - **A reader is needed for.** An answer that adds "you also get a free day pass" to a passage that never said so.
 
-> **A grader is a model too,** with its own errors. Measure it before you trust its numbers.
+> A model grader (LLM-as-a-judge; LLM: large language model) is a model that judges replies, **with its own errors.** Measure it before trusting its numbers.
 
 #### [day4#grader-prompt] One binary question, defined, with a verdict code can parse
 
-*Lab 4.2 · steps 1 and 2*
+*The grader's prompt*
 
 ```
 # file: Lab 4.2 · grader_prompt()
@@ -180,24 +184,24 @@ and nothing else: {"verdict": "PASS" or "FAIL", "reason": "one sentence"}.
 
 #### [day4#labels] Thirty answers labelled by people, with the kind of fault
 
-*Lab 4.2 · reference state*
+*Labels by people*
 
 - **18** faithful: the answer repeats what the passage says
 - **6** a changed number: SAR 16 becomes SAR 18
 - **6** an unsupported addition: a promise the passage never made
 
-#### [day4#kappa] Kappa gives no credit for agreement that chance alone would reach
+#### [day4#kappa] Kappa scores agreement with no credit for what chance alone would reach
 
-*Lab 4.2 · step 3*
+*Agreement beyond chance*
 
 - **A grader that always says PASS.** Agrees on the 18 faithful answers: agreement 0.60, kappa 0.
-- **The formula.** kappa = (p_o - p_e) / (1 - p_e), where p_e is the chance both say PASS plus the chance both say FAIL.
+- **The formula.** kappa = (p_o - p_e) / (1 - p_e): p_o is the share where grader and label agree, p_e the chance both say PASS plus the chance both say FAIL.
 
 > **The transport authority's rule, set before the run:** trust the grader when agreement is at least 0.85 and kappa at least 0.6.
 
-#### [day4#grader-results] Same grader, same answers, inputs swapped: agreement fell from 1.0 to 0.40
+#### [day4#grader-results] Same grader, same answers, inputs swapped: what happens to agreement?
 
-*Lab 4.2 · step 4 and stretch*
+*Order of the inputs*
 
 | Order of the inputs | Agreement | Kappa | Verdicts that changed |
 | --- | --- | --- | --- |
@@ -241,7 +245,9 @@ Write a binary faithfulness grader and measure its agreement with 30 labelled an
 - Score prompt variants on accuracy, parse rate and input tokens
 - Record the chosen variant with its numbers
 
-#### [day4#examples-teach] Examples teach what the instructions leave out: the boundaries and the reply's shape
+Course map: Day 4 of 4, session 3 of 4
+
+#### [day4#examples-teach] One example pair, sent before the real message
 
 *Examples in the prompt*
 
@@ -254,17 +260,19 @@ Write a binary faithfulness grader and measure its agreement with 30 labelled an
 
 #### [day4#score-variants] Score every prompt variant on the same set: accuracy, parse rate, tokens
 
-*Lab 4.3 · step 1*
+*Scoring variants*
 
-- **0.81** right desk, instructions alone, 36 messages
+Instructions and no examples: a zero-shot prompt.
+
+- **0.81** right desk, 36 messages, zero-shot
 - **0.92** replies that parsed as the JSON asked for
 - **140** input tokens per call
 
 > **Six messages per desk**, fixed by a seed; two of the six fares messages ask for money back after a delay, two after a cancellation.
 
-#### [day4#random-draws] Six random examples: the score depends on the draw
+#### [day4#random-draws] Six random examples: does the score depend on the draw?
 
-*Lab 4.3 · step 2*
+*Random examples*
 
 | Draw | Accuracy | What the draw does not show |
 | --- | --- | --- |
@@ -276,31 +284,31 @@ Write a binary faithfulness grader and measure its agreement with 30 labelled an
 
 #### [day4#design-examples] Design the examples: every label, both sides of each exception, none from the set
 
-*Lab 4.3 · step 3*
+*Designed examples*
 
 - One example per desk, each an ordinary case.
 - The exception and its ordinary case: a delay to FARES with money asked, a delay to OPS without.
 - English, Arabic and Arabizi among them.
 - No example taken from the evaluation set.
-- The last example not from the desk most examples share; every reply in the same JSON.
+- The last example not from the most common desk: models lean to what they saw last, a recency bias. Every reply in the same JSON.
 
 - **0.94** accuracy with the 8 designed examples; all parsed
 - **540** input tokens per call, against 140 without examples
 
-#### [day4#two-traps] Two example sets that go wrong in opposite ways
+#### [day4#two-traps] Two other sets of eight examples
 
-*Lab 4.3 · step 4*
+*Two more sets*
 
 | Set of 8 | Accuracy | Parsed | What happened |
 | --- | --- | --- | --- |
-| Six from OPS, one FOUND, one FARES | 0.78 | 1.00 | messages no example resembles go to OPS |
+| Six from OPS, one FOUND, one FARES | 0.78 | 1.00 | messages no example resembles go to OPS: majority-label bias |
 | Designed, last reply written as a sentence | 0.00 | 0.00 | every reply copied the sentence |
 
 > **Replies tend to copy the shape the examples show**, even against the instruction: keep the parse rate in every score.
 
 #### [day4#variant-table] Choose the variant on the table, and write the choice down
 
-*Lab 4.3 · step 5*
+*Choosing a variant*
 
 | Variant | Accuracy | Parsed | Input tokens |
 | --- | --- | --- | --- |
@@ -311,14 +319,14 @@ Write a binary faithfulness grader and measure its agreement with 30 labelled an
 
 > **400 extra tokens a call** is 4 million input tokens a day at 10,000 complaints: the table shows what they buy.
 
-#### [day4#checks-elsewhere] Personal data and planted instructions are checked around the model; AE-207 builds those checks
+#### [day4#checks-elsewhere] Personal data and prompt injections are checked around the model, not by it
 
 *What the reference assistant also does*
 
 - The reference assistant of Lab 4.4 masks phone numbers, ID numbers and names before the model and the log, flags instruction-like text in messages and documents, and blocks a refund promise in the reply.
 - Keep these provided checks switched on in the capstone, and state what they do not cover.
 
-> **AE-207 (responsible and secure AI engineering)** designs and measures such checks, starting from this assistant.
+AE-207 designs and measures such checks.
 
 #### [day4#check-examples] Why do general questions go to operations?
 
@@ -356,6 +364,8 @@ Route 36 rider messages to six desks with the instructions alone, with random ex
 - Test the service on recorded model responses
 - Report cost per 1,000 requests from measured usage
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#service-shape] Two endpoints, typed at the door
 
 *Packaging the assistant as a service*
@@ -373,22 +383,22 @@ def ask(req: Ask) -> Reply:
     return Reply(answer=out["answer"], ...)
 ```
 
-- **Ask.** text of 1 to 2,000 characters; an optional date. An empty message gets 422 before any model call.
+- **Ask.** text of 1 to 2,000 characters; an optional date. An empty message is refused before any model call.
 - **Reply.** answer, kind, citations, abstained, flags, and the AI disclosure. Never the input.
 
 #### [day4#record-replay] Record the model's responses once; replay them in every test
 
-*Lab 4.4 · step 2*
+*Record and replay*
 
 1. **Record** call the model, store each response under a hash of the request
 2. **Replay** return the stored response; no network, no key
 3. **Unknown request** raise, so a test never reaches the model by accident
 
-> **43 responses for 12 cases.** The tape is data: read it in review, commit it with the tests, re-record on purpose.
+> **43 responses for 12 cases.** The stored responses are the tape: data to read in review, commit with the tests, re-record on purpose.
 
 #### [day4#tests] Four tests, in 1.6 seconds, with no network
 
-*Lab 4.4 · step 3*
+*Service tests*
 
 | Test | What it protects |
 | --- | --- |
@@ -397,9 +407,9 @@ def ask(req: Ask) -> Reply:
 | An empty message is refused with 422 | validation before any call |
 | An unrecorded request raises | tests that cannot spend money by accident |
 
-#### [day4#bad-body-status] A typed handler refuses a bad body with 422 before any model call
+#### [day4#bad-body-status] A bad body sent to a typed handler and to one written by hand: what status comes back?
 
-*Typed at the door*
+*Bad requests*
 
 | Handler | Body sent | Status and reply |
 | --- | --- | --- |
@@ -411,7 +421,7 @@ def ask(req: Ask) -> Reply:
 
 #### [day4#cost-1000] Cost per 1,000 requests, from measured use on a realistic mix
 
-*Lab 4.4 · step 4*
+*Cost per 1,000 requests*
 
 - **1.7** model calls per request on the 40 golden cases
 - **841 / 70** input and output tokens per request

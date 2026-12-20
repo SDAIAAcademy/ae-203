@@ -98,9 +98,8 @@ with yours, one step at a time, and run the evaluation after each step.
 | Evaluation | 20 | at least 40 cases, two logged runs with one stated change between them, failures explained |
 | Prompt design and stated limits | 15 | prompt variants (instructions, examples) compared on the evaluation set with the numbers and the choice recorded; the provided checks kept on; limits stated honestly |
 
-The repository is 60% of the course grade and the live defence is 20%. The other 20% is the supervised entry quiz and
-exit check, taken without AI assistance. To pass you need 70% overall, with at least 60% on this rubric and at least
-60% on the supervised check.
+The repository is 75% of the course grade and the live defence is 25%. To pass you need 70% overall, with at least
+60% on this rubric.
 
 ## After the course
 

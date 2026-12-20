@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.8.0 (2026-12-20)
+
+The course promises only what it holds, and Lab 2.2 counts its repairs correctly. No data, checkpoint key or practice-question key changed.
+
+- Assessment: the supervised entry quiz and exit check are no longer promised, because the course holds no paper for them. Their 20% is shared among the other parts: the capstone repository is now 75% of the grade (it was 60%) and the live defence 25% (it was 20%). Passing is 70% overall, with at least 60% on the capstone rubric.
+- AI policy: the first attempts at Labs 2.1 and 2.3 stay without AI assistance; only the check leaves the sentence.
+- Pre-work: the course never held a pre-work file. The README now gives a short list to revise before Day 1, the setup of the labs and the practice questions as a self-check; the format line says so.
+- Lab 2.2, solution: the message sent to the human queue counts as 2 repairs, which it had, not 3. The lab prints 0.22 mean attempts, as the slide `repair-loop` says, not 0.24. The notes of that slide and the answer key no longer explain a difference.
+
 ## 2027.7.0 (2026-12-20)
 
 Corrections after a check of every figure against the labs' full runs on the stand-in. No lab computation, data, checkpoint key or practice-question key changed.

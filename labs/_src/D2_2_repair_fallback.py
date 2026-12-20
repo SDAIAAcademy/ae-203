@@ -148,7 +148,7 @@ def process(sample: list[dict]) -> pd.DataFrame:
             with queue.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"id": m["id"], "text": m["text"], "error": str(err).splitlines()[0]},
                                    ensure_ascii=False) + "\n")
-            rows.append({"id": m["id"], "lang": m["lang"], "outcome": "queued", "attempts": 3, "fields_right": 0})
+            rows.append({"id": m["id"], "lang": m["lang"], "outcome": "queued", "attempts": 2, "fields_right": 0})
         # END SOLUTION
     return pd.DataFrame(rows)
 

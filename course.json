@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-203",
   "code": "AE-203",
-  "version": "2027.7.0",
+  "version": "2027.8.0",
   "lang": "en",
   "title": {
     "en": "Building Applications on Language Models",
@@ -78,7 +78,7 @@
     "summary": "The case organisation is a public transport authority in a fictional city, with four metro lines and eight bus routes. Participants build its bilingual rider assistant: token and cost estimates, one client for hosted and local models, versioned instructions, retries, typed extraction from 300 rider messages in Arabic, English and Arabizi, tool calls to a trip-status and a ticket service, conversations kept and trimmed by the client, grounded answers with citations and abstention over 120 policy pages, a 40-case evaluation set with a validated model grader, prompt examples chosen on an evaluation set, and a tested web service. All data is synthetic and generated with a fixed seed."
   },
   "format": "intensive",
-  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task",
   "hours": {
     "instruction": 6,
     "lab": 7,

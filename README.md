@@ -9,7 +9,7 @@ Build a tested bilingual assistant service on any language model: typed outputs,
 
 Participants build a bilingual rider assistant for a fictional transit authority on top of any language model, hosted or open-weight. They call models through a provider-neutral interface with timeouts, retries and a fallback, extract validated structured data from rider messages, add tool calls to a synthetic trip-status service, keep conversations on the client, ground answers in a policy corpus with citations and abstention, write a small evaluation set and choose the examples in a prompt with it. The result is a small tested web service.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 **Course page:** https://sdaiaacademy.github.io/ae-203/
 <!-- /academy:title -->
@@ -46,14 +46,14 @@ All data is synthetic and generated with a fixed seed by `labs/prepare_data.py`:
 
 ## How the course runs
 
-- **Pre-work:** two hours of guided study on HTTP, JSON and tokens, checked by an entry quiz at the start of Day 1.
+- **Before Day 1:** revise four things: calling a web API from Python, reading and writing JSON, writing and running a unit test, and tokens and the context window (FN-101, FN-102 and FN-105 cover them). Set up the labs with the Quick start in [`labs/README.md`](labs/README.md) and run the first cell of Lab 1.1. The [practice questions](https://sdaiaacademy.github.io/ae-203/practice.html) are a self-check; they carry no marks.
 - **Teaching days:** four days of four sessions; every session ends in a 25-minute lab on the case. Each lab starts from a supplied reference state and has a solution, so no lab depends on another.
 - **Capstone day:** the defence of the capstone repository.
 - **Follow-up task (tracked):** the evaluation set extended to 80 cases and re-run after one change of model.
 
-**Assessment.** A supervised entry quiz and exit check without AI assistance (read a request and response trace, spot a schema violation, estimate token cost, count the input tokens of a conversation turn): 20%. The capstone repository on the five-criterion rubric: 60%. The live defence, in which the participant runs the evaluation and explains a failing case the assessor selects: 20%. Passing takes 70% overall, with at least 60% on the capstone rubric and at least 60% on the supervised check. Evaluation run logs with timestamps and the commit history show the work is the participant's own; in the defence the assessor adds one new test case, and the participant predicts the result and then checks it.
+**Assessment.** The capstone repository on the five-criterion rubric: 75%. The live defence, in which the participant runs the evaluation and explains a failing case the assessor selects: 25%. Passing takes 70% overall, with at least 60% on the capstone rubric. Evaluation run logs with timestamps and the commit history show the work is the participant's own; in the defence the assessor adds one new test case, and the participant predicts the result and then checks it.
 
-**AI policy.** No AI assistance in the supervised checks and in the first attempt at the schema and tool-calling labs. In the other labs the course assistant hints and explains but does not write the module. Any AI assistance is allowed in the capstone, which the participant defends live.
+**AI policy.** No AI assistance in the first attempt at the schema and tool-calling labs. In the other labs the course assistant hints and explains but does not write the module. Any AI assistance is allowed in the capstone, which the participant defends live.
 
 **Responsible use.** Rider messages carry lettered Arabic placeholder names (the "so-and-so", such as Fulana-C Al-Fulani-C), synthetic phone numbers and identity numbers, so the reference assistant's provided checks mask personal data before it reaches a model or a log (AE-207 teaches those checks), and participants use the national data classification levels to decide which content may go to a hosted model and which must stay on a local one. Answers the corpus cannot support are declined, and the service tells riders they are talking to an AI assistant, as the SDAIA generative AI guidelines expect.
 

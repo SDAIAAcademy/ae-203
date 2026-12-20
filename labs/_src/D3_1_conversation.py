@@ -186,7 +186,7 @@ except NotImplementedError:
     print("trim not written yet")
 
 # %% [markdown]
-# 🔍 **Look at** · the state line costs a dozen tokens and survives any trimming. Choose what goes in it on purpose:
+# 🔍 **Look at** · the state line costs about 20 tokens and survives any trimming. Choose what goes in it on purpose:
 # the facts later turns depend on (route, date, ticket id), not a summary of everything.
 
 # %% [markdown]

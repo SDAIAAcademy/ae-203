@@ -10,14 +10,14 @@
   <div class="kicker">Review of Day 1</div>
   <h2>What changes when the assistant moves to a local server?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The data protection officer rules that messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?</p>
+    <p class="lead">Messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?</p>
     <div class="opts">
-      <div class="opt" data-why="Assumes every provider needs its own code; a compatible server needs only configuration">Rewrite the calls for the local server's own API</div>
-      <div class="opt" data-why="Confuses the protocol with the tokenizer; counting does not change how calls are made">Replace the token counter before anything else</div>
+      <div class="opt" data-why="Assumes every provider needs its own code">Rewrite the calls for the local server's own API</div>
+      <div class="opt" data-why="Confuses the protocol with the tokenizer">Replace the token counter before anything else</div>
       <div class="opt" data-ok>Only the base URL, the key and the model name</div>
       <div class="opt" data-why="Thinks a local model removes the need for the tests; another model needs them more">Nothing, and the tests can be skipped</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A server that speaks the same protocol needs only new settings; the behaviour still has to be tested on the new model.</div>
+    <div class="callout tip why"><b>Why.</b> The same protocol needs only new settings; the behaviour must still be tested on the new model.</div>
   </div>
   <aside class="notes"><p>Answer: C. Use the wrong answers to recap: the shapes differ (Session 2), tests pin behaviour (Session 3). Keep it to three minutes.</p></aside>
 </section>
@@ -177,9 +177,9 @@ Reply with the corrected JSON only.</code></pre>
   </div>
   <div class="cols cols-2 mt frag">
     <div class="stat"><div class="big">80% → 98%</div><div class="lbl">valid, before and after repairs, on 50 messages (stand-in)</div></div>
-    <div class="stat"><div class="big">0.24</div><div class="lbl">repairs per message on average</div></div>
+    <div class="stat"><div class="big">0.22</div><div class="lbl">repairs per message on average</div></div>
   </div>
-  <aside class="notes"><p>Press 1 to 3: validate, repair, queue. Before press 3, ask: why stop at two repairs and not five? (Each one costs a full call and the rider's time; the second paragraph says more.) Before press 4, ask the room to guess the valid rate after repairs. Press 4: 80% to 98% on the stand-in, 0.24 repairs a message. Lab 2.2 step 2.</p><p>Nine replies were repaired, one went to the queue. The cap bounds cost and latency: a third repair rarely succeeds where two failed, and a person handles the rest faster. With a hosted model, record the repairs per message: it is a cost line in the capstone README.</p></aside>
+  <aside class="notes"><p>Press 1 to 3: validate, repair, queue. Before press 3, ask: why stop at two repairs and not five? (Each one costs a full call and the rider's time; the second paragraph says more.) Before press 4, ask the room to guess the valid rate after repairs. Press 4: 80% to 98% on the stand-in, 0.22 repairs a message. Lab 2.2 step 2.</p><p>Nine replies were repaired with one repair each, and one went to the queue after two: 11 repairs on 50 messages. The lab prints 0.24 as mean attempts, because it counts the queued message as 3. The cap bounds cost and latency: a third repair rarely succeeds where two failed, and a person handles the rest faster. With a hosted model, record the repairs per message: it is a cost line in the capstone README.</p></aside>
 </section>
 
 <section class="slide" id="human-queue" data-label="Human queue" data-lo="LO2">
@@ -421,7 +421,7 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}</
     <div class="ev call frag"><b>model 2</b><code>create_ticket(category="delay", route="M3", ...)</code></div>
     <div class="ev final frag" data-frag="m3"><b>model 3</b>On 2026-11-10, M3 ran 12 minutes late (vehicle breakdown). I opened ticket DT-1001.</div>
   </div>
-  <p class="small mt-s frag" data-frag="m3">Three model calls; the workflow made one.</p>
+  <p class="small mt-s frag" data-frag="m3">Three model calls; the workflow made two: one extraction and one repair.</p>
   <aside class="notes"><p>The rider's message is visible; ask the room to guess the number of calls. Press 1 to 3: one model call each; the third writes the reply. Lab 2.4 step 2.</p><p>Each model call resends the instructions, both tool definitions and the growing conversation, which is why the tokens grow faster than the calls. Point at the final text: the model wrote it, so whatever checks the assistant's reply must read it, not only the tool results.</p></aside>
 </section>
 

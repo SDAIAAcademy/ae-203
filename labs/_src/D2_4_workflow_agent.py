@@ -233,5 +233,5 @@ except NotImplementedError:
 # <details><summary>Answer</summary>No: a rule written in a policy is code. The model can explain it; code applies
 # it.</details>
 #
-# **Carry forward.** The assistant's reference keeps both: a fixed path for complaints and a tool loop where the model
-# must choose. Day 3 adds the policy pages.
+# **Carry forward.** The reference assistant uses both ideas for every complaint: a fixed extraction first, then a tool
+# loop where the model must choose. Day 3 adds the policy pages.

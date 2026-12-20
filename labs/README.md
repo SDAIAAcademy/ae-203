@@ -56,10 +56,10 @@ Free models change often. If the default disappears or is busy, pick another fre
 | 3 | A provided retriever, measured before use | [`D3_2_search.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_2_search.ipynb) | none |
 | 3 | Answers with citations | [`D3_3_citations.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_3_citations.ipynb) | 60 |
 | 3 | Saying the answer is not there | [`D3_4_abstention.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D3_4_abstention.ipynb) | 60 |
-| 4 | A small evaluation set | [`D4_1_eval_set.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb) | about 100 |
+| 4 | A small evaluation set | [`D4_1_eval_set.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_1_eval_set.ipynb) | about 150 |
 | 4 | One model grader, checked against labels | [`D4_2_grader.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_2_grader.ipynb) | 30 |
 | 4 | Examples in the prompt, chosen with the evaluation set | [`D4_3_examples.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_3_examples.ipynb) | about 250 (about 130 with `AE203_QUICK=1`) |
-| 4 | Packaging the assistant as a service | [`D4_4_service.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb) | about 20, then none (replayed) |
+| 4 | Packaging the assistant as a service | [`D4_4_service.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-203/blob/main/labs/D4_4_service.ipynb) | about 110, then none (replayed) |
 
 Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until you fill them in; the cell after each one supplies a reference result, so the rest of the notebook still runs. Complete versions are in `solutions/`. Stretch cells are optional.
 

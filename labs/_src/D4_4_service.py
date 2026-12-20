@@ -292,8 +292,8 @@ except NotImplementedError:
     print("Settings or cost_per_1000 not written yet")
 
 # %% [markdown]
-# 🔍 **Look at** · calls per request. A complaint that checks the trip status and opens a ticket makes three model
-# calls; a question makes one. The mix of requests decides the bill as much as the price does.
+# 🔍 **Look at** · calls per request. A complaint that checks the trip status and opens a ticket makes four model
+# calls, one to extract and three in the tool loop; a question makes one. The mix of requests decides the bill as much as the price does.
 
 # %% [markdown]
 # ## ✱ Stretch · Run the service and call it from the command line

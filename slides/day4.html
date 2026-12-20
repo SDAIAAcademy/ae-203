@@ -103,7 +103,7 @@ ok = not out["abstained"] and e["cite"] in out["citations"] and e["answer_contai
   <div class="kicker">Checkpoint</div>
   <h2>A case that fails for the wrong reason</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">The data protection officer finds that GC-12 fails because its gold date is wrong: the message says Thursday, which was the 12th, but the label says the 13th. The release is today. What should she do?</p>
+    <p class="lead">The data protection officer finds that a golden case fails because its gold date is wrong: the message says Thursday, which was the 12th, but the label says the 13th. The release is today. What should she do?</p>
     <div class="opts">
       <div class="opt" data-ok>Correct the label, note why in the history, and re-run the whole set</div>
       <div class="opt" data-why="Hides a known problem; the set slowly stops measuring anything">Delete the case so the run passes</div>
@@ -182,9 +182,9 @@ and nothing else: {"verdict": "PASS" or "FAIL", "reason": "one sentence"}.</code
   <div class="kicker">Checkpoint</div>
   <h2>Can this grader be used?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A grader reaches agreement 0.90 on the 30 labels. It catches every changed number but misses four of the six unsupported additions. The operations control duty manager wants to report its pass rate for grounded answers.</p>
+    <p class="lead">A grader reaches agreement 0.87 on the 30 labels. It catches every changed number but misses four of the six unsupported additions. The operations control duty manager wants to report its pass rate for grounded answers.</p>
     <div class="opts">
-      <div class="opt" data-why="Treats overall agreement as the whole story; the misses fall on one kind of fault">Yes: 0.90 is above the 0.85 rule</div>
+      <div class="opt" data-why="Treats overall agreement as the whole story; the misses fall on one kind of fault">Yes: 0.87 is above the 0.85 rule</div>
       <div class="opt" data-why="Throws away a grader that is reliable for numbers">No: a grader that misses anything cannot be used</div>
       <div class="opt" data-why="Raises the score by changing the labels, not the grader">Yes, after relabelling the four additions as faithful</div>
       <div class="opt" data-ok>Yes for changed numbers, with its weakness on additions stated next to every result</div>
@@ -259,7 +259,7 @@ and nothing else: {"verdict": "PASS" or "FAIL", "reason": "one sentence"}.</code
       <div class="stat"><div class="big">540</div><div class="lbl">input tokens per call, against 140 without examples</div></div>
     </div>
   </div>
-  <aside class="notes"><p>Press 1: labels and exceptions. Press 2: languages, and nothing from the set; ask why. Press 3: the order, and the name of the lean, recency bias. Ask the room to guess the accuracy before press 4. Lab 4.3 step 3.</p><p>An example taken from the evaluation set lets the model copy the answer it is then tested on, and the score measures the prompt's memory. The lab's check refuses any overlap. Order matters because models lean towards what they saw last; ending on the general desk keeps that lean harmless here. The two remaining errors are messages the stand-in misreads, not routing mistakes: read them before adding more examples.</p></aside>
+  <aside class="notes"><p>Press 1: labels and exceptions. Press 2: languages, and nothing from the set; ask why. Press 3: the order, and the name of the lean, recency bias. Ask the room to guess the accuracy before press 4. Lab 4.3 step 3.</p><p>An example taken from the evaluation set lets the model copy the answer it is then tested on, and the score measures the prompt's memory. The lab's check refuses any overlap. Order matters because models lean towards what they saw last; ending on the general desk keeps that lean harmless here. The two remaining errors are ordinary cancellations sent to FARES: the set shows a cancellation that asks for money back, but no ordinary one beside it. Read the errors before adding more examples.</p></aside>
 </section>
 
 <section class="slide" id="two-traps" data-label="Two sets" data-lo="LO6">
@@ -391,7 +391,7 @@ def ask(req: Ask) -> Reply:
     <div class="stat frag"><div class="big">841 / 70</div><div class="lbl">input and output tokens per request</div></div>
     <div class="stat frag"><div class="big">0.11 to 3.58</div><div class="lbl">per 1,000 requests at the two example prices of Lab 1.1</div></div>
   </div>
-  <div class="callout warn mt frag"><b>The mix decides the bill.</b> A complaint that checks status and opens a ticket makes three calls; a question makes one.</div>
+  <div class="callout warn mt frag"><b>The mix decides the bill.</b> A complaint that checks status and opens a ticket makes four calls; a question makes one.</div>
   <aside class="notes"><p>Press 1 to 3: calls per request, tokens per request, cost per 1,000; before each, ask the room to estimate. Press 4: why the mix matters. Lab 4.4 step 4.</p><p>The example prices are numbers to compute with, not any provider's price; participants take real ones from the provider's page on the day they decide. Token counts come from the stand-in's usage (counted with the open tokenizer), so they are close to, not equal to, a hosted model's. Settings come from the environment: provider, model, status timeout, abstention threshold.</p></aside>
 </section>
 

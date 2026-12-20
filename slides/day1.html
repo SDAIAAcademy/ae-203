@@ -290,8 +290,8 @@ usage = resp.usage</code></pre>
     <tr><td>Length, order</td><td>at most 60 words, the next step last</td><td>one line a complaint, figures first</td></tr>
   </table>
   <div class="cols cols-2 mt-s">
-    <div class="chat frag"><div class="msg ai"><span class="who">For the rider</span>Your bus was 31 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used.</div></div>
-    <div class="chat frag"><div class="msg ai"><span class="who">For the duty manager</span>B27 · 2026-11-14 · delay 31 min · refund-eligible (P03.1) · claim not yet made</div></div>
+    <div class="chat frag"><div class="msg ai"><span class="who">For the rider</span>Your bus was 30 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used.</div></div>
+    <div class="chat frag"><div class="msg ai"><span class="who">For the duty manager</span>B27 · 2026-11-12 · delay 30 min · refund-eligible (P03.1) · claim not yet made</div></div>
   </div>
   <aside class="notes"><p>The table is visible: three things the instructions name. Ask: from the same delay, what should the rider read? Press 1: the rider's reply. Ask the same for the duty manager. Press 2: the summary.</p><p>The facts are the same; the reader decides the words. Each instruction is a property a test can check, as in Lab 1.3: count the words of the rider's reply, check its script matches the rider's message, check that no section id such as P03.1 appears in it. "Be clear and concise" is not testable; "at most 60 words, no internal codes" is. The 25-minute bus threshold is the transport authority's refund policy in the lab data.</p></aside>
 </section>
@@ -513,7 +513,7 @@ def test_declines_off_topic(system):
     </div>
     <div class="callout tip why"><b>Why.</b> A 400 means the request is wrong. Retries and fallbacks only repeat the mistake; the fix is in the code.</div>
   </div>
-  <aside class="notes"><p>Answer: C. Follow-up: what does the rider see meanwhile? A short message that the answer is delayed, and the error reaches the team through the logs and the health check of Lab 4.4.</p></aside>
+  <aside class="notes"><p>Answer: C. Follow-up: what does the rider see meanwhile? A short message that the answer is delayed, and the error reaches the team through the service's logs.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">

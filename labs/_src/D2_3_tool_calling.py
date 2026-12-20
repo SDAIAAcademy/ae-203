@@ -184,7 +184,7 @@ llm.check(len(transcripts["malformed"]) == 2, "the malformed call was repaired o
 
 # %% [markdown]
 # 🔍 **Look at** · the malformed case. The model copied the rider's words ("bas 21") into the argument; the error named
-# the pattern, and the second call was right. Without validation, "bas 27" would have reached the service.
+# the pattern, and the second call was right. Without validation, "bas 21" would have reached the service.
 
 # %% [markdown]
 # ## 4 · A test suite for the tool (7')

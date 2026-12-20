@@ -163,7 +163,7 @@
     <div class="card c-teal frag"><h4>The passages that answer</h4><p class="small mb0">Found by search, cited in the reply.</p></div>
   </div>
   <p class="small mt frag">An answer drawn only from supplied passages is <dfn data-term="grounded|grounding">grounded</dfn>; search first, then write: <dfn data-term="retrieval-augmented generation|RAG">retrieval-augmented generation</dfn> (RAG).</p>
-  <aside class="notes"><p>The recap line is visible: a hallucination is fluent and false (FN-105 calls it fabrication). Ask: a rider asks about delay refunds; where should the answer come from? Press 1: the model's memory, which never held this authority's rules. Press 2: all 120 pages in every prompt. Press 3: only the passages that answer. Press 4: the names: grounded, retrieval-augmented generation. Search depth is AE-304's; here the search is provided and measured.</p><p>All 120 pages are 12,831 tokens with the open tokenizer (counted for this slide): it would fit many context windows, at a cost of about 13,000 input tokens on every one of 10,000 daily messages, against a few hundred for four passages. A real authority's corpus is far larger. Retrieval is a cost decision as much as a quality one.</p></aside>
+  <aside class="notes"><p>The recap line is visible: a hallucination is fluent and false (FN-105 calls it fabrication). Ask: a rider asks about delay refunds; where should the answer come from? Press 1: the model's memory, which never held this authority's rules. Press 2: all 120 pages in every prompt. Press 3: only the passages that answer. Press 4: the names: grounded, retrieval-augmented generation. Search depth is AE-304's; here the search is provided and measured.</p><p>All 120 pages are 12,927 tokens with the open tokenizer (counted for this slide): it would fit many context windows, at a cost of about 13,000 input tokens on every one of 10,000 daily messages, against a few hundred for four passages. A real authority's corpus is far larger. Retrieval is a cost decision as much as a quality one.</p></aside>
 </section>
 
 <section class="slide" id="grounding-pipeline" data-label="The pipeline" data-lo="LO4">
@@ -331,7 +331,7 @@ Claims are made within 14 days...</code></pre>
     <tr><td>in force</td><td class="frag">it is superseded</td></tr>
     <tr><td>supports</td><td class="frag">the needed fact is not in the answer and the cited passage</td></tr>
   </table>
-  <aside class="notes"><p>The five check names are visible. For each, ask when it fails, then press: five presses. This is the check LO4 asks for (Lab 3.3 step 3).</p><p>The lab's fake "A single fare is SAR 5. [P01.9]" fails exists, given and supports. The last check needs a known fact per question (must_contain); in production the evaluation set holds those, and a model grader (Day 4) can check support where no fact is known in advance.</p></aside>
+  <aside class="notes"><p>The five check names are visible. For each, ask when it fails, then press: five presses. This is the check LO4 asks for (Lab 3.3 step 3).</p><p>The lab's fake "A single fare is SAR 5. [P01.9]" fails exists, given, in force and supports. The last check needs a known fact per question (must_contain); in production the evaluation set holds those, and a model grader (Day 4) can check support where no fact is known in advance.</p></aside>
 </section>
 
 <section class="slide" id="cited-wrong-sentence" data-label="One answer" data-lo="LO4">

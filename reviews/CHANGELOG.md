@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.7.0 (2026-12-20)
+
+Corrections after a check of every figure against the labs' full runs on the stand-in. No lab computation, data, checkpoint key or practice-question key changed.
+
+- Day 1: the example replies of `audience-and-level` use a delay that is in the data (B27, 2026-11-12, 30 minutes); the `checkpoint-4` notes no longer say the health check of Lab 4.4 reports errors.
+- Day 2: `repair-loop` shows 0.22 repairs per message (11 on 50), not 0.24, and its notes and the answer key say why Lab 2.2 prints 0.24; `loop-trace` says the workflow made two calls for this message; the stem, two reasons and the explanation of `review-day1` are shorter so that the answered checkpoint fits.
+- Day 3 notes: the 120 pages are 12,927 tokens (`why-retrieve`); the invented citation fails four checks, in force among them (`what-a-citation-proves`).
+- Day 4: the grader of `checkpoint-2` has agreement 0.87, which four misses on 30 labels allow; `checkpoint-1` no longer names a real case; the two errors left in `design-examples` are ordinary cancellations sent to the wrong desk; a complaint with a ticket makes four model calls (`cost-1000`).
+- Lab text, in the labs, their solutions and their sources: Lab 1.1 (checkpoint answer 2), Lab 1.4 and Lab 2.4 (carry forward), Lab 2.3 ("bas 21"), Lab 3.1 (the state line costs about 20 tokens), Lab 4.4 (four model calls). `labs/README.md`: Lab 4.1 makes about 150 model calls and Lab 4.4 about 110.
+- Practice question `lo5-unparsed`: the stem says an unparsed reply gives no verdict, and option A now reports one agreement on all 30, so only the key is right.
+
 ## 2027.6.0 (2026-12-20)
 
 Trainer notes only: no slide text, lab, data, checkpoint key or practice question changed.

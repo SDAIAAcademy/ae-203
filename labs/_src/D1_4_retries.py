@@ -269,4 +269,5 @@ except NotImplementedError:
 # <details><summary>Answer</summary>(2 + 1) × (3 + 1) = 12. Count the library's retries in the worst case, or turn them
 # off as `llm.client()` does.</details>
 #
-# **Carry forward.** The service of Lab 4.4 sets a timeout on every model call and reports failures in its health check.
+# **Carry forward.** In the service of Lab 4.4, every model call runs under the client's timeout, and the timeout of
+# the trip-status service is a setting.

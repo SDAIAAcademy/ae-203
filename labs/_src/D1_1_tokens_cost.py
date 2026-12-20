@@ -226,8 +226,7 @@ except NotImplementedError:
 # isolates the cost of the script.</details>
 #
 # 2. Which part of a request is paid on every call even when the rider writes one word?
-# <details><summary>Answer</summary>The instructions and the tool definitions. Lab 2.1 of the next day keeps them
-# stable so a provider can cache them.</details>
+# <details><summary>Answer</summary>The instructions and the tool definitions.</details>
 #
 # 3. The busiest hour has 0.42 requests per second. Why does that matter more than the daily total?
 # <details><summary>Answer</summary>Rate limits and capacity are per minute; a daily average hides the peak.</details>

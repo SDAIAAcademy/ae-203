@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.7.0"
+version: "2027.8.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-203/index.html"
@@ -19,7 +19,7 @@ Participants build a bilingual rider assistant for a fictional transit authority
 
 **Who it is for:** Practitioners. Graduates and early-career developers who have completed the FN courses or passed the placement test, and software engineers moving into AI work.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 ## The case study
 
@@ -218,4 +218,4 @@ An assistant for one of three supplied cases or an approved own case, submitted 
 
 SDAIA Academy · AI Engineering Track · Building Applications on Language Models
 
-Course version 2027.7.0 · engine 1.1.2 · built 2026-12-20 · commit a3063dd
+Course version 2027.8.0 · engine 1.1.2 · built 2026-12-20 · commit dd056d1

@@ -6,7 +6,7 @@
     "code": "AE-203",
     "title": "Building Applications on Language Models",
     "lang": "en",
-    "version": "2027.6.0"
+    "version": "2027.7.0"
   },
   "questions": [
     {
@@ -132,7 +132,7 @@
     {
       "id": "review-day1-q1",
       "type": "single",
-      "prompt": "The data protection officer rules that messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?",
+      "prompt": "Messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?",
       "options": [
         "Rewrite the calls for the local server's own API",
         "Replace the token counter before anything else",
@@ -142,10 +142,10 @@
       "correct": [
         2
       ],
-      "explanation": "A server that speaks the same protocol needs only new settings; the behaviour still has to be tested on the new model.",
+      "explanation": "The same protocol needs only new settings; the behaviour must still be tested on the new model.",
       "misconceptions": [
-        "Assumes every provider needs its own code; a compatible server needs only configuration",
-        "Confuses the protocol with the tokenizer; counting does not change how calls are made",
+        "Assumes every provider needs its own code",
+        "Confuses the protocol with the tokenizer",
         "",
         "Thinks a local model removes the need for the tests; another model needs them more"
       ],
@@ -459,7 +459,7 @@
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "The data protection officer finds that GC-12 fails because its gold date is wrong: the message says Thursday, which was the 12th, but the label says the 13th. The release is today. What should she do?",
+      "prompt": "The data protection officer finds that a golden case fails because its gold date is wrong: the message says Thursday, which was the 12th, but the label says the 13th. The release is today. What should she do?",
       "options": [
         "Correct the label, note why in the history, and re-run the whole set",
         "Delete the case so the run passes",
@@ -489,9 +489,9 @@
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "A grader reaches agreement 0.90 on the 30 labels. It catches every changed number but misses four of the six unsupported additions. The operations control duty manager wants to report its pass rate for grounded answers.",
+      "prompt": "A grader reaches agreement 0.87 on the 30 labels. It catches every changed number but misses four of the six unsupported additions. The operations control duty manager wants to report its pass rate for grounded answers.",
       "options": [
-        "Yes: 0.90 is above the 0.85 rule",
+        "Yes: 0.87 is above the 0.85 rule",
         "No: a grader that misses anything cannot be used",
         "Yes, after relabelling the four additions as faithful",
         "Yes for changed numbers, with its weakness on additions stated next to every result"
@@ -987,9 +987,9 @@
     {
       "id": "lo5-unparsed",
       "type": "single",
-      "prompt": "The data protection officer runs a grader on 30 labelled answers. Three replies cannot be parsed as JSON. How should the agreement be reported?",
+      "prompt": "The data protection officer runs a grader on 30 labelled answers. Three replies cannot be parsed as JSON, so they give no verdict. How should the agreement be reported?",
       "options": [
-        "Count the three as FAIL, since the grader did not pass them",
+        "Count the three as FAIL and report one agreement on all 30",
         "Count the three as PASS, since most answers are faithful",
         "Re-run the three until they parse and report only the final run",
         "Agreement on the 27 parsed, with 3 unparsed reported"

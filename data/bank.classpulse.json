@@ -67,8 +67,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 12
     },
     {
@@ -103,8 +103,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 23
     },
     {
@@ -139,8 +139,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 34
     },
     {
@@ -175,14 +175,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 43
     },
     {
       "id": "review-day1-q1",
       "type": "single",
-      "prompt": "The data protection officer rules that messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?",
+      "prompt": "Messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?",
       "options": [
         "Rewrite the calls for the local server's own API",
         "Replace the token counter before anything else",
@@ -201,18 +201,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A server that speaks the same protocol needs only new settings; the behaviour still has to be tested on the new model.",
+      "explanation": "The same protocol needs only new settings; the behaviour must still be tested on the new model.",
       "misconceptions": [
-        "Assumes every provider needs its own code; a compatible server needs only configuration",
-        "Confuses the protocol with the tokenizer; counting does not change how calls are made",
+        "Assumes every provider needs its own code",
+        "Confuses the protocol with the tokenizer",
         "",
         "Thinks a local model removes the need for the tests; another model needs them more"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 3
     },
     {
@@ -247,8 +247,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 12
     },
     {
@@ -283,8 +283,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 20
     },
     {
@@ -319,8 +319,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 31
     },
     {
@@ -355,8 +355,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 39
     },
     {
@@ -391,8 +391,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 3
     },
     {
@@ -427,8 +427,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 12
     },
     {
@@ -463,8 +463,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 24
     },
     {
@@ -499,8 +499,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 32
     },
     {
@@ -535,8 +535,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 40
     },
     {
@@ -571,14 +571,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 3
     },
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "The data protection officer finds that GC-12 fails because its gold date is wrong: the message says Thursday, which was the 12th, but the label says the 13th. The release is today. What should she do?",
+      "prompt": "The data protection officer finds that a golden case fails because its gold date is wrong: the message says Thursday, which was the 12th, but the label says the 13th. The release is today. What should she do?",
       "options": [
         "Correct the label, note why in the history, and re-run the whole set",
         "Delete the case so the run passes",
@@ -607,16 +607,16 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 10
     },
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "A grader reaches agreement 0.90 on the 30 labels. It catches every changed number but misses four of the six unsupported additions. The operations control duty manager wants to report its pass rate for grounded answers.",
+      "prompt": "A grader reaches agreement 0.87 on the 30 labels. It catches every changed number but misses four of the six unsupported additions. The operations control duty manager wants to report its pass rate for grounded answers.",
       "options": [
-        "Yes: 0.90 is above the 0.85 rule",
+        "Yes: 0.87 is above the 0.85 rule",
         "No: a grader that misses anything cannot be used",
         "Yes, after relabelling the four additions as faithful",
         "Yes for changed numbers, with its weakness on additions stated next to every result"
@@ -643,8 +643,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 18
     },
     {
@@ -679,8 +679,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 28
     },
     {
@@ -715,8 +715,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 37
     },
     {
@@ -751,8 +751,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo1-local-switch",
@@ -786,8 +786,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo1-shape-arguments",
@@ -821,8 +821,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo2-arabic-digits",
@@ -856,8 +856,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo2-repair",
@@ -891,8 +891,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo2-report-rate",
@@ -926,8 +926,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo2-valid-not-correct",
@@ -957,8 +957,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo3-bad-arguments",
@@ -992,8 +992,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo3-timeout",
@@ -1027,8 +1027,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo3-who-runs",
@@ -1058,8 +1058,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo4-measure-search",
@@ -1093,8 +1093,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo4-superseded",
@@ -1128,8 +1128,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo4-given-not-supported",
@@ -1159,8 +1159,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo5-rerun",
@@ -1194,15 +1194,15 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo5-unparsed",
       "type": "single",
-      "prompt": "The data protection officer runs a grader on 30 labelled answers. Three replies cannot be parsed as JSON. How should the agreement be reported?",
+      "prompt": "The data protection officer runs a grader on 30 labelled answers. Three replies cannot be parsed as JSON, so they give no verdict. How should the agreement be reported?",
       "options": [
-        "Count the three as FAIL, since the grader did not pass them",
+        "Count the three as FAIL and report one agreement on all 30",
         "Count the three as PASS, since most answers are faithful",
         "Re-run the three until they parse and report only the final run",
         "Agreement on the 27 parsed, with 3 unparsed reported"
@@ -1229,8 +1229,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo5-same-format",
@@ -1260,8 +1260,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo7-cost",
@@ -1295,8 +1295,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo7-tests-tape",
@@ -1330,8 +1330,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo7-request-type",
@@ -1361,8 +1361,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo1-cut-off-reply",
@@ -1396,8 +1396,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo7-bad-json-status",
@@ -1431,8 +1431,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000
     },
     {
       "id": "lo1-arabic-share",
@@ -1466,8 +1466,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 9
     },
     {
@@ -1502,8 +1502,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 19
     },
     {
@@ -1538,8 +1538,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 30
     },
     {
@@ -1574,8 +1574,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 27
     },
     {
@@ -1610,8 +1610,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 38
     },
     {
@@ -1647,8 +1647,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 38
     },
     {
@@ -1683,8 +1683,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 9
     },
     {
@@ -1719,8 +1719,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 18
     },
     {
@@ -1755,8 +1755,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 24
     },
     {
@@ -1791,8 +1791,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 37
     },
     {
@@ -1827,8 +1827,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 7
     },
     {
@@ -1864,8 +1864,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 8
     },
     {
@@ -1900,8 +1900,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 9
     },
     {
@@ -1936,8 +1936,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 22
     },
     {
@@ -1972,8 +1972,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 28
     },
     {
@@ -2008,8 +2008,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 38
     },
     {
@@ -2044,8 +2044,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 9
     },
     {
@@ -2080,8 +2080,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 16
     },
     {
@@ -2116,8 +2116,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 24
     },
     {
@@ -2152,8 +2152,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 26
     },
     {
@@ -2188,8 +2188,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797730086000,
-      "updatedAt": 1797730086000,
+      "createdAt": 1797749242000,
+      "updatedAt": 1797749242000,
       "slide": 31
     }
   ]

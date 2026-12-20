@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:28:06Z",
-    "version": "2027.6.0",
-    "commit": "29e05bc"
+    "at": "2026-12-20T06:47:22Z",
+    "version": "2027.7.0",
+    "commit": "a3063dd"
   },
   "lang": "en",
   "dir": "ltr",
@@ -249,7 +249,7 @@
       "n": 27,
       "session": 3,
       "title": "Name the reader, level and length: the same facts read differently",
-      "text": "Who reads the answer Name the reader, level and length: the same facts read differently Instruction For a rider For the duty manager Reader a rider, on a phone the duty manager, at a desk Language, level the rider's language, plain words, no codes English, route codes, policy section ids Length, order at most 60 words, the next step last one line a complaint, figures first For the riderYour bus was 31 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used. For the duty managerB27 · 2026-11-14 · delay 31 min · refund-eligible (P03.1) · claim not yet made",
+      "text": "Who reads the answer Name the reader, level and length: the same facts read differently Instruction For a rider For the duty manager Reader a rider, on a phone the duty manager, at a desk Language, level the rider's language, plain words, no codes English, route codes, policy section ids Length, order at most 60 words, the next step last one line a complaint, figures first For the riderYour bus was 30 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used. For the duty managerB27 · 2026-11-12 · delay 30 min · refund-eligible (P03.1) · claim not yet made",
       "href": "../slides/day1.html#audience-and-level"
     },
     {
@@ -447,7 +447,7 @@
       "n": 3,
       "session": 0,
       "title": "What changes when the assistant moves to a local server?",
-      "text": "Review of Day 1 What changes when the assistant moves to a local server? The data protection officer rules that messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code? Rewrite the calls for the local server's own API Replace the token counter before anything else Only the base URL, the key and the model name Nothing, and the tests can be skipped",
+      "text": "Review of Day 1 What changes when the assistant moves to a local server? Messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code? Rewrite the calls for the local server's own API Replace the token counter before anything else Only the base URL, the key and the model name Nothing, and the tests can be skipped",
       "href": "../slides/day2.html#review-day1"
     },
     {
@@ -564,7 +564,7 @@
       "n": 16,
       "session": 2,
       "title": "Repair an invalid reply at most twice",
-      "text": "A cap on repairs Repair an invalid reply at most twice Ask the extraction → Validate with the schema → Repair reply and error back, twice at most → Queue for a person if still invalid 80% → 98% valid, before and after repairs, on 50 messages (stand-in) 0.24 repairs per message on average",
+      "text": "A cap on repairs Repair an invalid reply at most twice Ask the extraction → Validate with the schema → Repair reply and error back, twice at most → Queue for a person if still invalid 80% → 98% valid, before and after repairs, on 50 messages (stand-in) 0.22 repairs per message on average",
       "href": "../slides/day2.html#repair-loop"
     },
     {
@@ -744,7 +744,7 @@
       "n": 36,
       "session": 4,
       "title": "How many model calls does the loop need for the same ticket?",
-      "text": "A tool loop, traced How many model calls does the loop need for the same ticket? rider metro M3 ta2a5ar 12 da2i2a yom 10 november model 1 get_trip_status(route=\"M3\", date=\"2026-11-10\") model 2 create_ticket(category=\"delay\", route=\"M3\", ...) model 3 On 2026-11-10, M3 ran 12 minutes late (vehicle breakdown). I opened ticket DT-1001. Three model calls; the workflow made one.",
+      "text": "A tool loop, traced How many model calls does the loop need for the same ticket? rider metro M3 ta2a5ar 12 da2i2a yom 10 november model 1 get_trip_status(route=\"M3\", date=\"2026-11-10\") model 2 create_ticket(category=\"delay\", route=\"M3\", ...) model 3 On 2026-11-10, M3 ran 12 minutes late (vehicle breakdown). I opened ticket DT-1001. Three model calls; the workflow made two: one extraction and one repair.",
       "href": "../slides/day2.html#loop-trace"
     },
     {
@@ -1275,7 +1275,7 @@
       "n": 10,
       "session": 1,
       "title": "A case that fails for the wrong reason",
-      "text": "Checkpoint A case that fails for the wrong reason The data protection officer finds that GC-12 fails because its gold date is wrong: the message says Thursday, which was the 12th, but the label says the 13th. The release is today. What should she do? Correct the label, note why in the history, and re-run the whole set Delete the case so the run passes Leave it; one failure does not matter Copy the assistant's answer into the label",
+      "text": "Checkpoint A case that fails for the wrong reason The data protection officer finds that a golden case fails because its gold date is wrong: the message says Thursday, which was the 12th, but the label says the 13th. The release is today. What should she do? Correct the label, note why in the history, and re-run the whole set Delete the case so the run passes Leave it; one failure does not matter Copy the assistant's answer into the label",
       "href": "../slides/day4.html#checkpoint-1"
     },
     {
@@ -1347,7 +1347,7 @@
       "n": 18,
       "session": 2,
       "title": "Can this grader be used?",
-      "text": "Checkpoint Can this grader be used? A grader reaches agreement 0.90 on the 30 labels. It catches every changed number but misses four of the six unsupported additions. The operations control duty manager wants to report its pass rate for grounded answers. Yes: 0.90 is above the 0.85 rule No: a grader that misses anything cannot be used Yes, after relabelling the four additions as faithful Yes for changed numbers, with its weakness on additions stated next to every result",
+      "text": "Checkpoint Can this grader be used? A grader reaches agreement 0.87 on the 30 labels. It catches every changed number but misses four of the six unsupported additions. The operations control duty manager wants to report its pass rate for grounded answers. Yes: 0.87 is above the 0.85 rule No: a grader that misses anything cannot be used Yes, after relabelling the four additions as faithful Yes for changed numbers, with its weakness on additions stated next to every result",
       "href": "../slides/day4.html#checkpoint-2"
     },
     {
@@ -1500,7 +1500,7 @@
       "n": 35,
       "session": 4,
       "title": "Cost per 1,000 requests, from measured use on a realistic mix",
-      "text": "Cost per 1,000 requests Cost per 1,000 requests, from measured use on a realistic mix 1.7 model calls per request on the 40 golden cases 841 / 70 input and output tokens per request 0.11 to 3.58 per 1,000 requests at the two example prices of Lab 1.1 The mix decides the bill. A complaint that checks status and opens a ticket makes three calls; a question makes one.",
+      "text": "Cost per 1,000 requests Cost per 1,000 requests, from measured use on a realistic mix 1.7 model calls per request on the 40 golden cases 841 / 70 input and output tokens per request 0.11 to 3.58 per 1,000 requests at the two example prices of Lab 1.1 The mix decides the bill. A complaint that checks status and opens a ticket makes four calls; a question makes one.",
       "href": "../slides/day4.html#cost-1000"
     },
     {

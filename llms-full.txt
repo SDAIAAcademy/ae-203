@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.6.0"
+version: "2027.7.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -357,9 +357,9 @@ The transport authority's instructions · The rider's words
 | Language, level | the rider's language, plain words, no codes | English, route codes, policy section ids |
 | Length, order | at most 60 words, the next step last | one line a complaint, figures first |
 
-**For the rider:** Your bus was 31 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used.
+**For the rider:** Your bus was 30 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used.
 
-**For the duty manager:** B27 · 2026-11-14 · delay 31 min · refund-eligible (P03.1) · claim not yet made
+**For the duty manager:** B27 · 2026-11-12 · delay 30 min · refund-eligible (P03.1) · claim not yet made
 
 #### [day1#examples-in-prompt] One or two examples in the prompt fix the format faster than a paragraph
 
@@ -638,7 +638,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 1*
 
-**Question:** The data protection officer rules that messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?
+**Question:** Messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?
 
 - A. Rewrite the calls for the local server's own API
 - B. Replace the token counter before anything else
@@ -819,7 +819,7 @@ Reply with the corrected JSON only.
 4. **Queue** for a person if still invalid
 
 - **80% → 98%** valid, before and after repairs, on 50 messages (stand-in)
-- **0.24** repairs per message on average
+- **0.22** repairs per message on average
 
 #### [day2#human-queue] The fallback path is a person, with the message and the error
 
@@ -1063,7 +1063,7 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}
 - model 2: `create_ticket(category="delay", route="M3", ...)`
 - model 3: On 2026-11-10, M3 ran 12 minutes late (vehicle breakdown). I opened ticket DT-1001.
 
-Three model calls; the workflow made one.
+Three model calls; the workflow made two: one extraction and one repair.
 
 #### [day2#compare-designs] What does the tool loop cost, and is it right more often?
 
@@ -1766,7 +1766,7 @@ ok = not out["abstained"] and e["cite"] in out["citations"] and e["answer_contai
 
 *Checkpoint*
 
-**Question:** The data protection officer finds that GC-12 fails because its gold date is wrong: the message says Thursday, which was the 12th, but the label says the 13th. The release is today. What should she do?
+**Question:** The data protection officer finds that a golden case fails because its gold date is wrong: the message says Thursday, which was the 12th, but the label says the 13th. The release is today. What should she do?
 
 - A. Correct the label, note why in the history, and re-run the whole set
 - B. Delete the case so the run passes
@@ -1854,9 +1854,9 @@ and nothing else: {"verdict": "PASS" or "FAIL", "reason": "one sentence"}.
 
 *Checkpoint*
 
-**Question:** A grader reaches agreement 0.90 on the 30 labels. It catches every changed number but misses four of the six unsupported additions. The operations control duty manager wants to report its pass rate for grounded answers.
+**Question:** A grader reaches agreement 0.87 on the 30 labels. It catches every changed number but misses four of the six unsupported additions. The operations control duty manager wants to report its pass rate for grounded answers.
 
-- A. Yes: 0.90 is above the 0.85 rule
+- A. Yes: 0.87 is above the 0.85 rule
 - B. No: a grader that misses anything cannot be used
 - C. Yes, after relabelling the four additions as faithful
 - D. Yes for changed numbers, with its weakness on additions stated next to every result
@@ -2067,7 +2067,7 @@ def ask(req: Ask) -> Reply:
 - **841 / 70** input and output tokens per request
 - **0.11 to 3.58** per 1,000 requests at the two example prices of Lab 1.1
 
-> **The mix decides the bill.** A complaint that checks status and opens a ticket makes three calls; a question makes one.
+> **The mix decides the bill.** A complaint that checks status and opens a ticket makes four calls; a question makes one.
 
 #### [day4#capstone-shape] The capstone repository is this lab, finished
 

@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.6.0"
+version: "2027.7.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -34,7 +34,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 1*
 
-**Question:** The data protection officer rules that messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?
+**Question:** Messages with personal data must stay on a local model. The platform engineer runs a local server that speaks Chat Completions. What must change in the assistant's code?
 
 - A. Rewrite the calls for the local server's own API
 - B. Replace the token counter before anything else
@@ -215,7 +215,7 @@ Reply with the corrected JSON only.
 4. **Queue** for a person if still invalid
 
 - **80% → 98%** valid, before and after repairs, on 50 messages (stand-in)
-- **0.24** repairs per message on average
+- **0.22** repairs per message on average
 
 #### [day2#human-queue] The fallback path is a person, with the message and the error
 
@@ -459,7 +459,7 @@ return {"ticket": ticket_id, "reply": f"I opened ticket {ticket_id}; {said}."}
 - model 2: `create_ticket(category="delay", route="M3", ...)`
 - model 3: On 2026-11-10, M3 ran 12 minutes late (vehicle breakdown). I opened ticket DT-1001.
 
-Three model calls; the workflow made one.
+Three model calls; the workflow made two: one extraction and one repair.
 
 #### [day2#compare-designs] What does the tool loop cost, and is it right more often?
 

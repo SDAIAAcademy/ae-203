@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.6.0"
+version: "2027.7.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -340,9 +340,9 @@ The transport authority's instructions · The rider's words
 | Language, level | the rider's language, plain words, no codes | English, route codes, policy section ids |
 | Length, order | at most 60 words, the next step last | one line a complaint, figures first |
 
-**For the rider:** Your bus was 31 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used.
+**For the rider:** Your bus was 30 minutes late, so you can get the fare back. Claim within 14 days with the card or app you used.
 
-**For the duty manager:** B27 · 2026-11-14 · delay 31 min · refund-eligible (P03.1) · claim not yet made
+**For the duty manager:** B27 · 2026-11-12 · delay 30 min · refund-eligible (P03.1) · claim not yet made
 
 #### [day1#examples-in-prompt] One or two examples in the prompt fix the format faster than a paragraph
 

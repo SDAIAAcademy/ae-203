@@ -46,7 +46,7 @@ All data is synthetic and generated with a fixed seed by `labs/prepare_data.py`:
 
 ## How the course runs
 
-- **Before Day 1:** revise four things: calling a web API from Python, reading and writing JSON, writing and running a unit test, and tokens and the context window (FN-101, FN-102 and FN-105 cover them). Set up the labs with the Quick start in [`labs/README.md`](labs/README.md) and run the first cell of Lab 1.1. The [practice questions](https://sdaiaacademy.github.io/ae-203/practice.html) are a self-check; they carry no marks.
+- **Before Day 1:** revise four things: calling a web API from Python, reading and writing JSON (FN-101), writing and running a unit test (FN-102), and tokens and the context window (FN-105). Set up the labs with the Quick start in [`labs/README.md`](labs/README.md) and run the first cell of Lab 1.1. The [practice questions](https://sdaiaacademy.github.io/ae-203/practice.html) are a self-check; they carry no marks.
 - **Teaching days:** four days of four sessions; every session ends in a 25-minute lab on the case. Each lab starts from a supplied reference state and has a solution, so no lab depends on another.
 - **Capstone day:** the defence of the capstone repository.
 - **Follow-up task (tracked):** the evaluation set extended to 80 cases and re-run after one change of model.

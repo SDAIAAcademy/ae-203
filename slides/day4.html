@@ -96,7 +96,7 @@ ok = not out["abstained"] and e["cite"] in out["citations"] and e["answer_contai
     <div class="card c-coral frag"><h4>What changed</h4><p class="small mb0">GC-36, "Can I pay with cryptocurrency?", is now answered from the payments page instead of declined.</p></div>
   </div>
   <div class="callout warn mt frag"><b>The platform engineer's change answered more questions</b> and made one more wrong. Only the full re-run showed it.</div>
-  <aside class="notes"><p>Press 1: the pass rate. Press 2: the case that changed. Press 3: the lesson. Lab 4.1 step 4.</p><p>Ask the room before revealing: will a lower threshold raise or lower the pass rate? Most say raise. The stretch writes a run log line with the time and the commit, which the capstone asks for: two measured runs, with what changed between them.</p></aside>
+  <aside class="notes"><p>The change: the abstention threshold drops from 7 to 4. Ask before press 1: will a lower threshold raise or lower the grounded pass rate? Most say raise. Press 1: the pass rate. Press 2: the case that changed. Press 3: the lesson. Lab 4.1 step 4.</p><p>The stretch writes a run log line with the time and the commit, which the capstone asks for: two measured runs, with what changed between them.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO5">
@@ -130,7 +130,7 @@ ok = not out["abstained"] and e["cite"] in out["citations"] and e["answer_contai
     <div class="card c-coral frag"><h4>A reader is needed for</h4><p class="small mb0">An answer that adds "you also get a free day pass" to a passage that never said so.</p></div>
   </div>
   <div class="callout warn mt frag">A <dfn data-term="model grader|grader|LLM-as-a-judge">model grader</dfn> (LLM-as-a-judge; LLM: large language model) is a model that judges replies, <b>with its own errors.</b> Measure it before trusting its numbers.</div>
-  <aside class="notes"><p>The heading defines faithful. Press 1: what code can check. Press 2: what it cannot. Ask: who or what reads it, at 10,000 replies a day? Press 3: a model grader, and why it must be measured first.</p><p>The order of preference: code checks first, a model grader only for what code cannot see, and people for the labels that check the grader. Ask: who reads the grader's mistakes?</p></aside>
+  <aside class="notes"><p>The heading defines faithful. Press 1: what code can check. Press 2: what it cannot. At 10,000 replies a day the reader is a model grader. Ask: what mistakes would you expect a model to make when it judges another model's reply? Press 3: the name, and why it must be measured first.</p><p>The order of preference: code checks first, a model grader only for what code cannot see, and people for the labels that check the grader. Ask: who reads the grader's mistakes?</p></aside>
 </section>
 
 <section class="slide" id="grader-prompt" data-label="The prompt" data-lo="LO5">

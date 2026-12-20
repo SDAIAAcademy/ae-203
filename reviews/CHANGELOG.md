@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.6.0 (2026-12-20)
+
+Trainer notes only: no slide text, lab, data, checkpoint key or practice question changed.
+
+- Four questions whose answer the room could already read are replaced: day 1 `timeouts` (which option to try first, and why) and `test-the-failures` (what each test must count or read), day 2 `repair-loop` (why stop at two repairs), day 4 `when-model-grades` (what mistakes to expect from a model grader).
+- Day 1 `cut-off-what-next`: the question comes after each press, when the row is there to read.
+- Day 4 `change-rerun`: the prediction comes before press 1, which shows the result, and names the change.
+
 ## 2027.5.0 (2026-12-15)
 
 Pacing and terms: the slides now introduce the standard terms where the course teaches or first needs them, and reveal results after the room has predicted them. No data, capstone brief, checkpoint key or practice-question key changed.

@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.5.0"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-203/index.html"
@@ -218,4 +218,4 @@ An assistant for one of three supplied cases or an approved own case, submitted 
 
 SDAIA Academy · AI Engineering Track · Building Applications on Language Models
 
-Course version 2027.5.0 · engine 1.1.1 · built 2026-12-15 · commit c65b3b9
+Course version 2027.6.0 · engine 1.1.1 · built 2026-12-20 · commit 29e05bc

@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T22:00:21Z",
-    "version": "2027.5.0",
-    "commit": "c65b3b9"
+    "at": "2026-12-20T01:28:06Z",
+    "version": "2027.6.0",
+    "commit": "29e05bc"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-203",
     "code": "AE-203",
-    "version": "2027.5.0",
+    "version": "2027.6.0",
     "title": "Building Applications on Language Models",
     "tagline": "Build a tested bilingual assistant service on any language model: typed outputs, tools, conversations, grounded answers and evaluation",
     "description": "Participants build a bilingual rider assistant for a fictional transit authority on top of any language model, hosted or open-weight. They call models through a provider-neutral interface with timeouts, retries and a fallback, extract validated structured data from rider messages, add tool calls to a synthetic trip-status service, keep conversations on the client, ground answers in a policy corpus with citations and abstention, write a small evaluation set and choose the examples in a prompt with it. The result is a small tested web service.",

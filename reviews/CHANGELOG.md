@@ -7,6 +7,7 @@ The designed examples of Lab 4.3 follow their own rule, and Day 4 teaches prompt
 - Lab 4.3: the designed set now has nine examples, not eight. The ninth is an ordinary cancellation, beside the cancellation that asks for money back, as the lab's own advice says ("an exception needs its ordinary case next to it"). A new check looks for both ordinary cases. Accuracy goes from 0.94 to 1.00, input tokens per call from 540 to 619; in quick mode from 0.89 to 1.00 and from 565 to 644. Random draws, the unbalanced set and the variants without examples score as before.
 - Slides `design-examples`, `two-traps` and `variant-table` with their notes carry the new figures; the examples cost about 480 extra tokens a call, 4.8 million a day (it was 400 and 4 million).
 - Two new slides on Day 4, session 3: `ask-for-steps` (chain-of-thought prompting: what it is, when it helps, what it costs) and `printed-reasoning` (reasoning models write steps by themselves, and printed steps are not evidence), with their sources.
+- The four sources of these slides are in the source lists of course.json and the README, and the new term is in the term list.
 
 ## 2027.8.0 (2026-12-20)
 

@@ -177,10 +177,12 @@ for seed in (1, 2, 3):
 # %% [markdown]
 # ## 3 · Design the examples (7')
 #
-# ✏️ **Exercise** · Write `design(pool)` that returns 8 examples from the pool: one per desk, each with no request for
-# money back, plus two money-back exceptions (a delay and a cancellation, routed to FARES). Use at least one message in
-# English, one in Arabic and one in Arabizi, and end with an example whose desk is not FARES, so the last example does
-# not repeat the desk most examples share.
+# ✏️ **Exercise** · Write `design(pool)` that returns 9 examples from the pool: one per desk, each with no request for
+# money back; two money-back exceptions (a delay and a cancellation, routed to FARES); and the ordinary case of the
+# second exception, a cancellation with no request for money back, routed to OPS. The OPS example of the first six is a
+# delay, the ordinary case of the first exception. Use at least one message in English, one in Arabic and one in
+# Arabizi, and end with an example whose desk is not FARES, so the last example does not repeat the desk most examples
+# share.
 
 # %%
 def design(pool: list[dict]) -> list[dict]:
@@ -189,10 +191,12 @@ def design(pool: list[dict]) -> list[dict]:
     picked = []
     for code, lang in zip(DESKS, langs):
         picked.append(next(m for m in pool if m["desk"] == code and not m["gold"]["refund_requested"]
-                           and m["lang"] == lang))
+                           and (code != "OPS" or m["gold"]["complaint_type"] == "delay") and m["lang"] == lang))
+    ordinary = next(m for m in pool if m["desk"] == "OPS" and m["gold"]["complaint_type"] == "cancellation"
+                    and m["lang"] == "ar")
     exceptions = [next(m for m in pool if m["desk"] == "FARES" and m["gold"]["complaint_type"] == t and m["lang"] == l)
                   for t, l in (("delay", "en"), ("cancellation", "ar"))]
-    return exceptions + picked  # the last example is GENERAL
+    return exceptions + [ordinary] + picked  # the last example is GENERAL
     # END SOLUTION
 
 
@@ -202,8 +206,10 @@ try:
     print([(e["desk"], e["gold"]["complaint_type"], e["lang"]) for e in DESIGNED])
     llm.check(not {e["id"] for e in DESIGNED} & EVAL_IDS and misses(DESIGNED) == [],
               "no example is in the evaluation set, and nothing is missing")
-    RESULTS["designed 8"] = score(DESIGNED)
-    print(RESULTS["designed 8"])
+    llm.check({"delay", "cancellation"} <= {e["gold"]["complaint_type"] for e in DESIGNED if e["desk"] == "OPS"},
+              "each exception has its ordinary case beside it")
+    RESULTS["designed 9"] = score(DESIGNED)
+    print(RESULTS["designed 9"])
 except NotImplementedError:
     DESIGNED = []
     print("design not written yet")
@@ -253,12 +259,12 @@ try:
             f"{r['tokens']} input tokens per call, on {len(EVAL)} evaluation messages\n")
     (OUT / "decision.md").write_text(line, encoding="utf-8")
     print(line)
-    llm.check(best == "designed 8", "the designed set is kept")
+    llm.check(best == "designed 9", "the designed set is kept")
 except (NotImplementedError, ValueError, KeyError):
     print("choose not written yet")
 
 # %% [markdown]
-# 🔍 **Look at** · the tokens column. Eight examples are sent with every complaint: at 10,000 complaints a day they
+# 🔍 **Look at** · the tokens column. Nine examples are sent with every complaint: at 10,000 complaints a day they
 # are most of the input bill of this call. They earn their place only because the table shows what they buy.
 
 # %% [markdown]
@@ -271,7 +277,7 @@ except (NotImplementedError, ValueError, KeyError):
 def stretch():
     # BEGIN SOLUTION
     stated = SYSTEM.replace("\nReply with JSON", "\nAny request for money back goes to FARES, whatever the cause.\nReply with JSON")
-    for name, ex in (("no examples, rule stated", []), ("designed 8, rule stated", DESIGNED)):
+    for name, ex in (("no examples, rule stated", []), ("designed 9, rule stated", DESIGNED)):
         print(name, score(ex, stated))
     # END SOLUTION
 

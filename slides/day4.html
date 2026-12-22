@@ -249,26 +249,26 @@ and nothing else: {"verdict": "PASS" or "FAIL", "reason": "one sentence"}.</code
   <div class="cols cols-2">
     <ul class="bullets small">
       <li class="frag" data-frag="lab">One example per desk, each an ordinary case.</li>
-      <li class="frag" data-frag="lab">The exception and its ordinary case: a delay to FARES with money asked, a delay to OPS without.</li>
+      <li class="frag" data-frag="lab">The exception and its ordinary case: a delay to FARES with money asked, a delay to OPS without. The same pair for a cancellation.</li>
       <li class="frag" data-frag="mix">English, Arabic and Arabizi among them.</li>
       <li class="frag" data-frag="mix">No example taken from the evaluation set.</li>
       <li class="frag">The last example not from the most common desk: models lean to what they saw last, a <dfn>recency bias</dfn>. Every reply in the same JSON.</li>
     </ul>
     <div class="stack frag">
-      <div class="stat"><div class="big">0.94</div><div class="lbl">accuracy with the 8 designed examples; all parsed</div></div>
-      <div class="stat"><div class="big">540</div><div class="lbl">input tokens per call, against 140 without examples</div></div>
+      <div class="stat"><div class="big">1.00</div><div class="lbl">accuracy with the 9 designed examples; all parsed</div></div>
+      <div class="stat"><div class="big">619</div><div class="lbl">input tokens per call, against 140 without examples</div></div>
     </div>
   </div>
-  <aside class="notes"><p>Press 1: labels and exceptions. Press 2: languages, and nothing from the set; ask why. Press 3: the order, and the name of the lean, recency bias. Ask the room to guess the accuracy before press 4. Lab 4.3 step 3.</p><p>An example taken from the evaluation set lets the model copy the answer it is then tested on, and the score measures the prompt's memory. The lab's check refuses any overlap. Order matters because models lean towards what they saw last; ending on the general desk keeps that lean harmless here. The two remaining errors are ordinary cancellations sent to FARES: the set shows a cancellation that asks for money back, but no ordinary one beside it. Read the errors before adding more examples.</p></aside>
+  <aside class="notes"><p>Press 1: labels and exceptions. Press 2: languages, and nothing from the set; ask why. Press 3: the order, and the name of the lean, recency bias. Ask the room to guess the accuracy before press 4. Lab 4.3 step 3.</p><p>An example taken from the evaluation set lets the model copy the answer it is then tested on, and the score measures the prompt's memory. The lab's check refuses any overlap. Order matters because models lean towards what they saw last; ending on the general desk keeps that lean harmless here. The ordinary cancellation is what the ninth example adds: without it the set shows only a cancellation that asks for money back, two ordinary cancellations go to FARES, and the accuracy is 0.94. No error on 36 messages is not a promise of none: a true error rate of up to about 8% could still give this result.</p></aside>
 </section>
 
 <section class="slide" id="two-traps" data-label="Two sets" data-lo="LO6">
   <div class="kicker">Two more sets</div>
-  <h2>Two other sets of eight examples</h2>
+  <h2>Two other sets of examples</h2>
   <table class="t small">
-    <tr><th>Set of 8</th><th>Accuracy</th><th>Parsed</th><th>What happened</th></tr>
-    <tr><td>Six from OPS, one FOUND, one FARES</td><td class="frag" data-frag="t1">0.78</td><td class="frag" data-frag="t1">1.00</td><td class="frag" data-frag="t1">messages no example resembles go to OPS: <dfn>majority-label bias</dfn></td></tr>
-    <tr><td>Designed, last reply written as a sentence</td><td class="frag" data-frag="t2">0.00</td><td class="frag" data-frag="t2">0.00</td><td class="frag" data-frag="t2">every reply copied the sentence</td></tr>
+    <tr><th>Set</th><th>Accuracy</th><th>Parsed</th><th>What happened</th></tr>
+    <tr><td>Eight: six from OPS, one FOUND, one FARES</td><td class="frag" data-frag="t1">0.78</td><td class="frag" data-frag="t1">1.00</td><td class="frag" data-frag="t1">messages no example resembles go to OPS: <dfn>majority-label bias</dfn></td></tr>
+    <tr><td>Designed 9, last reply written as a sentence</td><td class="frag" data-frag="t2">0.00</td><td class="frag" data-frag="t2">0.00</td><td class="frag" data-frag="t2">every reply copied the sentence</td></tr>
   </table>
   <div class="callout tip mt-s frag"><b>Replies tend to copy the shape the examples show</b>, even against the instruction: keep the parse rate in every score.</div>
   <aside class="notes"><p>Ask the room to predict both scores before showing them. Press 1: the first set, and the name of its fault. Press 2: the second. Press 3: the rule. Lab 4.3 step 4.</p><p>The first row is majority-label bias, described by Zhao et al. (2021): when unsure, the label seen most wins. The stand-in imitates it, and real models show it to different degrees. The second is the cheapest bug to make: one example edited by hand. A parse rate in the score catches it at once.</p><p>Sources: Zhao et al., Calibrate Before Use (ICML 2021).</p></aside>
@@ -281,11 +281,41 @@ and nothing else: {"verdict": "PASS" or "FAIL", "reason": "one sentence"}.</code
     <tr><th>Variant</th><th>Accuracy</th><th>Parsed</th><th>Input tokens</th></tr>
     <tr><td>No examples</td><td>0.81</td><td>0.92</td><td>140</td></tr>
     <tr><td>Random 6, best of three draws</td><td>0.89</td><td>1.00</td><td>422</td></tr>
-    <tr><td><b>Designed 8</b></td><td><b>0.94</b></td><td><b>1.00</b></td><td><b>540</b></td></tr>
+    <tr><td><b>Designed 9</b></td><td><b>1.00</b></td><td><b>1.00</b></td><td><b>619</b></td></tr>
     <tr><td>No examples, money-back rule stated</td><td>0.92</td><td>0.92</td><td>156</td></tr>
   </table>
-  <div class="callout note mt-s frag"><b>400 extra tokens a call</b> is 4 million input tokens a day at 10,000 complaints: the table shows what they buy.</div>
-  <aside class="notes"><p>The table gathers the session's results. Ask: which would you ship, and what do the extra tokens cost? Press 1: the cost at 10,000 complaints a day. Lab 4.3 step 5.</p><p>The decision line goes in artifacts/lab43/decision.md, next to the prompt file of Lab 1.3: variant, accuracy, parse rate, tokens, number of messages. The last row is the stretch: a rule you can state belongs in the instructions too; it fixed the mapping but not the shape. With 36 messages one message is about 0.03, so 0.92 against 0.94 is one message: keep the examples for the shape, and the stated rule as well.</p></aside>
+  <div class="callout note mt-s frag"><b>About 480 extra tokens a call</b> is 4.8 million input tokens a day at 10,000 complaints: the table shows what they buy.</div>
+  <aside class="notes"><p>The table gathers the session's results. Ask: which would you ship, and what do the extra tokens cost? Press 1: the cost at 10,000 complaints a day. Lab 4.3 step 5.</p><p>The decision line goes in artifacts/lab43/decision.md, next to the prompt file of Lab 1.3: variant, accuracy, parse rate, tokens, number of messages. The last row is the stretch: a rule you can state belongs in the instructions too; it fixed the mapping but not the shape. With 36 messages one message is about 0.03, so 0.92 against 1.00 is three messages, the three replies that did not parse: keep the examples for the shape, and the stated rule as well.</p></aside>
+</section>
+
+<section class="slide" id="ask-for-steps" data-label="Steps first" data-lo="LO6">
+  <div class="kicker">Steps before the answer</div>
+  <h2>Ask for the steps before the answer, and score the change</h2>
+  <div class="cols cols-2">
+    <div class="chat">
+      <div class="msg user"><span class="who">Rider, 12 November</span>My metro was late on 28 October. Can I still claim? <b>Write the steps, then the answer.</b></div>
+      <div class="msg ai good"><span class="who">Reply</span>Claims are made within 14 days. From 28 October to 12 November is 15 days. Answer: no.</div>
+    </div>
+    <div class="stack">
+      <div class="card c-teal flat frag"><h4>What it is</h4><p class="small mb0"><dfn>Chain-of-thought prompting</dfn>: ask for the steps, or show them in examples.</p></div>
+      <div class="card c-cyan flat frag"><h4>When it helps</h4><p class="small mb0">Mostly calculation and logic. Much less on other tasks.</p></div>
+      <div class="card c-coral flat frag"><h4>What it costs</h4><p class="small mb0">Output tokens: a longer wait, a larger bill.</p></div>
+    </div>
+  </div>
+  <p class="xsmall muted mt">Sources: Wei et al. (2022); Sprague et al. (ICLR 2025).</p>
+  <aside class="notes"><p>The exchange is visible; it is written for this slide, not a measured reply. Ask: why might the steps make this answer better, and would they help the desk routing? Press 1: the name. Press 2: where it pays. Press 3: the price.</p><p>A model writes one token after another, so steps already written are input for the answer. Wei et al. showed the gain with worked examples in the prompt of large models, on arithmetic, commonsense and symbolic problems. Sprague et al. compared many studies and tasks: the strong gains are on mathematics and logic. Routing a complaint to a desk is not such a task: score it before paying for it, on the same evaluation set. Two practical points: ask for the answer in a fixed last line or field, so that the code can still parse it; and where code can count the days, let the code count them.</p><p>Sources: Wei et al., Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (arXiv 2201.11903, version 6, January 2023); Sprague et al., To CoT or not to CoT? (arXiv 2409.12183, version 3, May 2025; ICLR 2025).</p></aside>
+</section>
+
+<section class="slide" id="printed-reasoning" data-label="Reasoning" data-lo="LO6">
+  <div class="kicker">Models that reason by themselves</div>
+  <h2>Are the printed steps the reason for the answer?</h2>
+  <ul class="bullets">
+    <li class="frag"><b>Reasoning models write steps by themselves.</b> Asking them to think step by step is not needed, and can make the result worse.</li>
+    <li class="frag"><b>You still pay.</b> Hidden steps are billed as output tokens: read the usage record.</li>
+    <li class="frag"><b>Printed steps are not evidence.</b> A model can leave out what really decided its answer. Check the answer, the citation and the score.</li>
+  </ul>
+  <p class="xsmall muted mt">Sources: OpenAI, Reasoning best practices (read December 2026); Chen et al. (2025).</p>
+  <aside class="notes"><p>Ask the question in the heading and take two answers. Press 1: reasoning models. Press 2: the bill. Press 3: the answer to the heading, and what to check instead.</p><p>One provider's guide says that its reasoning models reason internally, so a request to think step by step is unnecessary and may hinder them; other providers can differ, so score it. Its API does not show the raw steps, counts them in the usage record and bills them as output tokens.</p><p>Chen et al. put hints in the questions and looked at cases where the model used the hint: the written reasoning often mentioned it in fewer than 20% of them. So a fluent explanation in a log explains nothing by itself. In this course the evidence is a citation that code can check, and a score on the evaluation set.</p><p>Sources: OpenAI, Reasoning best practices, developers.openai.com/api/docs/guides/reasoning-best-practices, and Reasoning, developers.openai.com/api/docs/guides/reasoning (undated, read 22 December 2026); Chen et al., Reasoning Models Don't Always Say What They Think (arXiv 2505.05410, May 2025).</p></aside>
 </section>
 
 <section class="slide" id="checks-elsewhere" data-label="Checks" data-lo="LO6">

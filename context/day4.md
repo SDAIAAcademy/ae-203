@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.8.0"
+version: "2027.9.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -287,22 +287,22 @@ Instructions and no examples: a zero-shot prompt.
 *Designed examples*
 
 - One example per desk, each an ordinary case.
-- The exception and its ordinary case: a delay to FARES with money asked, a delay to OPS without.
+- The exception and its ordinary case: a delay to FARES with money asked, a delay to OPS without. The same pair for a cancellation.
 - English, Arabic and Arabizi among them.
 - No example taken from the evaluation set.
 - The last example not from the most common desk: models lean to what they saw last, a recency bias. Every reply in the same JSON.
 
-- **0.94** accuracy with the 8 designed examples; all parsed
-- **540** input tokens per call, against 140 without examples
+- **1.00** accuracy with the 9 designed examples; all parsed
+- **619** input tokens per call, against 140 without examples
 
-#### [day4#two-traps] Two other sets of eight examples
+#### [day4#two-traps] Two other sets of examples
 
 *Two more sets*
 
-| Set of 8 | Accuracy | Parsed | What happened |
+| Set | Accuracy | Parsed | What happened |
 | --- | --- | --- | --- |
-| Six from OPS, one FOUND, one FARES | 0.78 | 1.00 | messages no example resembles go to OPS: majority-label bias |
-| Designed, last reply written as a sentence | 0.00 | 0.00 | every reply copied the sentence |
+| Eight: six from OPS, one FOUND, one FARES | 0.78 | 1.00 | messages no example resembles go to OPS: majority-label bias |
+| Designed 9, last reply written as a sentence | 0.00 | 0.00 | every reply copied the sentence |
 
 > **Replies tend to copy the shape the examples show**, even against the instruction: keep the parse rate in every score.
 
@@ -314,10 +314,34 @@ Instructions and no examples: a zero-shot prompt.
 | --- | --- | --- | --- |
 | No examples | 0.81 | 0.92 | 140 |
 | Random 6, best of three draws | 0.89 | 1.00 | 422 |
-| **Designed 8** | **0.94** | **1.00** | **540** |
+| **Designed 9** | **1.00** | **1.00** | **619** |
 | No examples, money-back rule stated | 0.92 | 0.92 | 156 |
 
-> **400 extra tokens a call** is 4 million input tokens a day at 10,000 complaints: the table shows what they buy.
+> **About 480 extra tokens a call** is 4.8 million input tokens a day at 10,000 complaints: the table shows what they buy.
+
+#### [day4#ask-for-steps] Ask for the steps before the answer, and score the change
+
+*Steps before the answer*
+
+**Rider, 12 November:** My metro was late on 28 October. Can I still claim? **Write the steps, then the answer.**
+
+**Reply (good example):** Claims are made within 14 days. From 28 October to 12 November is 15 days. Answer: no.
+
+- **What it is.** Chain-of-thought prompting: ask for the steps, or show them in examples.
+- **When it helps.** Mostly calculation and logic. Much less on other tasks.
+- **What it costs.** Output tokens: a longer wait, a larger bill.
+
+Sources: Wei et al. (2022); Sprague et al. (ICLR 2025).
+
+#### [day4#printed-reasoning] Are the printed steps the reason for the answer?
+
+*Models that reason by themselves*
+
+- **Reasoning models write steps by themselves.** Asking them to think step by step is not needed, and can make the result worse.
+- **You still pay.** Hidden steps are billed as output tokens: read the usage record.
+- **Printed steps are not evidence.** A model can leave out what really decided its answer. Check the answer, the citation and the score.
+
+Sources: OpenAI, Reasoning best practices (read December 2026); Chen et al. (2025).
 
 #### [day4#checks-elsewhere] Personal data and prompt injections are checked around the model, not by it
 

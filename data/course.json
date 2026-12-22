@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:49:10Z",
-    "version": "2027.8.0",
-    "commit": "dd056d1"
+    "at": "2026-12-22T13:03:46Z",
+    "version": "2027.9.0",
+    "commit": "f96696d"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-203",
     "code": "AE-203",
-    "version": "2027.8.0",
+    "version": "2027.9.0",
     "title": "Building Applications on Language Models",
     "tagline": "Build a tested bilingual assistant service on any language model: typed outputs, tools, conversations, grounded answers and evaluation",
     "description": "Participants build a bilingual rider assistant for a fictional transit authority on top of any language model, hosted or open-weight. They call models through a provider-neutral interface with timeouts, retries and a fallback, extract validated structured data from rider messages, add tool calls to a synthetic trip-status service, keep conversations on the client, ground answers in a policy corpus with citations and abstention, write a small evaluation set and choose the examples in a prompt with it. The result is a small tested web service.",
@@ -1027,6 +1027,22 @@
           {
             "title": "Zhao, Wallace, Feng, Klein and Singh: Calibrate Before Use: Improving Few-Shot Performance of Language Models (ICML 2021)",
             "url": "https://arxiv.org/abs/2102.09690"
+          },
+          {
+            "title": "Wei et al.: Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (2022)",
+            "url": "https://arxiv.org/abs/2201.11903"
+          },
+          {
+            "title": "Sprague et al.: To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning (ICLR 2025)",
+            "url": "https://arxiv.org/abs/2409.12183"
+          },
+          {
+            "title": "Chen et al.: Reasoning Models Don't Always Say What They Think (2025)",
+            "url": "https://arxiv.org/abs/2505.05410"
+          },
+          {
+            "title": "OpenAI: Reasoning best practices",
+            "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices"
           }
         ]
       },

@@ -1,7 +1,7 @@
 ---
 course: "Building Applications on Language Models"
 code: "AE-203"
-version: "2027.8.0"
+version: "2027.9.0"
 deck: "day2"
 day: 2
 language: "en"

@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:49:10Z",
-    "version": "2027.8.0",
-    "commit": "dd056d1"
+    "at": "2026-12-22T13:03:46Z",
+    "version": "2027.9.0",
+    "commit": "f96696d"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1401,7 +1401,7 @@
       "n": 24,
       "session": 3,
       "title": "Design the examples: every label, both sides of each exception, none from the set",
-      "text": "Designed examples Design the examples: every label, both sides of each exception, none from the set One example per desk, each an ordinary case. The exception and its ordinary case: a delay to FARES with money asked, a delay to OPS without. English, Arabic and Arabizi among them. No example taken from the evaluation set. The last example not from the most common desk: models lean to what they saw last, a recency bias. Every reply in the same JSON. 0.94 accuracy with the 8 designed examples; all parsed 540 input tokens per call, against 140 without examples",
+      "text": "Designed examples Design the examples: every label, both sides of each exception, none from the set One example per desk, each an ordinary case. The exception and its ordinary case: a delay to FARES with money asked, a delay to OPS without. The same pair for a cancellation. English, Arabic and Arabizi among them. No example taken from the evaluation set. The last example not from the most common desk: models lean to what they saw last, a recency bias. Every reply in the same JSON. 1.00 accuracy with the 9 designed examples; all parsed 619 input tokens per call, against 140 without examples",
       "href": "../slides/day4.html#design-examples"
     },
     {
@@ -1409,8 +1409,8 @@
       "id": "two-traps",
       "n": 25,
       "session": 3,
-      "title": "Two other sets of eight examples",
-      "text": "Two more sets Two other sets of eight examples Set of 8 Accuracy Parsed What happened Six from OPS, one FOUND, one FARES 0.78 1.00 messages no example resembles go to OPS: majority-label bias Designed, last reply written as a sentence 0.00 0.00 every reply copied the sentence Replies tend to copy the shape the examples show , even against the instruction: keep the parse rate in every score.",
+      "title": "Two other sets of examples",
+      "text": "Two more sets Two other sets of examples Set Accuracy Parsed What happened Eight: six from OPS, one FOUND, one FARES 0.78 1.00 messages no example resembles go to OPS: majority-label bias Designed 9, last reply written as a sentence 0.00 0.00 every reply copied the sentence Replies tend to copy the shape the examples show , even against the instruction: keep the parse rate in every score.",
       "href": "../slides/day4.html#two-traps"
     },
     {
@@ -1419,13 +1419,31 @@
       "n": 26,
       "session": 3,
       "title": "Choose the variant on the table, and write the choice down",
-      "text": "Choosing a variant Choose the variant on the table, and write the choice down Variant Accuracy Parsed Input tokens No examples 0.81 0.92 140 Random 6, best of three draws 0.89 1.00 422 Designed 8 0.94 1.00 540 No examples, money-back rule stated 0.92 0.92 156 400 extra tokens a call is 4 million input tokens a day at 10,000 complaints: the table shows what they buy.",
+      "text": "Choosing a variant Choose the variant on the table, and write the choice down Variant Accuracy Parsed Input tokens No examples 0.81 0.92 140 Random 6, best of three draws 0.89 1.00 422 Designed 9 1.00 1.00 619 No examples, money-back rule stated 0.92 0.92 156 About 480 extra tokens a call is 4.8 million input tokens a day at 10,000 complaints: the table shows what they buy.",
       "href": "../slides/day4.html#variant-table"
     },
     {
       "deck": "day4",
-      "id": "checks-elsewhere",
+      "id": "ask-for-steps",
       "n": 27,
+      "session": 3,
+      "title": "Ask for the steps before the answer, and score the change",
+      "text": "Steps before the answer Ask for the steps before the answer, and score the change Rider, 12 NovemberMy metro was late on 28 October. Can I still claim? Write the steps, then the answer. ReplyClaims are made within 14 days. From 28 October to 12 November is 15 days. Answer: no. What it is Chain-of-thought prompting: ask for the steps, or show them in examples. When it helps Mostly calculation and logic. Much less on other tasks. What it costs Output tokens: a longer wait, a larger bill. Sources: Wei et al. (2022); Sprague et al. (ICLR 2025).",
+      "href": "../slides/day4.html#ask-for-steps"
+    },
+    {
+      "deck": "day4",
+      "id": "printed-reasoning",
+      "n": 28,
+      "session": 3,
+      "title": "Are the printed steps the reason for the answer?",
+      "text": "Models that reason by themselves Are the printed steps the reason for the answer? Reasoning models write steps by themselves. Asking them to think step by step is not needed, and can make the result worse. You still pay. Hidden steps are billed as output tokens: read the usage record. Printed steps are not evidence. A model can leave out what really decided its answer. Check the answer, the citation and the score. Sources: OpenAI, Reasoning best practices (read December 2026); Chen et al. (2025).",
+      "href": "../slides/day4.html#printed-reasoning"
+    },
+    {
+      "deck": "day4",
+      "id": "checks-elsewhere",
+      "n": 29,
       "session": 3,
       "title": "Personal data and prompt injections are checked around the model, not by it",
       "text": "What the reference assistant also does Personal data and prompt injections are checked around the model, not by it The reference assistant of Lab 4.4 masks phone numbers, ID numbers and names before the model and the log, flags instruction-like text in messages and documents, and blocks a refund promise in the reply. Keep these provided checks switched on in the capstone, and state what they do not cover. AE-207 designs and measures such checks.",
@@ -1434,7 +1452,7 @@
     {
       "deck": "day4",
       "id": "check-examples",
-      "n": 28,
+      "n": 30,
       "session": 3,
       "title": "Why do general questions go to operations?",
       "text": "Checkpoint Why do general questions go to operations? The assistant's desk prompt has eight examples: six routed to OPS, one to FOUND and one to FARES. On the evaluation set, general questions are sent to OPS. What is the most likely cause, and the fix? The model is too small: move to a larger model The examples lean to OPS: one per desk, then score the set again The temperature is too high: set it to zero OPS needs more examples so the model learns it better",
@@ -1443,7 +1461,7 @@
     {
       "deck": "day4",
       "id": "lab-4-3",
-      "n": 29,
+      "n": 31,
       "session": 3,
       "title": "Examples chosen with the evaluation set",
       "text": "Lab 4.3 · 25 min Examples chosen with the evaluation set Route 36 rider messages to six desks with the instructions alone, with random examples, with a designed set and with two flawed sets, and record which variant to keep. Open in Colab Score a prompt variant: accuracy, parse rate, tokens 6 min Random examples, and what they miss 5 min Design the examples 7 min Two sets that go wrong 4 min Record the choice 3 min ✱ Stretch: State the exception in the instructions too",
@@ -1452,7 +1470,7 @@
     {
       "deck": "day4",
       "id": "s4",
-      "n": 30,
+      "n": 32,
       "session": 4,
       "title": "Packaging the assistant as a service",
       "text": "Session 4 Packaging the assistant as a service Wrap the assistant in a web API with a health check Test the service on recorded model responses Report cost per 1,000 requests from measured usage 04 Day 1 Calling models well Day 2 Structured data and tools Day 3 Conversations and grounded… Day 4 Evaluate, choose and ship You are here Capstone",
@@ -1461,7 +1479,7 @@
     {
       "deck": "day4",
       "id": "service-shape",
-      "n": 31,
+      "n": 33,
       "session": 4,
       "title": "Two endpoints, typed at the door",
       "text": "Packaging the assistant as a service Two endpoints, typed at the door @app.get(\"/health\") def health(): return {\"status\": \"ok\", \"provider\": llm.PROVIDER, \"model\": llm.MODEL} @app.post(\"/ask\", response_model=Reply) def ask(req: Ask) -> Reply: out = w.answer(req.text, req.received) return Reply(answer=out[\"answer\"], ...) Ask text of 1 to 2,000 characters; an optional date. An empty message is refused before any model call. Reply answer, kind, citations, abstained, flags, and the AI disclosure. Never the input.",
@@ -1470,7 +1488,7 @@
     {
       "deck": "day4",
       "id": "record-replay",
-      "n": 32,
+      "n": 34,
       "session": 4,
       "title": "Record the model's responses once; replay them in every test",
       "text": "Record and replay Record the model's responses once; replay them in every test Record call the model, store each response under a hash of the request → Replay return the stored response; no network, no key → Unknown request raise, so a test never reaches the model by accident 43 responses for 12 cases. The stored responses are the tape: data to read in review, commit with the tests, re-record on purpose.",
@@ -1479,7 +1497,7 @@
     {
       "deck": "day4",
       "id": "tests",
-      "n": 33,
+      "n": 35,
       "session": 4,
       "title": "Four tests, in 1.6 seconds, with no network",
       "text": "Service tests Four tests, in 1.6 seconds, with no network Test What it protects /health answers 200 without the model monitoring that costs nothing /ask answers every recorded case exactly as recorded parsing, tools and checks after a refactor An empty message is refused with 422 validation before any call An unrecorded request raises tests that cannot spend money by accident",
@@ -1488,7 +1506,7 @@
     {
       "deck": "day4",
       "id": "bad-body-status",
-      "n": 34,
+      "n": 36,
       "session": 4,
       "title": "A bad body sent to a typed handler and to one written by hand: what status comes back?",
       "text": "Bad requests A bad body sent to a typed handler and to one written by hand: what status comes back? Handler Body sent Status and reply Typed: ask(req: Ask) closing brace missing 422, json_invalid Typed valid JSON, txt for text 422, missing: \"Field required\" By hand: json.loads(await request.body()) either body 500, no detail A 500 says \"our fault\" : clients retry a body that can never pass, and the alert points at the wrong team.",
@@ -1497,7 +1515,7 @@
     {
       "deck": "day4",
       "id": "cost-1000",
-      "n": 35,
+      "n": 37,
       "session": 4,
       "title": "Cost per 1,000 requests, from measured use on a realistic mix",
       "text": "Cost per 1,000 requests Cost per 1,000 requests, from measured use on a realistic mix 1.7 model calls per request on the 40 golden cases 841 / 70 input and output tokens per request 0.11 to 3.58 per 1,000 requests at the two example prices of Lab 1.1 The mix decides the bill. A complaint that checks status and opens a ticket makes four calls; a question makes one.",
@@ -1506,7 +1524,7 @@
     {
       "deck": "day4",
       "id": "capstone-shape",
-      "n": 36,
+      "n": 38,
       "session": 4,
       "title": "The capstone repository is this lab, finished",
       "text": "From lab to capstone The capstone repository is this lab, finished Service and tests /health and /ask, tests on a tape, settings from the environment. Evaluation At least 40 cases, run logs with timestamps and commits, two measured runs. README Results, the grader's agreement, cost per 1,000 requests, known limits.",
@@ -1515,7 +1533,7 @@
     {
       "deck": "day4",
       "id": "checkpoint-4",
-      "n": 37,
+      "n": 39,
       "session": 4,
       "title": "A test that failed overnight",
       "text": "Checkpoint A test that failed overnight The assistant's tests call the hosted model directly. They passed yesterday and failed this morning; nobody changed the code. The rider experience manager asks what to fix first. Re-run the tests until they pass Delete the failing test Run the tests on recorded responses, and measure the live model in the evaluation set Set temperature to 0 and keep calling the model",
@@ -1524,7 +1542,7 @@
     {
       "deck": "day4",
       "id": "lab-4-4",
-      "n": 38,
+      "n": 40,
       "session": 4,
       "title": "The assistant as a tested web service",
       "text": "Lab 4.4 · 25 min The assistant as a tested web service Wrap the assistant in a web API with a health check and run the tests against recorded model responses; report cost per 1,000 requests. Open in Colab The API: health and ask 6 min Record and replay model responses 7 min Tests on the recorded responses 6 min Configuration and cost per 1,000 requests 6 min ✱ Stretch: Run the service and call it from the command line",
@@ -1533,7 +1551,7 @@
     {
       "deck": "day4",
       "id": "wrap-up",
-      "n": 39,
+      "n": 41,
       "session": 4,
       "title": "Three things to keep",
       "text": "Day 4 · wrap-up Three things to keep Measure every change The whole set, every time, with the run logged. Trust graders on evidence Agreement and kappa against labels, weaknesses stated. Choose examples with the set Every label, both sides of each exception, measured, and the choice written down.",
@@ -1542,7 +1560,7 @@
     {
       "deck": "day4",
       "id": "next",
-      "n": 40,
+      "n": 42,
       "session": 4,
       "title": "Capstone: Capstone project presentations",
       "text": "Next Capstone: Capstone project presentations Build your assistant on one of the three cases, run your evaluation twice, and write the README. Unfinished labs can be finished at home with the solutions folder.",
